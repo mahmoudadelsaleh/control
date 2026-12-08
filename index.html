@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -136,6 +137,27 @@
       100% { transform: translateX(100%); }
     }
 
+    /* وضع التركيز للرصد السريع: يقلّص الواجهة ويبقي شريط 3 سطور + لوحة الأرقام */
+    body.focus-grading-mode header,
+    body.focus-grading-mode main,
+    body.focus-grading-mode footer {
+      display: none !important;
+    }
+
+    body.focus-grading-mode {
+      padding-bottom: 0 !important;
+    }
+
+    #keypadDragHandle {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    #keypadDragHandle:active {
+      cursor: grabbing;
+    }
+
     /* صفحات الطباعة عالية التباين (أسود على أبيض) */
     .print-sheet-page {
       background: #ffffff;
@@ -216,6 +238,7 @@
         padding: 0 !important;
       }
       .no-print { display: none !important; }
+      header, main { display: block !important; }
       main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
       .tab-panel { display: none !important; }
       #tab-printCenter { display: block !important; }
@@ -411,7 +434,7 @@
       <div class="panel-card p-4 sm:p-5 space-y-3">
         <h2 class="text-base font-extrabold text-sky-300">النسخ الاحتياطي والاستيراد (JSON)</h2>
         <p class="text-xs text-slate-300">
-          بيانات الصف الأول الإعدادي (prep1) والصف الثاني الإعدادي (prep2) مفصولة بالكامل في LocalStorage.
+          بيانات الصف الأول الإعدادي (prep<sub>1</sub>) والصف الثاني الإعدادي (prep<sub>2</sub>) مفصولة بالكامل في LocalStorage.
         </p>
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="exportBothJsonBtn" class="ctrl-btn btn-gold text-sm">تصدير الصفين معاً (JSON)</button>
@@ -588,12 +611,12 @@
             المادة أو النشاط
             <select id="pre70ItemSelect" class="ctrl-select text-sm"></select>
           </label>
-          <label id="pre70ModeWrap" class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[270px]">
+          <label id="pre70ModeWrap" class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[310px]">
             نمط رصد الـ 70
             <select id="pre70ModeSelect" class="ctrl-select text-sm">
-              <option value="detailed">تفصيلي: أعمال (20+10+10) + شهور (15+15)</option>
-              <option value="partial">جزئي: أعمال (40) + شهور (30 أو 15+15)</option>
-              <option value="cwDetailedMonthsTotal">أعمال تفصيلي (20+10+10) + شهور (30)</option>
+              <option value="detailed">تفصيلي: التقييمات (20) + الواجب والحصة (10) + المواظبة والسلوك (10) + شهور (15+15)</option>
+              <option value="partial">جزئي: أعمال السنة (40) + شهور (30 أو 15+15)</option>
+              <option value="cwDetailedMonthsTotal">التقييمات (20) + الواجب والحصة (10) + المواظبة والسلوك (10) + شهور (30)</option>
               <option value="combined70">مجمّع كلي (70)</option>
             </select>
           </label>
@@ -608,7 +631,7 @@
           <input id="pre70SearchInput" class="ctrl-input text-sm flex-1 min-w-[180px]" type="search" placeholder="بحث بالاسم أو رقم الجلوس..." />
         </div>
         <p class="text-xs text-slate-300">
-          تُفتح لوحة الأرقام المدمجة تلقائياً دون كيبورد الموبايل. ضغط <strong class="text-amber-300">0</strong> مرتين ← <strong class="text-red-300">غ</strong>، وثالثة ← <strong class="text-amber-300">ع</strong>، ورابعة ← <strong class="text-sky-300">0</strong>.
+          تُفتح لوحة الأرقام المدمجة ووضع التركيز تلقائياً دون كيبورد الموبايل. ضغط <strong class="text-amber-300">0</strong> مرتين ← <strong class="text-red-300">غ</strong>، وثالثة ← <strong class="text-amber-300">ع</strong>، ورابعة ← <strong class="text-sky-300">0</strong>.
         </p>
         <div id="pre70TableWrap" class="overflow-x-auto"></div>
       </div>
@@ -640,8 +663,8 @@
           <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[190px]">
             الفصل
             <select id="examTermSelect" class="ctrl-select text-sm">
-              <option value="t1">نصف العام (ف1)</option>
-              <option value="t2">آخر العام (ف2)</option>
+              <option value="t1">نصف العام (ف<sup>1</sup>)</option>
+              <option value="t2">آخر العام (ف<sup>2</sup>)</option>
             </select>
           </label>
           <input id="examSearchInput" class="ctrl-input text-sm w-full sm:w-56" type="search" placeholder="بحث..." />
@@ -705,7 +728,7 @@
               <option value="cards">3) بطاقات مقاعد الطلاب — 2×5 = 10/ورقة (A4 بالطول)</option>
               <option value="committees_guide">4) دليل اللجان الشامل (A4 بالطول)</option>
               <option value="grading_guide">5) دليل التصحيح والرصد وفك الكتشنة (A4 بالطول)</option>
-              <option value="a3_pre70">6-أ) شيت أعمال السنة والشهور بالاسم (A3 بالعرض)</option>
+              <option value="a3_pre70">6-أ) شيت التقييمات والواجب والمواظبة والشهور بالاسم (A3 بالعرض)</option>
               <option value="a3_secret">6-ب) شيت التحريري بالسري فقط (A3 بالعرض)</option>
               <option value="a3_seat">6-ج) شيت التحريري برقم الجلوس (A3 بالعرض)</option>
               <option value="a3_master">6-د) الشيت الورقي الكامل — 25/صفحة بديباجة مكررة (A3 بالعرض)</option>
@@ -731,11 +754,25 @@
     </section>
   </main>
 
-  <!-- لوحة الأرقام المدمجة -->
+  <!-- شريط التركيز ثلاثي السطور أثناء الرصد (السابق / الجاري / التالي) -->
+  <section id="focusGradingDock" class="no-print fixed inset-x-0 top-0 z-30 hidden p-3 sm:p-4">
+    <div class="max-w-2xl mx-auto panel-card p-3 sm:p-4 space-y-2.5 border-amber-300/45">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="badge-gold text-[11px] font-extrabold px-2 py-0.5 rounded-full">وضع التركيز للرصد</span>
+          <span id="focusContextTitle" class="text-xs sm:text-sm font-extrabold text-amber-200 mr-1.5"></span>
+        </div>
+        <button id="exitFocusModeBtn" class="ctrl-btn btn-ghost text-xs py-1.5 px-2.5">إغلاق اللوحة</button>
+      </div>
+      <div id="focusThreeRows" class="space-y-1.5"></div>
+    </div>
+  </section>
+
+  <!-- لوحة الأرقام المدمجة القابلة للسحب -->
   <aside id="numericKeypad" class="no-print fixed bottom-11 left-3 z-40 hidden w-72 panel-card p-3 border-amber-300/50">
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <span id="keypadCellMeta" class="text-[11px] font-extrabold text-amber-300 truncate">لوحة الرصد السريع</span>
-      <button id="closeKeypadBtn" class="text-xs text-slate-300 hover:text-white">إغلاق</button>
+    <div id="keypadDragHandle" class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-sky-300/20" title="اسحب لتحريك لوحة الأرقام">
+      <span id="keypadCellMeta" class="text-[11px] font-extrabold text-amber-300 truncate">⋮⋮ لوحة الرصد السريع</span>
+      <button id="closeKeypadBtn" class="text-xs font-bold text-slate-200 hover:text-white px-1.5 py-0.5 rounded bg-slate-800/80">إغلاق اللوحة</button>
     </div>
     <div class="grid grid-cols-3 gap-1.5 text-sm font-extrabold">
       <button class="ctrl-btn btn-ghost py-2" data-kp="7">7</button>
@@ -838,6 +875,9 @@
     let activeCellKey = null;
     let undoSnapshot = null; // تراجع خطوة واحدة (خلية أو توحيد عمود)
     let zeroCycleState = { cellKey: null, count: 0 };
+    let savedScrollY = 0;
+    let focusModeActive = false;
+    let cellRegistry = []; // قائمة مرتبة لخلايا الرصد الحالية لوضع التركيز والتنقل
 
     function loadState() {
       try {
@@ -913,6 +953,7 @@
        قفل الدخول بالرقم السري + ملء الشاشة
        ========================================================= */
     function openPinLockGate() {
+      exitFocusGradingMode();
       const overlay = document.getElementById("pinLockOverlay");
       document.getElementById("pinGateSchoolName").textContent = state.school.name;
       document.getElementById("pinUnlockInput").value = "";
@@ -1281,20 +1322,8 @@
     }
 
     /* =========================================================
-       حساب الـ 70 المرن والتحريري + لوحة الأرقام المخصصة
+       حساب الـ 70 المرن والتحريري + لوحة الأرقام + وضع التركيز
        ========================================================= */
-    function parseScoreToken(raw, maxVal) {
-      const txt = String(raw ?? "").trim();
-      if (!txt) return { empty: true, status: "present", value: null };
-      if (txt === "غ") return { empty: false, status: "absent", value: null };
-      if (txt === "ع") return { empty: false, status: "excused", value: null };
-      const normalized = txt.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-      const num = Number(normalized);
-      if (Number.isNaN(num) || num < 0 || num > maxVal) return { invalid: true };
-      if (Math.round(num * 2) !== num * 2) return { invalid: true };
-      return { empty: false, status: "present", value: num };
-    }
-
     function formatCellValue(val, status) {
       if (status === "absent") return "غ";
       if (status === "excused") return "ع";
@@ -1471,62 +1500,35 @@
       };
     }
 
-    function getVisibleScoreCells() {
-      return [...document.querySelectorAll(".score-nav")].filter((el) => el.offsetParent !== null);
-    }
-
-    function getActiveScoreCell() {
-      const cells = getVisibleScoreCells();
-      if (!cells.length) return null;
-      if (activeCellKey) {
-        const match = cells.find((el) => el.dataset.cellKey === activeCellKey);
-        if (match) return match;
-      }
-      return cells[0];
-    }
-
-    function highlightActiveCell() {
-      document.querySelectorAll(".score-active-cell").forEach((el) => el.classList.remove("score-active-cell"));
-      const cell = getActiveScoreCell();
-      if (!cell) return;
-      activeCellKey = cell.dataset.cellKey;
-      cell.classList.add("score-active-cell");
-      const meta = document.getElementById("keypadCellMeta");
-      if (meta) meta.textContent = `الحد الأقصى: ${cell.dataset.maxVal} • القيمة: ${cell.value || "فارغ"}`;
-    }
-
-    function readCellState(el) {
+    function readCellMetaState(meta) {
       const g = gState();
-      const kind = el.dataset.scoreKind;
-      if (kind === "pre") {
-        const rec = getPreRecord(el.dataset.itemId, el.dataset.sid);
-        return { value: readPreField(rec, el.dataset.field), status: rec.status || "present" };
+      if (meta.scoreKind === "pre") {
+        const rec = getPreRecord(meta.itemId, meta.sid);
+        return { value: readPreField(rec, meta.field), status: rec.status || "present" };
       }
-      if (kind === "exam") {
-        const rec = getExamRecord(el.dataset.itemId, el.dataset.sid);
-        const term = el.dataset.term;
-        return term === "t1"
+      if (meta.scoreKind === "exam") {
+        const rec = getExamRecord(meta.itemId, meta.sid);
+        return meta.term === "t1"
           ? { value: rec.t1, status: rec.t1Status || "present" }
           : { value: rec.t2, status: rec.t2Status || "present" };
       }
-      const cur = ((g.activityScores[el.dataset.itemId] || {})[el.dataset.sid]) || {};
-      return { value: cur[el.dataset.field] ?? null, status: cur[el.dataset.field + "_status"] || "present" };
+      const cur = ((g.activityScores[meta.itemId] || {})[meta.sid]) || {};
+      return { value: cur[meta.field] ?? null, status: cur[meta.field + "_status"] || "present" };
     }
 
-    function writeCellState(el, value, status, rerender = true) {
+    function writeCellMetaState(meta, value, status, rerender = true) {
       const g = gState();
-      const kind = el.dataset.scoreKind;
-      if (kind === "pre") {
-        const rec = getPreRecord(el.dataset.itemId, el.dataset.sid);
+      if (meta.scoreKind === "pre") {
+        const rec = getPreRecord(meta.itemId, meta.sid);
         rec.status = status;
-        writePreField(rec, el.dataset.field, status === "present" ? value : null);
+        writePreField(rec, meta.field, status === "present" ? value : null);
         saveState(true);
         if (rerender) renderPre70Screen();
         return;
       }
-      if (kind === "exam") {
-        const rec = getExamRecord(el.dataset.itemId, el.dataset.sid);
-        if (el.dataset.term === "t1") {
+      if (meta.scoreKind === "exam") {
+        const rec = getExamRecord(meta.itemId, meta.sid);
+        if (meta.term === "t1") {
           rec.t1Status = status;
           rec.t1 = status === "present" ? value : null;
         } else {
@@ -1537,55 +1539,184 @@
         if (rerender) renderExamEntryScreen();
         return;
       }
-      if (!g.activityScores[el.dataset.itemId]) g.activityScores[el.dataset.itemId] = {};
-      if (!g.activityScores[el.dataset.itemId][el.dataset.sid]) g.activityScores[el.dataset.itemId][el.dataset.sid] = {};
-      const cur = g.activityScores[el.dataset.itemId][el.dataset.sid];
-      cur[el.dataset.field + "_status"] = status;
-      cur[el.dataset.field] = status === "present" ? value : null;
+      if (!g.activityScores[meta.itemId]) g.activityScores[meta.itemId] = {};
+      if (!g.activityScores[meta.itemId][meta.sid]) g.activityScores[meta.itemId][meta.sid] = {};
+      const cur = g.activityScores[meta.itemId][meta.sid];
+      cur[meta.field + "_status"] = status;
+      cur[meta.field] = status === "present" ? value : null;
       saveState(true);
       if (rerender) renderPre70Screen();
     }
 
-    function commitCellWithUndo(el, nextValue, nextStatus) {
-      const prev = readCellState(el);
-      undoSnapshot = { entries: [{ elKey: el.dataset.cellKey, meta: { ...el.dataset }, prev }] };
-      writeCellState(el, nextValue, nextStatus, true);
+    function rebuildCellRegistryFromDOM() {
+      const inputs = [...document.querySelectorAll(".score-nav")];
+      cellRegistry = inputs.map((el) => ({
+        cellKey: el.dataset.cellKey,
+        rowLabel: el.dataset.rowLabel || "",
+        rowSub: el.dataset.rowSub || "",
+        fieldLabel: el.dataset.fieldLabel || "",
+        scoreKind: el.dataset.scoreKind,
+        itemId: el.dataset.itemId,
+        sid: el.dataset.sid,
+        field: el.dataset.field || "",
+        term: el.dataset.term || "",
+        maxVal: Number(el.dataset.maxVal) || 30,
+        colKey: el.dataset.colKey
+      }));
     }
 
-    function applyDirectCellMeta(meta, value, status) {
-      const fake = { dataset: meta };
-      writeCellState(fake, value, status, false);
+    function getActiveCellMeta() {
+      if (!cellRegistry.length) return null;
+      if (activeCellKey) {
+        const found = cellRegistry.find((c) => c.cellKey === activeCellKey);
+        if (found) return found;
+      }
+      return cellRegistry[0];
     }
 
-    function handleDigitOrTokenOnCell(el, key) {
-      const maxVal = Number(el.dataset.maxVal) || 30;
-      const cur = readCellState(el);
+    function enterFocusGradingMode() {
+      if (!cellRegistry.length) return;
+      if (!focusModeActive) {
+        savedScrollY = window.scrollY || 0;
+        focusModeActive = true;
+      }
+      document.body.classList.add("focus-grading-mode");
+      document.getElementById("focusGradingDock").classList.remove("hidden");
+      document.getElementById("numericKeypad").classList.remove("hidden");
+      highlightActiveCell();
+    }
+
+    function exitFocusGradingMode() {
+      const wasActive = focusModeActive;
+      focusModeActive = false;
+      document.body.classList.remove("focus-grading-mode");
+      document.getElementById("focusGradingDock").classList.add("hidden");
+      document.getElementById("numericKeypad").classList.add("hidden");
+      if (wasActive) {
+        requestAnimationFrame(() => window.scrollTo(0, savedScrollY));
+      }
+    }
+
+    function renderFocusStrip() {
+      const dock = document.getElementById("focusGradingDock");
+      const rowsEl = document.getElementById("focusThreeRows");
+      const titleEl = document.getElementById("focusContextTitle");
+      if (!focusModeActive || !cellRegistry.length) {
+        dock.classList.add("hidden");
+        return;
+      }
+
+      const active = getActiveCellMeta();
+      if (!active) return;
+      const idx = cellRegistry.findIndex((c) => c.cellKey === active.cellKey);
+      titleEl.textContent = `${active.fieldLabel} (0..${active.maxVal})`;
+
+      const slots = [
+        { tag: "السابق", item: idx > 0 ? cellRegistry[idx - 1] : null, isCurrent: false },
+        { tag: "الجاري", item: active, isCurrent: true },
+        { tag: "التالي", item: idx < cellRegistry.length - 1 ? cellRegistry[idx + 1] : null, isCurrent: false }
+      ];
+
+      rowsEl.innerHTML = slots.map(({ tag, item, isCurrent }) => {
+        if (!item) {
+          return `
+            <div class="flex items-center justify-between rounded-xl px-3 py-2 bg-slate-900/45 border border-slate-800/70 text-xs text-slate-500">
+              <span>${tag}: —</span>
+              <span>—</span>
+            </div>
+          `;
+        }
+        const st = readCellMetaState(item);
+        const txt = formatCellValue(st.value, st.status) || "—";
+        const boxCls = isCurrent
+          ? "bg-amber-500/15 border-amber-300/75 text-amber-100"
+          : "bg-slate-900/75 border-sky-300/20 text-slate-300";
+        return `
+          <button
+            type="button"
+            data-focus-pick="${escapeHtml(item.cellKey)}"
+            class="w-full text-right flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${boxCls}"
+          >
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold ${isCurrent ? "text-amber-300" : "text-sky-300"}">
+                ${tag} • ${escapeHtml(item.fieldLabel)} ${item.rowSub ? `• ${escapeHtml(item.rowSub)}` : ""}
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(item.rowLabel)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-lg font-extrabold text-sm ${
+              st.status === "absent"
+                ? "score-absent"
+                : st.status === "excused"
+                  ? "score-excused"
+                  : isCurrent
+                    ? "bg-amber-300 text-slate-950"
+                    : "bg-slate-800 text-slate-100"
+            }">${escapeHtml(txt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      rowsEl.querySelectorAll("[data-focus-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCellKey = btn.dataset.focusPick;
+          zeroCycleState = { cellKey: activeCellKey, count: 0 };
+          highlightActiveCell();
+        });
+      });
+    }
+
+    function highlightActiveCell() {
+      document.querySelectorAll(".score-active-cell").forEach((el) => el.classList.remove("score-active-cell"));
+      const active = getActiveCellMeta();
+      if (!active) return;
+      activeCellKey = active.cellKey;
+
+      const domEl = [...document.querySelectorAll(".score-nav")].find((el) => el.dataset.cellKey === active.cellKey);
+      if (domEl) domEl.classList.add("score-active-cell");
+
+      const st = readCellMetaState(active);
+      const metaEl = document.getElementById("keypadCellMeta");
+      if (metaEl) {
+        metaEl.textContent = `⋮⋮ ${active.fieldLabel} (0..${active.maxVal}) • ${formatCellValue(st.value, st.status) || "فارغ"}`;
+      }
+      renderFocusStrip();
+    }
+
+    function commitMetaWithUndo(meta, nextValue, nextStatus) {
+      const prev = readCellMetaState(meta);
+      undoSnapshot = { entries: [{ meta: { ...meta }, prev }] };
+      writeCellMetaState(meta, nextValue, nextStatus, true);
+    }
+
+    function handleDigitOrTokenOnMeta(meta, key) {
+      const maxVal = Number(meta.maxVal) || 30;
+      const cur = readCellMetaState(meta);
 
       if (key === "0") {
-        const isSameZeroCell = zeroCycleState.cellKey === el.dataset.cellKey;
+        const isSameZeroCell = zeroCycleState.cellKey === meta.cellKey;
         const nextCount = isSameZeroCell ? zeroCycleState.count + 1 : 1;
         if (cur.status === "absent") {
-          zeroCycleState = { cellKey: el.dataset.cellKey, count: 3 };
-          commitCellWithUndo(el, null, "excused");
+          zeroCycleState = { cellKey: meta.cellKey, count: 3 };
+          commitMetaWithUndo(meta, null, "excused");
           return;
         }
         if (cur.status === "excused") {
-          zeroCycleState = { cellKey: el.dataset.cellKey, count: 1 };
-          commitCellWithUndo(el, 0, "present");
+          zeroCycleState = { cellKey: meta.cellKey, count: 1 };
+          commitMetaWithUndo(meta, 0, "present");
           return;
         }
         if (cur.status === "present" && cur.value === 0 && nextCount >= 2) {
-          zeroCycleState = { cellKey: el.dataset.cellKey, count: 2 };
-          commitCellWithUndo(el, null, "absent");
+          zeroCycleState = { cellKey: meta.cellKey, count: 2 };
+          commitMetaWithUndo(meta, null, "absent");
           return;
         }
         if (cur.value === null || cur.value === 0) {
-          zeroCycleState = { cellKey: el.dataset.cellKey, count: 1 };
-          commitCellWithUndo(el, 0, "present");
+          zeroCycleState = { cellKey: meta.cellKey, count: 1 };
+          commitMetaWithUndo(meta, 0, "present");
           return;
         }
       } else {
-        zeroCycleState = { cellKey: el.dataset.cellKey, count: 0 };
+        zeroCycleState = { cellKey: meta.cellKey, count: 0 };
       }
 
       if (key === "HALF") {
@@ -1595,18 +1726,18 @@
           showToast(`لا يمكن تجاوز النهاية العظمى (${maxVal})`, "err");
           return;
         }
-        commitCellWithUndo(el, nextVal, "present");
+        commitMetaWithUndo(meta, nextVal, "present");
         return;
       }
 
       if (key === "BACKSPACE") {
         if (cur.status !== "present") {
-          commitCellWithUndo(el, null, "present");
+          commitMetaWithUndo(meta, null, "present");
           return;
         }
         const s = cur.value === null ? "" : String(cur.value);
         const trimmed = s.slice(0, -1).replace(/\.$/, "");
-        commitCellWithUndo(el, trimmed === "" ? null : Number(trimmed), "present");
+        commitMetaWithUndo(meta, trimmed === "" ? null : Number(trimmed), "present");
         return;
       }
 
@@ -1617,19 +1748,21 @@
           showToast(`القيمة المسموحة 0..${maxVal}`, "err");
           return;
         }
-        commitCellWithUndo(el, nextNum, "present");
+        commitMetaWithUndo(meta, nextNum, "present");
       }
     }
 
     function moveActiveCell(delta) {
-      const cells = getVisibleScoreCells();
-      if (!cells.length) return;
-      const cur = getActiveScoreCell();
-      const idx = Math.max(0, cells.indexOf(cur));
-      const nextIdx = Math.min(cells.length - 1, Math.max(0, idx + delta));
-      activeCellKey = cells[nextIdx].dataset.cellKey;
+      if (!cellRegistry.length) return;
+      const active = getActiveCellMeta();
+      const idx = Math.max(0, cellRegistry.findIndex((c) => c.cellKey === active.cellKey));
+      const nextIdx = Math.min(cellRegistry.length - 1, Math.max(0, idx + delta));
+      activeCellKey = cellRegistry[nextIdx].cellKey;
       zeroCycleState = { cellKey: activeCellKey, count: 0 };
-      cells[nextIdx].focus();
+      if (!focusModeActive) {
+        const domEl = [...document.querySelectorAll(".score-nav")].find((el) => el.dataset.cellKey === activeCellKey);
+        if (domEl) domEl.focus();
+      }
       highlightActiveCell();
     }
 
@@ -1641,7 +1774,7 @@
       const snap = undoSnapshot;
       undoSnapshot = null;
       snap.entries.forEach((item) => {
-        applyDirectCellMeta(item.meta, item.prev.value, item.prev.status);
+        writeCellMetaState(item.meta, item.prev.value, item.prev.status, false);
       });
       if (snap.entries[0].meta.scoreKind === "exam") renderExamEntryScreen();
       else renderPre70Screen();
@@ -1649,14 +1782,13 @@
     }
 
     async function fillActiveColumn() {
-      const el = getActiveScoreCell();
-      if (!el) {
+      const active = getActiveCellMeta();
+      if (!active) {
         showToast("اختر خانة في العمود أولاً", "warn");
         return;
       }
-      const src = readCellState(el);
-      const colKey = el.dataset.colKey;
-      const targets = getVisibleScoreCells().filter((c) => c.dataset.colKey === colKey);
+      const src = readCellMetaState(active);
+      const targets = cellRegistry.filter((c) => c.colKey === active.colKey);
       if (!targets.length) return;
 
       const label = src.status === "absent" ? "غ" : src.status === "excused" ? "ع" : (src.value ?? "فارغ");
@@ -1665,16 +1797,57 @@
 
       undoSnapshot = {
         entries: targets.map((t) => ({
-          elKey: t.dataset.cellKey,
-          meta: { ...t.dataset },
-          prev: readCellState(t)
+          meta: { ...t },
+          prev: readCellMetaState(t)
         }))
       };
 
-      targets.forEach((t) => applyDirectCellMeta({ ...t.dataset }, src.value, src.status));
-      if (el.dataset.scoreKind === "exam") renderExamEntryScreen();
+      targets.forEach((t) => writeCellMetaState(t, src.value, src.status, false));
+      if (active.scoreKind === "exam") renderExamEntryScreen();
       else renderPre70Screen();
       showToast(`تم توحيد العمود (${targets.length} صفاً)`);
+    }
+
+    /* =========================================================
+       سحب لوحة الأرقام بالماوس واللمس مع حصرها داخل الشاشة
+       ========================================================= */
+    function initDraggableKeypad() {
+      const pad = document.getElementById("numericKeypad");
+      const handle = document.getElementById("keypadDragHandle");
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.target && e.target.closest("button")) return;
+        const rect = pad.getBoundingClientRect();
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        pad.style.left = `${origLeft}px`;
+        pad.style.top = `${origTop}px`;
+        pad.style.right = "auto";
+        pad.style.bottom = "auto";
+        if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const maxLeft = Math.max(4, window.innerWidth - pad.offsetWidth - 4);
+        const maxTop = Math.max(4, window.innerHeight - pad.offsetHeight - 4);
+        const nextLeft = Math.min(maxLeft, Math.max(4, origLeft + (e.clientX - startX)));
+        const nextTop = Math.min(maxTop, Math.max(4, origTop + (e.clientY - startY)));
+        pad.style.left = `${nextLeft}px`;
+        pad.style.top = `${nextTop}px`;
+      });
+
+      const stopDrag = () => { dragging = false; };
+      window.addEventListener("pointerup", stopDrag);
+      window.addEventListener("pointercancel", stopDrag);
     }
 
     /* =========================================================
@@ -1872,9 +2045,9 @@
           <td class="p-2"><input type="checkbox" data-subj-reqq="${s.id}" ${s.requireQuarter !== false ? "checked" : ""} class="w-4 h-4 accent-sky-400" /></td>
           <td class="p-2">
             <select data-subj-mode="${s.id}" class="ctrl-select text-xs">
-              <option value="detailed" ${s.entryMode === "detailed" ? "selected" : ""}>تفصيلي 20+10+10 و 15+15</option>
+              <option value="detailed" ${s.entryMode === "detailed" ? "selected" : ""}>تفصيلي: التقييمات + الواجب والحصة + المواظبة والسلوك + 15+15</option>
               <option value="partial" ${s.entryMode === "partial" ? "selected" : ""}>جزئي 40 + 30</option>
-              <option value="cwDetailedMonthsTotal" ${s.entryMode === "cwDetailedMonthsTotal" ? "selected" : ""}>20+10+10 + 30</option>
+              <option value="cwDetailedMonthsTotal" ${s.entryMode === "cwDetailedMonthsTotal" ? "selected" : ""}>التقييمات + الواجب والحصة + المواظبة والسلوك + 30</option>
               <option value="combined70" ${s.entryMode === "combined70" ? "selected" : ""}>مجمّع 70</option>
             </select>
           </td>
@@ -2000,20 +2173,24 @@
         if (!act) return;
         if (!g.activityScores[act.id]) g.activityScores[act.id] = {};
 
-        const renderActInput = (sid, field, maxVal) => {
-          const cur = g.activityScores[act.id][sid] || {};
+        const renderActInput = (st, field, fieldLabel, maxVal) => {
+          const cur = g.activityScores[act.id][st.id] || {};
           const stFlag = cur[field + "_status"] || "present";
-          const cellKey = `act:${act.id}:${sid}:${field}`;
+          const cellKey = `act:${act.id}:${st.id}:${field}`;
           return `
             <input
               type="text"
               inputmode="none"
               readonly
               value="${formatCellValue(cur[field] ?? null, stFlag)}"
+              title="${escapeHtml(fieldLabel)}"
               data-score-kind="act"
               data-item-id="${act.id}"
-              data-sid="${sid}"
+              data-sid="${st.id}"
               data-field="${field}"
+              data-field-label="${escapeHtml(fieldLabel)}"
+              data-row-label="${escapeHtml(st.name)}"
+              data-row-sub="جلوس ${st.seatNo ?? "—"}"
               data-max-val="${maxVal}"
               data-col-key="act:${act.id}:${field}"
               data-cell-key="${cellKey}"
@@ -2029,7 +2206,7 @@
                 <th class="p-2">الجلوس</th>
                 <th class="p-2">الاسم</th>
                 ${act.mode === "two_term_avg"
-                  ? `<th class="p-2">ف1</th><th class="p-2">ف2</th><th class="p-2">المتوسط</th>`
+                  ? `<th class="p-2">ف<sup>1</sup></th><th class="p-2">ف<sup>2</sup></th><th class="p-2">المتوسط</th>`
                   : act.mode === "seventy_exam"
                     ? `<th class="p-2">الـ 70</th><th class="p-2">التحريري</th><th class="p-2">المجموع</th>`
                     : `<th class="p-2">الرصد</th>`}
@@ -2059,8 +2236,8 @@
                     <tr class="border-b border-slate-800/70">
                       <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
                       <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                      <td class="p-2">${renderActInput(st.id, "t1", act.maxScore)}</td>
-                      <td class="p-2">${renderActInput(st.id, "t2", act.maxScore)}</td>
+                      <td class="p-2">${renderActInput(st, "t1", "فصل 1", act.maxScore)}</td>
+                      <td class="p-2">${renderActInput(st, "t2", "فصل 2", act.maxScore)}</td>
                       <td class="p-2 font-extrabold text-amber-300">${avg}</td>
                     </tr>
                   `;
@@ -2071,8 +2248,8 @@
                     <tr class="border-b border-slate-800/70">
                       <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
                       <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                      <td class="p-2">${renderActInput(st.id, "pre70", 70)}</td>
-                      <td class="p-2">${renderActInput(st.id, "exam", act.maxScore)}</td>
+                      <td class="p-2">${renderActInput(st, "pre70", "الـ 70", 70)}</td>
+                      <td class="p-2">${renderActInput(st, "exam", "التحريري", act.maxScore)}</td>
                       <td class="p-2 font-extrabold text-amber-300">${sum}</td>
                     </tr>
                   `;
@@ -2081,7 +2258,7 @@
                   <tr class="border-b border-slate-800/70">
                     <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
                     <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                    <td class="p-2">${renderActInput(st.id, "direct", act.maxScore)}</td>
+                    <td class="p-2">${renderActInput(st, "direct", act.name, act.maxScore)}</td>
                   </tr>
                 `;
               }).join("")}
@@ -2095,6 +2272,7 @@
             saveState(true);
           });
         });
+        rebuildCellRegistryFromDOM();
         highlightActiveCell();
         return;
       }
@@ -2109,28 +2287,31 @@
       let cols = [];
       if (subj.entryMode === "detailed") {
         cols = [
-          { f: "cw0", label: "أعمال 1 (20)", max: 20 },
-          { f: "cw1", label: "أعمال 2 (10)", max: 10 },
-          { f: "cw2", label: "أعمال 3 (10)", max: 10 },
-          { f: "m0", label: "شهر 1 (15)", max: 15 },
-          { f: "m1", label: "شهر 2 (15)", max: 15 }
+          { f: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
+          { f: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
+          { f: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
+          { f: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
+          { f: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
         ];
       } else if (subj.entryMode === "partial") {
-        cols = [{ f: "cwTotal", label: "أعمال (40)", max: 40 }];
+        cols = [{ f: "cwTotal", title: "أعمال السنة", label: "أعمال السنة (40)", max: 40 }];
         if (subj.partialMonthsMode === "split15") {
-          cols.push({ f: "m0", label: "شهر 1 (15)", max: 15 }, { f: "m1", label: "شهر 2 (15)", max: 15 });
+          cols.push(
+            { f: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
+            { f: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
+          );
         } else {
-          cols.push({ f: "monthsTotal", label: "شهور (30)", max: 30 });
+          cols.push({ f: "monthsTotal", title: "شهور", label: "شهور (30)", max: 30 });
         }
       } else if (subj.entryMode === "cwDetailedMonthsTotal") {
         cols = [
-          { f: "cw0", label: "أعمال 1 (20)", max: 20 },
-          { f: "cw1", label: "أعمال 2 (10)", max: 10 },
-          { f: "cw2", label: "أعمال 3 (10)", max: 10 },
-          { f: "monthsTotal", label: "شهور (30)", max: 30 }
+          { f: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
+          { f: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
+          { f: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
+          { f: "monthsTotal", title: "شهور", label: "شهور (30)", max: 30 }
         ];
       } else {
-        cols = [{ f: "preExam70", label: "مجمّع (70)", max: 70 }];
+        cols = [{ f: "preExam70", title: "مجمّع 70", label: "مجمّع (70)", max: 70 }];
       }
 
       wrap.innerHTML = `
@@ -2158,10 +2339,14 @@
                         inputmode="none"
                         readonly
                         value="${formatCellValue(readPreField(rec, c.f), rec.status)}"
+                        title="${c.label}"
                         data-score-kind="pre"
                         data-item-id="${subj.id}"
                         data-sid="${st.id}"
                         data-field="${c.f}"
+                        data-field-label="${c.title}"
+                        data-row-label="${escapeHtml(st.name)}"
+                        data-row-sub="جلوس ${st.seatNo ?? "—"}"
                         data-max-val="${c.max}"
                         data-col-key="pre:${subj.id}:${c.f}"
                         data-cell-key="pre:${subj.id}:${st.id}:${c.f}"
@@ -2182,6 +2367,7 @@
           </tbody>
         </table>
       `;
+      rebuildCellRegistryFromDOM();
       highlightActiveCell();
     }
 
@@ -2225,10 +2411,12 @@
         tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">${
           entryBy === "seat" ? "ولّد أرقام الجلوس أولاً." : "نفّذ الكتشنة أولاً."
         }</td></tr>`;
+        cellRegistry = [];
         return;
       }
 
       const quarterMin = getQuarterThreshold(subj.examMax);
+      const keyTitle = entryBy === "seat" ? "رقم الجلوس" : "الرقم السري";
       tbody.innerHTML = rows.map(({ st, keyVal }) => {
         const rec = getExamRecord(subj.id, st.id);
         const val = term === "t1" ? rec.t1 : rec.t2;
@@ -2244,10 +2432,14 @@
                 inputmode="none"
                 readonly
                 value="${formatCellValue(val, stFlag)}"
+                title="تحريري ${escapeHtml(subj.name)}"
                 data-score-kind="exam"
                 data-item-id="${subj.id}"
                 data-sid="${st.id}"
                 data-term="${term}"
+                data-field-label="تحريري ${escapeHtml(subj.name)}"
+                data-row-label="${keyTitle}: ${keyVal}"
+                data-row-sub=""
                 data-max-val="${subj.examMax}"
                 data-col-key="exam:${subj.id}:${term}"
                 data-cell-key="exam:${subj.id}:${term}:${st.id}"
@@ -2277,6 +2469,7 @@
           saveState(true);
         });
       });
+      rebuildCellRegistryFromDOM();
       highlightActiveCell();
     }
 
@@ -2681,10 +2874,10 @@
         const pages = chunkArray(g.students, 25);
         area.innerHTML = (pages.length ? pages : [[]]).map((group, pIdx) => `
           <div class="print-sheet-page">
-            ${schoolPrintHeader(`شيت أعمال السنة والشهور اليدوي A3 — ${subj.name} (صفحة ${pIdx + 1} / ${Math.max(1, pages.length)})`)}
+            ${schoolPrintHeader(`شيت التقييمات والواجب والمواظبة والشهور اليدوي A3 — ${subj.name} (صفحة ${pIdx + 1} / ${Math.max(1, pages.length)})`)}
             <table class="print-table">
               <thead>
-                <tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>20</th><th>10</th><th>10</th><th>أعمال 40</th><th>15</th><th>15</th><th>شهور 30</th><th>المجموع 70</th></tr>
+                <tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>التقييمات (20)</th><th>الواجب والحصة (10)</th><th>المواظبة والسلوك (10)</th><th>أعمال 40</th><th>15</th><th>15</th><th>شهور 30</th><th>المجموع 70</th></tr>
               </thead>
               <tbody>
                 ${group.map((st, idx) => `
@@ -2810,9 +3003,14 @@
         btn.classList.add("active");
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
         document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
-        if (btn.dataset.tab === "pre70" || btn.dataset.tab === "examEntry") {
-          document.getElementById("numericKeypad").classList.remove("hidden");
-          highlightActiveCell();
+        if (btn.dataset.tab === "pre70") {
+          renderPre70Screen();
+          enterFocusGradingMode();
+        } else if (btn.dataset.tab === "examEntry") {
+          renderExamEntryScreen();
+          enterFocusGradingMode();
+        } else {
+          exitFocusGradingMode();
         }
         if (btn.dataset.tab === "results") renderResultsAndStats();
         if (btn.dataset.tab === "printCenter") renderPrintPreview();
@@ -3056,6 +3254,7 @@
       document.getElementById(id).addEventListener("change", renderPrintPreview);
     });
     document.getElementById("executePrintBtn").addEventListener("click", () => {
+      exitFocusGradingMode();
       renderPrintPreview();
       window.print();
     });
@@ -3063,8 +3262,7 @@
     document.addEventListener("click", (e) => {
       if (e.target && e.target.classList.contains("score-nav")) {
         activeCellKey = e.target.dataset.cellKey;
-        document.getElementById("numericKeypad").classList.remove("hidden");
-        highlightActiveCell();
+        enterFocusGradingMode();
       }
     });
 
@@ -3076,8 +3274,14 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!e.target || !e.target.classList.contains("score-nav")) return;
-      const el = e.target;
+      const tag = (e.target && e.target.tagName) || "";
+      const isTextControl = (tag === "INPUT" && !e.target.classList.contains("score-nav")) || tag === "TEXTAREA" || tag === "SELECT";
+      if (isTextControl) return;
+
+      const active = getActiveCellMeta();
+      if (!active) return;
+      if (!focusModeActive && !(e.target && e.target.classList.contains("score-nav"))) return;
+
       if (e.key === "Enter" || e.key === "ArrowDown") {
         e.preventDefault();
         moveActiveCell(1);
@@ -3086,23 +3290,31 @@
         moveActiveCell(-1);
       } else if (/^[0-9]$/.test(e.key)) {
         e.preventDefault();
-        handleDigitOrTokenOnCell(el, e.key);
+        handleDigitOrTokenOnMeta(active, e.key);
       } else if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
-        handleDigitOrTokenOnCell(el, "BACKSPACE");
+        handleDigitOrTokenOnMeta(active, "BACKSPACE");
       } else if (e.key === ".") {
         e.preventDefault();
-        handleDigitOrTokenOnCell(el, "HALF");
+        handleDigitOrTokenOnMeta(active, "HALF");
       }
     });
 
     document.getElementById("toggleKeypadBtn").addEventListener("click", () => {
-      document.getElementById("numericKeypad").classList.toggle("hidden");
-      highlightActiveCell();
+      if (focusModeActive) {
+        exitFocusGradingMode();
+        return;
+      }
+      if (!cellRegistry.length) renderPre70Screen();
+      if (!cellRegistry.length) {
+        showToast("أضف طلاباً أولاً لبدء الرصد", "warn");
+        return;
+      }
+      enterFocusGradingMode();
     });
-    document.getElementById("closeKeypadBtn").addEventListener("click", () => {
-      document.getElementById("numericKeypad").classList.add("hidden");
-    });
+    document.getElementById("closeKeypadBtn").addEventListener("click", exitFocusGradingMode);
+    document.getElementById("exitFocusModeBtn").addEventListener("click", exitFocusGradingMode);
+
     document.querySelectorAll("[data-kp]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.kp;
@@ -3122,16 +3334,17 @@
           moveActiveCell(-1);
           return;
         }
-        const el = getActiveScoreCell();
-        if (!el) {
+        const active = getActiveCellMeta();
+        if (!active) {
           showToast("اختر خانة درجة أولاً", "warn");
           return;
         }
-        handleDigitOrTokenOnCell(el, key);
+        handleDigitOrTokenOnMeta(active, key);
       });
     });
 
     window.onload = function () {
+      initDraggableKeypad();
       refreshAll();
       if (state.security && state.security.enabled !== false) {
         openPinLockGate();
