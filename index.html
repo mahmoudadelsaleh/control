@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,10 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>كنترول الإعدادي - Almas Edu</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* هوية داكنة كحلي/أسود بلمسات ذهبية وماسيّة */
     :root {
       --bg-void: #070b14;
       --bg-panel: #0d1424;
@@ -65,19 +64,19 @@
     .ctrl-textarea:focus,
     .score-active-cell {
       border-color: var(--gold) !important;
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.34) !important;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.36) !important;
     }
 
     .score-absent {
-      background: rgba(239, 68, 68, 0.2) !important;
-      border-color: rgba(248, 113, 113, 0.7) !important;
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: rgba(248, 113, 113, 0.72) !important;
       color: #fecaca !important;
       font-weight: 800;
     }
 
     .score-excused {
-      background: rgba(245, 158, 11, 0.2) !important;
-      border-color: rgba(251, 191, 36, 0.72) !important;
+      background: rgba(245, 158, 11, 0.22) !important;
+      border-color: rgba(251, 191, 36, 0.74) !important;
       color: #fde68a !important;
       font-weight: 800;
     }
@@ -136,7 +135,7 @@
       100% { transform: translateX(100%); }
     }
 
-    /* وضع التركيز للرصد السريع: يقلّص الواجهة ويبقي شريط 3 سطور + لوحة الأرقام */
+    /* وضع التركيز للرصد السريع */
     body.focus-grading-mode header,
     body.focus-grading-mode main,
     body.focus-grading-mode footer {
@@ -153,11 +152,9 @@
       user-select: none;
     }
 
-    #keypadDragHandle:active {
-      cursor: grabbing;
-    }
+    #keypadDragHandle:active { cursor: grabbing; }
 
-    /* صفحات الطباعة عالية التباين (أسود على أبيض) */
+    /* صفحات الطباعة عالية التباين */
     .print-sheet-page {
       background: #ffffff;
       color: #000000;
@@ -282,10 +279,7 @@
         placeholder="••••"
       />
       <p id="pinUnlockError" class="hidden text-xs font-bold text-red-300"></p>
-      <button id="pinUnlockBtn" class="ctrl-btn btn-gold w-full text-sm">دخول</button>
-      <p class="text-[11px] text-slate-400 leading-5">
-        القفل المحلي يمنع العبث العابر على الجهاز ولا يمنع من يفحص تخزين المتصفح. احتفظ بنسخة JSON؛ وعند نسيان الرقم السري يمكنك تصفير بيانات المتصفح ثم استيراد النسخة.
-      </p>
+      <button id="pinUnlockBtn" type="button" class="ctrl-btn btn-gold w-full text-sm">دخول</button>
     </div>
   </div>
 
@@ -311,9 +305,9 @@
             <option value="آخر العام">آخر العام</option>
             <option value="دور ثانٍ">دور ثانٍ</option>
           </select>
-          <button id="fullscreenBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">ملء الشاشة</button>
-          <button id="lockNowBtn" class="ctrl-btn btn-ghost text-xs sm:text-sm">قفل الآن</button>
-          <button id="toggleKeypadBtn" class="ctrl-btn btn-gold text-xs sm:text-sm">لوحة الأرقام</button>
+          <button id="fullscreenBtn" type="button" class="ctrl-btn btn-diamond text-xs sm:text-sm">ملء الشاشة</button>
+          <button id="lockNowBtn" type="button" class="ctrl-btn btn-ghost text-xs sm:text-sm">قفل الآن</button>
+          <button id="toggleKeypadBtn" type="button" class="ctrl-btn btn-gold text-xs sm:text-sm">لوحة الأرقام</button>
         </div>
       </div>
 
@@ -325,18 +319,18 @@
       </div>
 
       <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="أقسام الكنترول">
-        <button class="tab-btn active" data-tab="setup">1) الإعدادات والنسخ الاحتياطي</button>
-        <button class="tab-btn" data-tab="students">2) الطلاب والجلوس والكتشنة</button>
-        <button class="tab-btn" data-tab="subjects">3) المواد والأنشطة</button>
-        <button class="tab-btn" data-tab="pre70">4) أعمال السنة والشهور (بالاسم)</button>
-        <button class="tab-btn" data-tab="examEntry">5) التحريري (سري / جلوس)</button>
-        <button class="tab-btn" data-tab="results">6) النتيجة والأوائل والإحصاء</button>
-        <button class="tab-btn" data-tab="printCenter">7) مركز الطباعة A4 / A3</button>
+        <button type="button" class="tab-btn active" data-tab="setup">1) الإعدادات والنسخ الاحتياطي</button>
+        <button type="button" class="tab-btn" data-tab="students">2) الطلاب والجلوس والكتشنة</button>
+        <button type="button" class="tab-btn" data-tab="subjects">3) المواد والأنشطة</button>
+        <button type="button" class="tab-btn" data-tab="pre70">4) أعمال السنة والشهور (بالاسم)</button>
+        <button type="button" class="tab-btn" data-tab="examEntry">5) التحريري (سري / جلوس)</button>
+        <button type="button" class="tab-btn" data-tab="results">6) النتيجة والأوائل والإحصاء</button>
+        <button type="button" class="tab-btn" data-tab="printCenter">7) مركز الطباعة A4 / A3</button>
       </nav>
     </div>
   </header>
 
-  <!-- إشعار داخلي ومربع تأكيد (بديل alert / confirm) -->
+  <!-- إشعار داخلي ومربع تأكيد -->
   <div id="toastBar" class="no-print fixed top-4 left-4 z-50 hidden max-w-md rounded-xl px-4 py-3 text-sm font-bold shadow-2xl border"></div>
 
   <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
@@ -344,8 +338,8 @@
       <h3 id="confirmTitle" class="text-base font-extrabold text-amber-300">تأكيد الإجراء</h3>
       <p id="confirmMessage" class="text-sm text-slate-200 mt-2 leading-6"></p>
       <div class="mt-4 flex items-center justify-end gap-2">
-        <button id="confirmCancelBtn" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
-        <button id="confirmOkBtn" class="ctrl-btn btn-danger text-sm">تأكيد التنفيذ</button>
+        <button id="confirmCancelBtn" type="button" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
+        <button id="confirmOkBtn" type="button" class="ctrl-btn btn-danger text-sm">تأكيد التنفيذ</button>
       </div>
     </div>
   </div>
@@ -367,8 +361,8 @@
         <input id="confirmNewPinInput" type="password" inputmode="numeric" class="ctrl-input text-sm" />
       </label>
       <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="cancelChangePinBtn" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
-        <button id="saveChangePinBtn" class="ctrl-btn btn-gold text-sm">حفظ الرقم الجديد</button>
+        <button id="cancelChangePinBtn" type="button" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
+        <button id="saveChangePinBtn" type="button" class="ctrl-btn btn-gold text-sm">حفظ الرقم الجديد</button>
       </div>
     </div>
   </div>
@@ -405,10 +399,10 @@
           </label>
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-3">
-          <button id="saveSettingsBtn" class="ctrl-btn btn-gold text-sm">حفظ الإعدادات</button>
+          <button id="saveSettingsBtn" type="button" class="ctrl-btn btn-gold text-sm">حفظ الإعدادات</button>
           <label class="flex items-center gap-2 text-xs font-bold text-sky-200">
             <input id="cfgNormalizeAbd" type="checkbox" class="w-4 h-4 accent-amber-400" />
-            دمج «عبد ...» في مفتاح الفرز الأبجدي (مثل عبد الله ← عبدالله)
+            دمج «عبد ...» في مفتاح الفرز الأبجدي (عبد الله ← عبدالله)
           </label>
         </div>
       </div>
@@ -416,33 +410,31 @@
       <div class="panel-card p-4 sm:p-5 space-y-3">
         <h2 class="text-base font-extrabold text-amber-300">قفل الدخول بالرقم السري</h2>
         <p class="text-xs text-slate-300 leading-6">
-          الرقم السري الافتراضي <strong class="text-sky-300">1234</strong>، ويُحفظ محلياً لكل متصفح/مدرسة.
-          يحدّ من العبث العابر على الجهاز لكنه لا يحمي ممن يفتح أدوات تخزين المتصفح.
-          عند نسيانه: احفظ نسخة JSON أولاً، ثم امسح بيانات الموقع وأعد استيراد النسخة.
+          الرقم السري الافتراضي <strong class="text-sky-300">1234</strong>، ويُحفظ محلياً ويمكن تغييره لأي مدرسة.
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <label class="flex items-center gap-2 text-xs font-bold text-slate-200">
             <input id="cfgPinEnabled" type="checkbox" class="w-4 h-4 accent-amber-400" />
             تفعيل طلب الرقم السري عند فتح البرنامج
           </label>
-          <button id="openChangePinBtn" class="ctrl-btn btn-diamond text-sm">تغيير الرقم السري</button>
-          <button id="lockNowSettingsBtn" class="ctrl-btn btn-ghost text-sm">قفل الشاشة الآن</button>
+          <button id="openChangePinBtn" type="button" class="ctrl-btn btn-diamond text-sm">تغيير الرقم السري</button>
+          <button id="lockNowSettingsBtn" type="button" class="ctrl-btn btn-ghost text-sm">قفل الشاشة الآن</button>
         </div>
       </div>
 
       <div class="panel-card p-4 sm:p-5 space-y-3">
         <h2 class="text-base font-extrabold text-sky-300">النسخ الاحتياطي والاستيراد (JSON)</h2>
         <p class="text-xs text-slate-300">
-          بيانات الصف الأول الإعدادي (prep<sub>1</sub>) والصف الثاني الإعدادي (prep<sub>2</sub>) مفصولة بالكامل في LocalStorage.
+          بيانات الصف الأول الإعدادي (prep1) والصف الثاني الإعدادي (prep2) مفصولة بالكامل في LocalStorage.
         </p>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button id="exportBothJsonBtn" class="ctrl-btn btn-gold text-sm">تصدير الصفين معاً (JSON)</button>
-          <button id="exportActiveJsonBtn" class="ctrl-btn btn-diamond text-sm">تصدير الصف النشط فقط (JSON)</button>
+          <button id="exportBothJsonBtn" type="button" class="ctrl-btn btn-gold text-sm">تصدير الصفين معاً (JSON)</button>
+          <button id="exportActiveJsonBtn" type="button" class="ctrl-btn btn-diamond text-sm">تصدير الصف النشط فقط (JSON)</button>
           <label class="ctrl-btn btn-diamond text-sm cursor-pointer">
             استيراد نسخة JSON
             <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
-          <button id="resetGradeBtn" class="ctrl-btn btn-danger text-sm">تصفير الصف النشط</button>
+          <button id="resetGradeBtn" type="button" class="ctrl-btn btn-danger text-sm">تصفير الصف النشط</button>
         </div>
       </div>
     </section>
@@ -457,10 +449,10 @@
           </p>
           <textarea id="pasteNamesArea" rows="6" class="ctrl-textarea w-full text-sm" placeholder="أحمد محمد علي حسن&#10;إبراهيم سعيد محمود&#10;السيد عبد الرحمن طه"></textarea>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="importPasteBtn" class="ctrl-btn btn-gold text-sm">استيراد الأسماء الملصوقة</button>
+            <button id="importPasteBtn" type="button" class="ctrl-btn btn-gold text-sm">استيراد الأسماء الملصوقة</button>
             <label class="ctrl-btn btn-diamond text-sm cursor-pointer">
-              رفع ملف CSV / TXT
-              <input id="importCsvInput" type="file" accept=".csv,.txt,text/plain,text/csv" class="hidden" />
+              رفع ملف CSV / TSV / TXT
+              <input id="importCsvInput" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" class="hidden" />
             </label>
           </div>
           <div id="duplicateWarningBox" class="hidden rounded-xl p-3 bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs leading-6"></div>
@@ -470,7 +462,7 @@
           <h2 class="text-base font-extrabold text-sky-300">إضافة طالب متأخر / منفرد</h2>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="singleStudentName" class="ctrl-input flex-1 text-sm" type="text" placeholder="الاسم الرباعي للطالب" />
-            <button id="addSingleStudentBtn" class="ctrl-btn btn-gold text-sm">إضافة</button>
+            <button id="addSingleStudentBtn" type="button" class="ctrl-btn btn-gold text-sm">إضافة</button>
           </div>
           <p class="text-xs text-slate-300">
             بعد توليد الجلوس يُقفل الترتيب الأبجدي، ويُضاف الطالب المتأخر في نهاية الكشف بآخر رقم جلوس.
@@ -497,9 +489,9 @@
             </label>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="sortArabicBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">ترتيب أبجدي عربي</button>
-            <button id="generateSeatsBtn" class="ctrl-btn btn-gold text-xs sm:text-sm">توليد الجلوس واللجان</button>
-            <button id="toggleSortLockBtn" class="ctrl-btn btn-ghost text-xs sm:text-sm">فك / تفعيل قفل الترتيب</button>
+            <button id="sortArabicBtn" type="button" class="ctrl-btn btn-diamond text-xs sm:text-sm">ترتيب أبجدي عربي</button>
+            <button id="generateSeatsBtn" type="button" class="ctrl-btn btn-gold text-xs sm:text-sm">توليد الجلوس واللجان</button>
+            <button id="toggleSortLockBtn" type="button" class="ctrl-btn btn-ghost text-xs sm:text-sm">فك / تفعيل قفل الترتيب</button>
           </div>
         </div>
       </div>
@@ -528,13 +520,13 @@
             </label>
           </div>
           <div id="secretGroupsConfig" class="space-y-2 text-xs"></div>
-          <button id="generateSecretsBtn" class="ctrl-btn btn-gold text-sm">تنفيذ الكتشنة</button>
+          <button id="generateSecretsBtn" type="button" class="ctrl-btn btn-gold text-sm">تنفيذ الكتشنة</button>
         </div>
 
         <div class="panel-card p-4 sm:p-5 space-y-3">
           <h2 class="text-base font-extrabold text-sky-300">تخصيص سعة ومقر كل لجنة</h2>
           <div id="committeeOverridesList" class="flex flex-wrap gap-2 text-xs"></div>
-          <button id="redistributeCommitteesBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">تحديث توزيع اللجان بالسعات المحددة</button>
+          <button id="redistributeCommitteesBtn" type="button" class="ctrl-btn btn-diamond text-xs sm:text-sm">تحديث توزيع اللجان بالسعات المحددة</button>
         </div>
       </div>
 
@@ -596,7 +588,7 @@
       <div class="panel-card p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-extrabold text-sky-300">الأنشطة الإضافية (activities[])</h2>
-          <button id="addActivityBtn" class="ctrl-btn btn-gold text-sm">+ إضافة نشاط</button>
+          <button id="addActivityBtn" type="button" class="ctrl-btn btn-gold text-sm">+ إضافة نشاط</button>
         </div>
         <div id="activitiesConfigList" class="space-y-2.5"></div>
       </div>
@@ -614,23 +606,29 @@
             نمط رصد الـ 70
             <select id="pre70ModeSelect" class="ctrl-select text-sm">
               <option value="detailed">تفصيلي: التقييمات (20) + الواجب والحصة (10) + المواظبة والسلوك (10) + شهور (15+15)</option>
-              <option value="partial">جزئي: أعمال السنة (40) + شهور (30 أو 15+15)</option>
-              <option value="cwDetailedMonthsTotal">التقييمات (20) + الواجب والحصة (10) + المواظبة والسلوك (10) + شهور (30)</option>
-              <option value="combined70">مجمّع كلي (70)</option>
+              <option value="partial">جزئي: م.الأعمال (40) + شهور (30 أو 15+15)</option>
+              <option value="cwDetailedMonthsTotal">التقييمات (20) + الواجب والحصة (10) + المواظبة والسلوك (10) + م.الشهور (30)</option>
+              <option value="combined70">مجمّع كلي: م.70 (70)</option>
             </select>
           </label>
           <label id="partialMonthsWrap" class="hidden flex-col gap-1 text-xs font-bold text-slate-300">
             شهور النمط الجزئي
             <select id="partialMonthsSelect" class="ctrl-select text-sm">
-              <option value="total30">شهور مجمّعة (30)</option>
-              <option value="split15">شهور تفصيلية (15+15)</option>
+              <option value="total30">م.الشهور (30)</option>
+              <option value="split15">شهر 1 + شهر 2 (15+15)</option>
             </select>
           </label>
-          <button id="splitCombinedBtn" class="ctrl-btn btn-ghost text-xs hidden">مسح المجمّع المحفوظ للبدء بالتفصيل</button>
+          <label id="pre70ColFilterWrap" class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[190px]">
+            تحديد عمود الرصد
+            <select id="pre70ColFilterSelect" class="ctrl-select text-sm">
+              <option value="ALL">الكل (جميع الخانات)</option>
+            </select>
+          </label>
+          <button id="splitCombinedBtn" type="button" class="ctrl-btn btn-ghost text-xs hidden">مسح المجمّع المحفوظ للبدء بالتفصيل</button>
           <input id="pre70SearchInput" class="ctrl-input text-sm flex-1 min-w-[180px]" type="search" placeholder="بحث بالاسم أو رقم الجلوس..." />
         </div>
         <p class="text-xs text-slate-300">
-          تُفتح لوحة الأرقام المدمجة ووضع التركيز تلقائياً دون كيبورد الموبايل. ضغط <strong class="text-amber-300">0</strong> مرتين ← <strong class="text-red-300">غ</strong>، وثالثة ← <strong class="text-amber-300">ع</strong>، ورابعة ← <strong class="text-sky-300">0</strong>.
+          ضغط <strong class="text-amber-300">0</strong> مرة ← 0، ثانية متتالية ← <strong class="text-red-300">غ</strong>، ثالثة ← <strong class="text-amber-300">ع</strong>، رابعة ← <strong class="text-sky-300">0</strong>.
         </p>
         <div id="pre70TableWrap" class="overflow-x-auto"></div>
       </div>
@@ -662,8 +660,8 @@
           <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[190px]">
             الفصل
             <select id="examTermSelect" class="ctrl-select text-sm">
-              <option value="t1">نصف العام (ف<sup>1</sup>)</option>
-              <option value="t2">آخر العام (ف<sup>2</sup>)</option>
+              <option value="t1">نصف العام (ف1)</option>
+              <option value="t2">آخر العام (ف2)</option>
             </select>
           </label>
           <input id="examSearchInput" class="ctrl-input text-sm w-full sm:w-56" type="search" placeholder="بحث..." />
@@ -745,7 +743,7 @@
             الفترة
             <input id="printPeriodInput" class="ctrl-input text-sm w-28" type="text" value="الأولى" />
           </label>
-          <button id="executePrintBtn" class="ctrl-btn btn-gold text-sm">طباعة</button>
+          <button id="executePrintBtn" type="button" class="ctrl-btn btn-gold text-sm">طباعة</button>
         </div>
       </div>
 
@@ -753,16 +751,21 @@
     </section>
   </main>
 
-  <!-- شريط التركيز ثلاثي السطور أثناء الرصد (السابق / الجاري / التالي) -->
+  <!-- وضع التركيز ثلاثي السطور + بطاقة الطالب الحالي -->
   <section id="focusGradingDock" class="no-print fixed inset-x-0 top-0 z-30 hidden p-3 sm:p-4">
     <div class="max-w-2xl mx-auto panel-card p-3 sm:p-4 space-y-2.5 border-amber-300/45">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
+        <div class="flex flex-wrap items-center gap-1.5">
           <span class="badge-gold text-[11px] font-extrabold px-2 py-0.5 rounded-full">وضع التركيز للرصد</span>
-          <span id="focusContextTitle" class="text-xs sm:text-sm font-extrabold text-amber-200 mr-1.5"></span>
+          <span id="focusContextTitle" class="text-xs sm:text-sm font-extrabold text-amber-200"></span>
         </div>
-        <button id="exitFocusModeBtn" class="ctrl-btn btn-ghost text-xs py-1.5 px-2.5">إغلاق اللوحة</button>
+        <button id="exitFocusModeBtn" type="button" class="ctrl-btn btn-ghost text-xs py-1.5 px-2.5">إغلاق اللوحة</button>
       </div>
+      <div id="focusColFilterBar" class="hidden flex items-center gap-2 text-xs">
+        <span class="font-bold text-slate-300 shrink-0">العمود:</span>
+        <select id="focusColFilterSelect" class="ctrl-select text-xs flex-1 py-1.5"></select>
+      </div>
+      <div id="focusStudentCard" class="hidden rounded-xl p-2.5 bg-slate-900/85 border border-sky-300/30 space-y-2"></div>
       <div id="focusThreeRows" class="space-y-1.5"></div>
     </div>
   </section>
@@ -771,32 +774,32 @@
   <aside id="numericKeypad" class="no-print fixed bottom-11 left-3 z-40 hidden w-72 panel-card p-3 border-amber-300/50">
     <div id="keypadDragHandle" class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-sky-300/20" title="اسحب لتحريك لوحة الأرقام">
       <span id="keypadCellMeta" class="text-[11px] font-extrabold text-amber-300 truncate">⋮⋮ لوحة الرصد السريع</span>
-      <button id="closeKeypadBtn" class="text-xs font-bold text-slate-200 hover:text-white px-1.5 py-0.5 rounded bg-slate-800/80">إغلاق اللوحة</button>
+      <button id="closeKeypadBtn" type="button" class="text-xs font-bold text-slate-200 hover:text-white px-1.5 py-0.5 rounded bg-slate-800/80">إغلاق اللوحة</button>
     </div>
     <div class="grid grid-cols-3 gap-1.5 text-sm font-extrabold">
-      <button class="ctrl-btn btn-ghost py-2" data-kp="7">7</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="8">8</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="9">9</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="4">4</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="5">5</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="6">6</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="1">1</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="2">2</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="3">3</button>
-      <button class="ctrl-btn btn-ghost py-2" data-kp="0">0</button>
-      <button class="ctrl-btn btn-diamond py-2" data-kp="HALF">½</button>
-      <button class="ctrl-btn btn-danger py-2" data-kp="BACKSPACE">حذف</button>
-      <button class="ctrl-btn btn-ghost py-2 text-xs" data-kp="PREV">السابق</button>
-      <button class="ctrl-btn btn-gold py-2 text-xs" data-kp="NEXT">التالي</button>
-      <button class="ctrl-btn btn-diamond py-2 text-xs" data-kp="UNDO">تراجع</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="7">7</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="8">8</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="9">9</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="4">4</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="5">5</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="6">6</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="1">1</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="2">2</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="3">3</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2" data-kp="0">0</button>
+      <button type="button" class="ctrl-btn btn-diamond py-2" data-kp="HALF">½</button>
+      <button type="button" class="ctrl-btn btn-danger py-2" data-kp="BACKSPACE">حذف</button>
+      <button type="button" class="ctrl-btn btn-ghost py-2 text-xs" data-kp="PREV">السابق</button>
+      <button type="button" class="ctrl-btn btn-gold py-2 text-xs" data-kp="NEXT">التالي</button>
+      <button type="button" class="ctrl-btn btn-diamond py-2 text-xs" data-kp="UNDO">تراجع</button>
     </div>
-    <button class="ctrl-btn btn-gold w-full mt-1.5 py-2 text-xs" data-kp="FILL_COL">توحيد العمود</button>
+    <button type="button" class="ctrl-btn btn-gold w-full mt-1.5 py-2 text-xs" data-kp="FILL_COL">توحيد العمود</button>
   </aside>
 
   <!-- شريط التذييل المتحرك -->
   <footer class="no-print fixed bottom-0 inset-x-0 z-20 marquee-wrap py-1.5 text-xs font-bold text-amber-200/95">
     <div class="marquee-track">
-      محمود عادل صالح — Almas Edu &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; محمود عادل صالح — Almas Edu &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; محمود عادل صالح — Almas Edu
+      Almas Edu — محمود عادل صالح &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; Almas Edu — محمود عادل صالح &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; Almas Edu — محمود عادل صالح
     </div>
   </footer>
 
@@ -804,7 +807,7 @@
     /* =========================================================
        التخزين وبنية البيانات المستقلة (prep1 / prep2) + قفل الدخول
        ========================================================= */
-    const STORAGE_KEY = "almas_edu_prep_control_v3";
+    const STORAGE_KEY = "almas_edu_prep_control_v4";
 
     function createDefaultSubjects() {
       return [
@@ -870,55 +873,104 @@
       };
     }
 
-    let state = loadState();
-    let activeCellKey = null;
-    let undoSnapshot = null; // تراجع خطوة واحدة (خلية أو توحيد عمود)
-    let zeroCycleState = { cellKey: null, count: 0 };
-    let savedScrollY = 0;
-    let focusModeActive = false;
-    let cellRegistry = []; // قائمة مرتبة لخلايا الرصد الحالية لوضع التركيز والتنقل
+    function hydrateGrade(raw, fallbackLabel) {
+      const base = createEmptyGradeState(fallbackLabel);
+      if (!raw || typeof raw !== "object") return base;
+      return {
+        ...base,
+        ...raw,
+        committeeOverrides: raw.committeeOverrides || {},
+        committeeLocations: raw.committeeLocations || {},
+        students: Array.isArray(raw.students) ? raw.students : [],
+        subjects: Array.isArray(raw.subjects) && raw.subjects.length ? raw.subjects : createDefaultSubjects(),
+        activities: Array.isArray(raw.activities) ? raw.activities : [],
+        preScores: raw.preScores || {},
+        examScores: raw.examScores || {},
+        activityScores: raw.activityScores || {}
+      };
+    }
 
     function loadState() {
+      const fallback = createInitialState();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("almas_edu_prep_control_v3");
+        if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.grades || !parsed.grades.prep1 || !parsed.grades.prep2) {
-          return createInitialState();
-        }
-        if (!parsed.security) parsed.security = { enabled: true, pin: "1234" };
-        if (!parsed.security.pin) parsed.security.pin = "1234";
-        return parsed;
-      } catch (err) {
-        return createInitialState();
+        if (!parsed || !parsed.grades) return fallback;
+        return {
+          ...fallback,
+          ...parsed,
+          school: { ...fallback.school, ...(parsed.school || {}) },
+          security: { ...fallback.security, ...(parsed.security || {}) },
+          grades: {
+            prep1: hydrateGrade(parsed.grades.prep1, "الصف الأول الإعدادي"),
+            prep2: hydrateGrade(parsed.grades.prep2, "الصف الثاني الإعدادي")
+          }
+        };
+      } catch (_) {
+        return fallback;
       }
     }
+
+    let state = loadState();
+    let activeTabId = "setup";
+    let pre70ColFilter = "ALL";
+    let savedScrollY = 0;
+    let focusModeActive = false;
+    let undoStack = [];
+    let zeroCycleState = { targetKey: null, count: 0 };
+
+    /* مصدر الحقيقة الوحيد للخلية النشطة: (contextKind, itemId, studentId, field, term) */
+    let gradingModel = {
+      contextKind: "pre", // "pre" | "act" | "exam"
+      itemId: "arabic",
+      term: "",
+      rows: [],           // [{ studentId, rowLabel, rowSub }]
+      allCols: [],        // [{ field, title, label, max }]
+      visibleCols: []     // [{ field, title, label, max }]
+    };
+
+    let activeCellRef = {
+      studentId: null,
+      field: null
+    };
 
     function gState() {
       return state.grades[state.activeGrade];
     }
 
     function saveState(silent = false) {
+      const d = new Date();
+      state.lastSavedAt = d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       try {
-        state.lastSavedAt = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateStatusBar();
-        if (!silent) showToast("تم الحفظ محلياً", "ok");
-      } catch (err) {
-        showToast("تعذّر الحفظ في المتصفح: " + err.message, "err");
+      } catch (_) {
+        showToast("تعذر الحفظ المحلي — صدّر نسخة JSON فوراً", "err");
       }
+      updateStatusBar();
+      if (!silent) showToast("تم الحفظ محلياً");
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function showToast(msg, type = "ok") {
-      const el = document.getElementById("toastBar");
-      el.textContent = msg;
-      el.className = "no-print fixed top-4 left-4 z-50 max-w-md rounded-xl px-4 py-3 text-sm font-bold shadow-2xl border";
-      if (type === "err") el.classList.add("bg-red-950/95", "border-red-400/60", "text-red-100");
-      else if (type === "warn") el.classList.add("bg-amber-950/95", "border-amber-400/60", "text-amber-100");
-      else el.classList.add("bg-slate-900/95", "border-sky-300/60", "text-sky-100");
-      el.classList.remove("hidden");
+      const bar = document.getElementById("toastBar");
+      const cls = type === "err"
+        ? "bg-red-950/95 border-red-400/60 text-red-100"
+        : type === "warn"
+          ? "bg-amber-950/95 border-amber-400/60 text-amber-100"
+          : "bg-slate-900/95 border-sky-300/50 text-sky-100";
+      bar.className = `no-print fixed top-4 left-4 z-50 max-w-md rounded-xl px-4 py-3 text-sm font-bold shadow-2xl border ${cls}`;
+      bar.textContent = msg;
+      bar.classList.remove("hidden");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+      showToast._timer = setTimeout(() => bar.classList.add("hidden"), 2800);
     }
 
     function askConfirm(title, message) {
@@ -928,35 +980,32 @@
         document.getElementById("confirmMessage").textContent = message;
         modal.classList.remove("hidden");
         modal.classList.add("flex");
-        const finish = (val) => {
+
+        const finish = (ans) => {
           modal.classList.add("hidden");
           modal.classList.remove("flex");
-          document.getElementById("confirmOkBtn").onclick = null;
-          document.getElementById("confirmCancelBtn").onclick = null;
-          resolve(val);
+          okBtn.removeEventListener("click", onOk);
+          cancelBtn.removeEventListener("click", onCancel);
+          resolve(ans);
         };
-        document.getElementById("confirmOkBtn").onclick = () => finish(true);
-        document.getElementById("confirmCancelBtn").onclick = () => finish(false);
+        const okBtn = document.getElementById("confirmOkBtn");
+        const cancelBtn = document.getElementById("confirmCancelBtn");
+        const onOk = () => finish(true);
+        const onCancel = () => finish(false);
+        okBtn.addEventListener("click", onOk);
+        cancelBtn.addEventListener("click", onCancel);
       });
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     /* =========================================================
-       قفل الدخول بالرقم السري + ملء الشاشة
+       قفل الدخول + ملء الشاشة
        ========================================================= */
     function openPinLockGate() {
       exitFocusGradingMode();
-      const overlay = document.getElementById("pinLockOverlay");
       document.getElementById("pinGateSchoolName").textContent = state.school.name;
       document.getElementById("pinUnlockInput").value = "";
       document.getElementById("pinUnlockError").classList.add("hidden");
+      const overlay = document.getElementById("pinLockOverlay");
       overlay.classList.remove("hidden");
       overlay.classList.add("flex");
       setTimeout(() => document.getElementById("pinUnlockInput").focus(), 40);
@@ -964,330 +1013,110 @@
 
     function tryUnlockPin() {
       const entered = String(document.getElementById("pinUnlockInput").value || "").trim();
+      const expected = String((state.security && state.security.pin) || "1234");
       const errEl = document.getElementById("pinUnlockError");
-      if (entered === String(state.security.pin || "1234")) {
+      if (entered === expected) {
         const overlay = document.getElementById("pinLockOverlay");
         overlay.classList.add("hidden");
         overlay.classList.remove("flex");
         errEl.classList.add("hidden");
-        showToast("تم فتح الكنترول");
-      } else {
-        errEl.textContent = "الرقم السري غير صحيح";
-        errEl.classList.remove("hidden");
+        return;
       }
+      errEl.textContent = "الرقم السري غير صحيح";
+      errEl.classList.remove("hidden");
     }
 
     async function toggleFullscreen() {
       try {
         if (!document.fullscreenElement) {
-          if (!document.documentElement.requestFullscreen) {
-            showToast("ملء الشاشة غير مدعوم داخل هذا العارض (WebView)", "warn");
-            return;
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            showToast("ملء الشاشة غير مدعوم في هذا المتصفح", "warn");
           }
-          await document.documentElement.requestFullscreen();
         } else if (document.exitFullscreen) {
           await document.exitFullscreen();
         }
-      } catch (err) {
-        showToast("تعذّر تفعيل ملء الشاشة داخل هذا العارض", "warn");
+      } catch (_) {
+        showToast("تعذر تبديل ملء الشاشة هنا", "warn");
       }
     }
 
     /* =========================================================
-       الترتيب الأبجدي العربي بمفتاح فرز منفصل (يحفظ الـ كما هي)
+       الفرز الأبجدي العربي + الجلوس + اللجان + الكتشنة
        ========================================================= */
     function normalizeArabicSortKey(name) {
-      let key = String(name || "")
+      let s = String(name || "")
         .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
         .replace(/[أإآ]/g, "ا")
         .replace(/ى/g, "ي")
         .replace(/\s+/g, " ")
         .trim();
       if (gState().normalizeAbd) {
-        key = key.replace(/(^|\s)عبد\s+/g, "$1عبد");
+        s = s.replace(/(^|\s)عبد\s+/g, "$1عبد");
       }
-      return key;
+      return s;
     }
 
-    function reindexSerials() {
-      gState().students.forEach((st, idx) => { st.serial = idx + 1; });
-    }
-
-    async function sortStudentsArabic() {
-      const g = gState();
-      if (g.sortLocked) {
-        const ok = await askConfirm("الترتيب مقفول بعد الجلوس", "تغيير الترتيب الآن قد يغيّر مطابقة الجلوس والبطاقات. هل تريد التجاوز والترتيب؟");
-        if (!ok) return;
-      }
-      g.students.sort((a, b) => {
-        const ka = normalizeArabicSortKey(a.name);
-        const kb = normalizeArabicSortKey(b.name);
-        if (ka < kb) return -1;
-        if (ka > kb) return 1;
-        return a.importIndex - b.importIndex;
-      });
-      reindexSerials();
-      saveState();
-      refreshAll();
-      showToast("تم الترتيب الأبجدي العربي وتحديث المسلسل");
-    }
-
-    /* =========================================================
-       اللجان وأرقام الجلوس
-       ========================================================= */
-    function getCommitteeLocation(committeeNo) {
-      return gState().committeeLocations[committeeNo] || `مقر لجنة ${committeeNo}`;
-    }
-
-    function assignCommitteesOnly() {
-      const g = gState();
-      const defSize = Math.max(1, Number(g.defaultCommitteeSize) || 20);
-      let idx = 0;
-      let comm = 1;
-      while (idx < g.students.length) {
-        const cap = Math.max(1, Number(g.committeeOverrides[comm]) || defSize);
-        for (let k = 0; k < cap && idx < g.students.length; k++, idx++) {
-          g.students[idx].committee = comm;
-        }
-        comm++;
-      }
-    }
-
-    async function generateSeatNumbersAndCommittees() {
-      const g = gState();
-      if (!g.students.length) {
-        showToast("استورد أسماء الطلاب أولاً", "warn");
-        return;
-      }
-      if (g.sortLocked) {
-        const ok = await askConfirm("إعادة توليد أرقام الجلوس", "أرقام الجلوس مولّدة بالفعل. هل تريد إعادة التوليد؟");
-        if (!ok) return;
-      }
-      g.seatStart = Math.max(1, Number(document.getElementById("seatStartInput").value) || 101);
-      g.seatStep = Math.max(1, Number(document.getElementById("seatStepInput").value) || 1);
-      g.seatJumpMode = document.getElementById("seatJumpMode").value;
-
-      assignCommitteesOnly();
-
-      let currentSeat = g.seatStart;
-      let prevComm = null;
-      g.students.forEach((st, idx) => {
-        if (idx > 0) {
-          if (g.seatJumpMode === "100" && st.committee !== prevComm) {
-            currentSeat = (Math.floor((currentSeat - 1) / 100) + 1) * 100 + 1;
-          } else {
-            currentSeat += g.seatStep;
-          }
-        }
-        st.seatNo = currentSeat;
-        prevComm = st.committee;
-      });
-
-      g.sortLocked = true;
-      saveState();
-      refreshAll();
-      showToast("تم توليد الجلوس واللجان وقفل الترتيب الأبجدي");
-    }
-
-    /* =========================================================
-       الكتشنة: مجموعات متوازنة ببداية سري مستقلة لكل مجموعة
-       ========================================================= */
-    function fisherYates(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function ensureSecretGroupDefaults(g) {
-      const count = Math.min(12, Math.max(1, Number(g.secretGroupCount) || 3));
-      g.secretGroupCount = count;
-      if (!Array.isArray(g.secretGroupStarts)) g.secretGroupStarts = [101, 501, 801];
-      const presets = [101, 501, 801, 1101, 1401, 1701, 2001, 2301, 2601, 2901, 3201, 3501];
-      while (g.secretGroupStarts.length < count) {
-        const idx = g.secretGroupStarts.length;
-        const prev = Number(g.secretGroupStarts[idx - 1]) || 101;
-        g.secretGroupStarts.push(presets[idx] || prev + 300);
-      }
-    }
-
-    function computeBalancedGroupSlices(students, groupCount) {
-      const n = students.length;
-      const gCount = Math.min(12, Math.max(1, Number(groupCount) || 3));
-      const base = Math.floor(n / gCount);
-      const rem = n % gCount;
-      const slices = [];
-      let startIdx = 0;
-
-      for (let gIdx = 0; gIdx < gCount; gIdx++) {
-        const size = base + (gIdx < rem ? 1 : 0);
-        const items = students.slice(startIdx, startIdx + size);
-        const seats = items.map((s) => s.seatNo).filter((v) => v != null);
-        slices.push({
-          groupNo: gIdx + 1,
-          startIdx,
-          size,
-          items,
-          serialFrom: items.length ? items[0].serial : null,
-          serialTo: items.length ? items[items.length - 1].serial : null,
-          seatFrom: seats.length ? Math.min(...seats) : null,
-          seatTo: seats.length ? Math.max(...seats) : null
-        });
-        startIdx += size;
-      }
-      return slices;
-    }
-
-    function buildGroupSecretNumbers(size, startVal, innerOrder) {
-      const pool = Array.from({ length: size }, (_, k) => startVal + k);
-      if (innerOrder !== "shuffled" || size <= 2) return pool;
-      let shuffled = fisherYates(pool);
-      for (let attempt = 0; attempt < 12; attempt++) {
-        let adjacent = false;
-        for (let i = 1; i < shuffled.length; i++) {
-          if (Math.abs(shuffled[i] - shuffled[i - 1]) === 1) {
-            adjacent = true;
-            break;
-          }
-        }
-        if (!adjacent) break;
-        shuffled = fisherYates(pool);
-      }
-      return shuffled;
-    }
-
-    function assignSecretsByGroups(students, groupCount, groupStarts, innerOrder, subjectOffset = 0) {
-      const slices = computeBalancedGroupSlices(students, groupCount);
-      const out = new Array(students.length);
-      slices.forEach((sl, gIdx) => {
-        const startVal = (Number(groupStarts[gIdx]) || (101 + gIdx * 400)) + subjectOffset;
-        const nums = buildGroupSecretNumbers(sl.size, startVal, innerOrder);
-        sl.items.forEach((_, localIdx) => {
-          out[sl.startIdx + localIdx] = { groupNo: sl.groupNo, secret: nums[localIdx] };
-        });
-      });
-      return out;
-    }
-
-    function hasAnyExamScores(g) {
-      return Object.values(g.examScores || {}).some((subjMap) =>
-        Object.values(subjMap || {}).some((rec) =>
-          rec && (rec.t1 != null || (rec.t1Status && rec.t1Status !== "present") ||
-                  rec.t2 != null || (rec.t2Status && rec.t2Status !== "present"))
-        )
-      );
-    }
-
-    function downloadJsonBackup(bothGrades = true) {
-      const payload = bothGrades
-        ? state
-        : {
-            school: state.school,
-            security: state.security,
-            activeGrade: state.activeGrade,
-            examType: state.examType,
-            grades: { [state.activeGrade]: gState() }
-          };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `prep_control_${bothGrades ? "all" : state.activeGrade}_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    async function runSecretShuffling() {
-      const g = gState();
-      ensureSecretGroupDefaults(g);
-      if (!g.students.length) {
-        showToast("أضف الطلاب أولاً قبل الكتشنة", "warn");
-        return;
-      }
-      g.secretGroupCount = Math.min(12, Math.max(1, Number(document.getElementById("secretGroupCount").value) || 3));
-      g.secretInnerOrder = document.getElementById("secretInnerOrder").value;
-      g.secretScope = document.getElementById("secretScopeSelect").value;
-      ensureSecretGroupDefaults(g);
-
-      if (hasAnyExamScores(g)) {
-        const ok1 = await askConfirm("تحذير قفل الكتشنة", "توجد درجات تحريري مرصودة بالفعل. هل تريد إعادة الكتشنة؟");
-        if (!ok1) return;
-        const ok2 = await askConfirm("نسخة احتياطية تلقائية", "سيتم تنزيل نسخة JSON تلقائياً قبل إعادة الكتشنة.");
-        if (!ok2) return;
-        downloadJsonBackup(true);
-      }
-
-      const unified = assignSecretsByGroups(g.students, g.secretGroupCount, g.secretGroupStarts, g.secretInnerOrder, 0);
-      g.students.forEach((st, idx) => {
-        st.secretGroup = unified[idx].groupNo;
-        st.secretNo = unified[idx].secret;
-        st.subjectSecrets = {};
-      });
-
-      if (g.secretScope === "perSubject") {
-        g.subjects.forEach((subj, sIdx) => {
-          const list = assignSecretsByGroups(g.students, g.secretGroupCount, g.secretGroupStarts, g.secretInnerOrder, sIdx * 23);
-          g.students.forEach((st, idx) => { st.subjectSecrets[subj.id] = list[idx].secret; });
-        });
-      } else {
-        g.subjects.forEach((subj) => {
-          g.students.forEach((st) => { st.subjectSecrets[subj.id] = st.secretNo; });
-        });
-      }
-
-      saveState();
-      refreshAll();
-      showToast(`تم تنفيذ الكتشنة على ${g.secretGroupCount} مجموعات`);
-    }
-
-    function getStudentSecret(st, subjectId) {
-      const g = gState();
-      if (g.secretScope === "perSubject" && st.subjectSecrets && st.subjectSecrets[subjectId] != null) {
-        return st.subjectSecrets[subjectId];
-      }
-      return st.secretNo ?? null;
-    }
-
-    /* =========================================================
-       استيراد الأسماء (عمود واحد) وفحص التشابه
-       ========================================================= */
     function parseNamesText(rawText) {
       const lines = String(rawText || "").split(/\r?\n/);
       const out = [];
-      lines.forEach((line, idx) => {
-        const firstCol = line.split(/[,\t;]/)[0].replace(/^"|"$/g, "").replace(/\s+/g, " ").trim();
-        if (!firstCol) return;
-        if (idx === 0 && /^(الاسم|اسم الطالب|name)$/i.test(firstCol)) return;
-        out.push(firstCol);
-      });
+      for (let i = 0; i < lines.length; i++) {
+        const firstCol = lines[i].split(/\t|,/)[0];
+        const clean = String(firstCol || "").replace(/^["']|["']$/g, "").replace(/\s+/g, " ").trim();
+        if (!clean) continue;
+        if (i === 0 && /^(الاسم|اسم الطالب|الاسم الرباعي|name)$/i.test(clean)) continue;
+        out.push(clean);
+      }
       return out;
+    }
+
+    function reindexSerials() {
+      gState().students.forEach((st, idx) => {
+        st.serial = idx + 1;
+      });
+    }
+
+    function checkDuplicateNamesWarning() {
+      const box = document.getElementById("duplicateWarningBox");
+      const map = new Map();
+      gState().students.forEach((st) => {
+        const k = normalizeArabicSortKey(st.name);
+        map.set(k, (map.get(k) || 0) + 1);
+      });
+      const dups = [...map.entries()].filter(([, c]) => c > 1).map(([k, c]) => `${k} (${c})`);
+      if (!dups.length) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.textContent = `تنبيه تشابه أسماء (دون حذف): ${dups.join(" • ")}`;
     }
 
     function addStudentsBatch(names) {
       const g = gState();
-      const maxCap = Math.min(500, Math.max(1, Number(g.maxCap) || 500));
       if (!names.length) {
-        showToast("لم يتم العثور على أسماء صالحة", "warn");
+        showToast("لا توجد أسماء صالحة للاستيراد", "warn");
         return;
       }
-      const remaining = maxCap - g.students.length;
+      const remaining = g.maxCap - g.students.length;
       if (remaining <= 0) {
-        showToast(`تم بلوغ الحد الأقصى للصف (${maxCap} طالب)`, "err");
+        showToast(`تم بلوغ الحد الأقصى (${g.maxCap})`, "err");
         return;
       }
+      const accepted = names.slice(0, remaining);
+      let maxSeat = g.students.reduce((m, s) => (s.seatNo != null && s.seatNo > m ? s.seatNo : m), 0);
 
-      const toAdd = names.slice(0, remaining);
-      let maxSeat = g.students.reduce((m, s) => Math.max(m, Number(s.seatNo) || 0), (g.seatStart || 101) - 1);
-
-      toAdd.forEach((name) => {
+      accepted.forEach((name) => {
+        const seatNo = g.sortLocked ? (maxSeat ? maxSeat + g.seatStep : g.seatStart) : null;
+        if (seatNo !== null) maxSeat = seatNo;
         g.students.push({
-          id: "S_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          id: `st_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name,
           importIndex: g.nextImportIndex++,
           serial: g.students.length + 1,
-          name,
-          seatNo: g.sortLocked ? ++maxSeat : null,
+          seatNo,
           committee: null,
           secretGroup: null,
           secretNo: null,
@@ -1299,41 +1128,245 @@
       reindexSerials();
       saveState();
       refreshAll();
-      showToast(toAdd.length < names.length ? `أُضيف ${toAdd.length} لبلوغ الحد الأقصى (${maxCap})` : `أُضيف ${toAdd.length} طالباً`);
+      if (names.length > accepted.length) {
+        showToast(`تم استيراد ${accepted.length} طالباً وتجاهل ${names.length - accepted.length} لتجاوز الحد الأقصى`, "warn");
+      }
     }
 
-    function checkDuplicateNamesWarning() {
-      const counts = {};
-      gState().students.forEach((s) => {
-        const k = normalizeArabicSortKey(s.name);
-        counts[k] = (counts[k] || 0) + 1;
+    async function sortStudentsArabic() {
+      const g = gState();
+      if (g.sortLocked) {
+        const ok = await askConfirm("الترتيب مقفول", "إعادة الترتيب الأبجدي قد تخالف أرقام الجلوس المطبوعة. متابعة؟");
+        if (!ok) return;
+      }
+      const letters = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+      const rankChar = (ch) => {
+        const idx = letters.indexOf(ch);
+        return idx === -1 ? 200 + ch.charCodeAt(0) : idx;
+      };
+      const cmpArabic = (a, b) => {
+        const ka = normalizeArabicSortKey(a.name);
+        const kb = normalizeArabicSortKey(b.name);
+        const len = Math.min(ka.length, kb.length);
+        for (let i = 0; i < len; i++) {
+          if (ka[i] !== kb[i]) return rankChar(ka[i]) - rankChar(kb[i]);
+        }
+        if (ka.length !== kb.length) return ka.length - kb.length;
+        return a.importIndex - b.importIndex;
+      };
+      g.students.sort(cmpArabic);
+      reindexSerials();
+      saveState();
+      refreshAll();
+    }
+
+    function getCommitteeCap(committeeNo) {
+      const g = gState();
+      const custom = Number(g.committeeOverrides[committeeNo]);
+      return custom > 0 ? custom : g.defaultCommitteeSize;
+    }
+
+    function getCommitteeLocation(committeeNo) {
+      const loc = String(gState().committeeLocations[committeeNo] || "").trim();
+      return loc || `مقر لجنة ${committeeNo}`;
+    }
+
+    function assignCommitteesOnly() {
+      const g = gState();
+      let committeeNo = 1;
+      let countInCurrent = 0;
+      g.students.forEach((st) => {
+        if (countInCurrent >= getCommitteeCap(committeeNo)) {
+          committeeNo++;
+          countInCurrent = 0;
+        }
+        st.committee = committeeNo;
+        countInCurrent++;
       });
-      const dups = Object.entries(counts).filter(([, c]) => c > 1);
-      const box = document.getElementById("duplicateWarningBox");
-      if (!dups.length) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
+    }
+
+    async function generateSeatNumbersAndCommittees() {
+      const g = gState();
+      if (!g.students.length) {
+        showToast("أضف طلاباً أولاً", "warn");
         return;
       }
-      box.classList.remove("hidden");
-      box.innerHTML = "<strong>تنبيه تشابه أسماء (دون حذف):</strong> " +
-        dups.map(([k, c]) => `${escapeHtml(k)} (${c})`).join(" • ");
+      if (g.sortLocked) {
+        const ok = await askConfirm("إعادة توليد أرقام الجلوس", "تم توليد الجلوس مسبقاً. إعادة التوليد ستغيّر الأرقام الحالية.");
+        if (!ok) return;
+      }
+      g.seatStart = Math.max(1, Number(document.getElementById("seatStartInput").value) || 101);
+      g.seatStep = Math.max(1, Number(document.getElementById("seatStepInput").value) || 1);
+      g.seatJumpMode = document.getElementById("seatJumpMode").value;
+
+      assignCommitteesOnly();
+
+      let currentSeat = g.seatStart;
+      let prevCommittee = null;
+      g.students.forEach((st) => {
+        if (prevCommittee !== null && st.committee !== prevCommittee && g.seatJumpMode === "100") {
+          currentSeat = Math.ceil(currentSeat / 100) * 100 + 1;
+        }
+        st.seatNo = currentSeat;
+        currentSeat += g.seatStep;
+        prevCommittee = st.committee;
+      });
+
+      g.sortLocked = true;
+      saveState();
+      refreshAll();
+    }
+
+    function ensureSecretGroupDefaults(g) {
+      const count = Math.min(12, Math.max(1, Number(g.secretGroupCount) || 3));
+      g.secretGroupCount = count;
+      if (!Array.isArray(g.secretGroupStarts)) g.secretGroupStarts = [];
+      for (let i = 0; i < count; i++) {
+        const cur = Number(g.secretGroupStarts[i]);
+        if (!cur || cur < 1) {
+          g.secretGroupStarts[i] = i === 0 ? 101 : Math.max(101 + i * 400, (Number(g.secretGroupStarts[i - 1]) || 101) + 400);
+        }
+      }
+      g.secretGroupStarts = g.secretGroupStarts.slice(0, count);
+    }
+
+    function computeBalancedGroupSlices(students, groupCount) {
+      const n = students.length;
+      const k = Math.max(1, groupCount);
+      const base = Math.floor(n / k);
+      const rem = n % k;
+      const slices = [];
+      let offset = 0;
+
+      for (let idx = 0; idx < k; idx++) {
+        const size = base + (idx < rem ? 1 : 0);
+        const items = students.slice(offset, offset + size);
+        const seats = items.map((s) => s.seatNo).filter((v) => v != null);
+        slices.push({
+          groupNo: idx + 1,
+          size,
+          items,
+          serialFrom: items.length ? items[0].serial : null,
+          serialTo: items.length ? items[items.length - 1].serial : null,
+          seatFrom: seats.length ? Math.min(...seats) : null,
+          seatTo: seats.length ? Math.max(...seats) : null
+        });
+        offset += size;
+      }
+      return slices;
+    }
+
+    function shuffleFisherYates(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function buildGroupedSecretMap(students, groupCount, groupStarts, innerOrder) {
+      const slices = computeBalancedGroupSlices(students, groupCount);
+      const used = new Set();
+      const map = {};
+
+      slices.forEach((sl, idx) => {
+        let cursor = Math.max(1, Number(groupStarts[idx]) || (101 + idx * 400));
+        const codes = [];
+        for (let i = 0; i < sl.items.length; i++) {
+          while (used.has(cursor)) cursor++;
+          used.add(cursor);
+          codes.push(cursor);
+          cursor++;
+        }
+        const assignedCodes = innerOrder === "shuffled" ? shuffleFisherYates(codes) : codes;
+        sl.items.forEach((st, i) => {
+          map[st.id] = { secretNo: assignedCodes[i], secretGroup: sl.groupNo };
+        });
+      });
+
+      return map;
+    }
+
+    function hasAnyExamScores() {
+      const ex = gState().examScores;
+      return Object.values(ex).some((bySubj) =>
+        Object.values(bySubj || {}).some((r) => r && (r.t1 !== null || r.t2 !== null || r.t1Status !== "present" || r.t2Status !== "present"))
+      );
+    }
+
+    async function runSecretShuffling() {
+      const g = gState();
+      if (!g.students.length) {
+        showToast("أضف طلاباً أولاً", "warn");
+        return;
+      }
+      if (hasAnyExamScores()) {
+        const ok1 = await askConfirm("تحذير: بدأ رصد التحريري", "إعادة الكتشنة قد تربك مطابقة كراسات الإجابة.");
+        if (!ok1) return;
+        const ok2 = await askConfirm("تأكيد ثانٍ", "تنزيل نسخة احتياطية JSON تلقائياً ثم تنفيذ الكتشنة؟");
+        if (!ok2) return;
+        downloadJsonBackup(false);
+      }
+
+      g.secretGroupCount = Math.min(12, Math.max(1, Number(document.getElementById("secretGroupCount").value) || 3));
+      g.secretInnerOrder = document.getElementById("secretInnerOrder").value;
+      g.secretScope = document.getElementById("secretScopeSelect").value;
+      ensureSecretGroupDefaults(g);
+
+      const generalMap = buildGroupedSecretMap(g.students, g.secretGroupCount, g.secretGroupStarts, g.secretInnerOrder);
+      g.students.forEach((st) => {
+        st.secretNo = generalMap[st.id].secretNo;
+        st.secretGroup = generalMap[st.id].secretGroup;
+        st.subjectSecrets = {};
+      });
+
+      g.subjects.forEach((subj, sIdx) => {
+        if (g.secretScope === "unified") {
+          g.students.forEach((st) => { st.subjectSecrets[subj.id] = st.secretNo; });
+        } else {
+          const shiftedStarts = g.secretGroupStarts.map((v) => Math.max(1, Number(v) + sIdx * 20));
+          const subjMap = buildGroupedSecretMap(g.students, g.secretGroupCount, shiftedStarts, g.secretInnerOrder);
+          g.students.forEach((st) => { st.subjectSecrets[subj.id] = subjMap[st.id].secretNo; });
+        }
+      });
+
+      saveState();
+      refreshAll();
+    }
+
+    function getStudentSecret(st, subjId) {
+      if (gState().secretScope === "unified") return st.secretNo ?? null;
+      return (st.subjectSecrets && st.subjectSecrets[subjId] != null) ? st.subjectSecrets[subjId] : (st.secretNo ?? null);
+    }
+
+    function downloadJsonBackup(bothGrades) {
+      const payload = bothGrades
+        ? state
+        : {
+            school: state.school,
+            security: state.security,
+            activeGrade: state.activeGrade,
+            examType: state.examType,
+            grades: { [state.activeGrade]: gState() }
+          };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = bothGrades ? "almas_prep_control_all.json" : `almas_prep_control_${state.activeGrade}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     /* =========================================================
-       حساب الـ 70 المرن والتحريري + لوحة الأرقام + وضع التركيز
+       محرك الـ 70 المرن + شرط ربع التحريري
        ========================================================= */
-    function formatCellValue(val, status) {
-      if (status === "absent") return "غ";
-      if (status === "excused") return "ع";
-      return val === null || val === undefined ? "" : String(val);
-    }
-
-    function getPreRecord(itemId, studentId) {
+    function getPreRecord(subjId, studentId) {
       const g = gState();
-      if (!g.preScores[itemId]) g.preScores[itemId] = {};
-      if (!g.preScores[itemId][studentId]) {
-        g.preScores[itemId][studentId] = {
+      if (!g.preScores[subjId]) g.preScores[subjId] = {};
+      if (!g.preScores[subjId][studentId]) {
+        g.preScores[subjId][studentId] = {
           cw: [null, null, null],
           cwTotal: null,
           months: [null, null],
@@ -1342,77 +1375,99 @@
           status: "present"
         };
       }
-      return g.preScores[itemId][studentId];
+      return g.preScores[subjId][studentId];
     }
 
-    function readPreField(rec, f) {
-      if (f === "cw0") return rec.cw[0];
-      if (f === "cw1") return rec.cw[1];
-      if (f === "cw2") return rec.cw[2];
-      if (f === "m0") return rec.months[0];
-      if (f === "m1") return rec.months[1];
-      return rec[f];
+    function getExamRecord(subjId, studentId) {
+      const g = gState();
+      if (!g.examScores[subjId]) g.examScores[subjId] = {};
+      if (!g.examScores[subjId][studentId]) {
+        g.examScores[subjId][studentId] = {
+          t1: null,
+          t1Status: "present",
+          t1Verified: false,
+          t2: null,
+          t2Status: "present",
+          t2Verified: false
+        };
+      }
+      return g.examScores[subjId][studentId];
     }
 
-    function writePreField(rec, f, val) {
-      if (f === "cw0") rec.cw[0] = val;
-      else if (f === "cw1") rec.cw[1] = val;
-      else if (f === "cw2") rec.cw[2] = val;
-      else if (f === "m0") rec.months[0] = val;
-      else if (f === "m1") rec.months[1] = val;
-      else rec[f] = val;
+    function getActRecord(actId, studentId) {
+      const g = gState();
+      if (!g.activityScores[actId]) g.activityScores[actId] = {};
+      if (!g.activityScores[actId][studentId]) {
+        g.activityScores[actId][studentId] = {
+          direct: null,
+          pre70: null,
+          exam: null,
+          t1: null,
+          t2: null,
+          grade: "",
+          status: "present"
+        };
+      }
+      return g.activityScores[actId][studentId];
     }
 
-    function sumDefined(arr) {
-      const nums = (arr || []).filter((v) => v !== null && v !== undefined);
-      return nums.length ? nums.reduce((a, b) => a + b, 0) : null;
+    function sumNullable(arr) {
+      const valid = arr.filter((v) => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+      if (!valid.length) return null;
+      return valid.reduce((acc, v) => acc + Number(v), 0);
     }
 
-    function computePre70(rec, mode, partialMonthsMode = "total30") {
-      if (!rec) return { total: null, status: "present" };
-      if (rec.status === "absent" || rec.status === "excused") return { total: null, status: rec.status };
+    function computePre70(rec, mode, partialMonthsMode) {
+      if (!rec) return { total: null, cwSum: null, monthsSum: null, status: "present" };
+      if (rec.status === "absent" || rec.status === "excused") {
+        return { total: null, cwSum: null, monthsSum: null, status: rec.status };
+      }
+      const cwDetail = sumNullable(rec.cw || []);
+      const monthsDetail = sumNullable(rec.months || []);
 
-      if (mode === "combined70") return { total: rec.preExam70 ?? null, status: "present" };
       if (mode === "detailed") {
-        const s = sumDefined([...(rec.cw || []), ...(rec.months || [])]);
-        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+        return { total: sumNullable([cwDetail, monthsDetail]), cwSum: cwDetail, monthsSum: monthsDetail, status: "present" };
       }
       if (mode === "partial") {
-        const mPart = partialMonthsMode === "split15" ? sumDefined(rec.months || []) : rec.monthsTotal;
-        const s = sumDefined([rec.cwTotal, mPart]);
-        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+        const cwPart = rec.cwTotal !== null ? rec.cwTotal : cwDetail;
+        const mPart = partialMonthsMode === "split15" ? monthsDetail : (rec.monthsTotal !== null ? rec.monthsTotal : monthsDetail);
+        return { total: sumNullable([cwPart, mPart]), cwSum: cwPart, monthsSum: mPart, status: "present" };
       }
       if (mode === "cwDetailedMonthsTotal") {
-        const s = sumDefined([...(rec.cw || []), rec.monthsTotal]);
-        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+        const mPart = rec.monthsTotal !== null ? rec.monthsTotal : monthsDetail;
+        return { total: sumNullable([cwDetail, mPart]), cwSum: cwDetail, monthsSum: mPart, status: "present" };
       }
-      return { total: null, status: "present" };
+      const fallback = sumNullable([rec.cwTotal !== null ? rec.cwTotal : cwDetail, rec.monthsTotal !== null ? rec.monthsTotal : monthsDetail]);
+      return {
+        total: rec.preExam70 !== null ? rec.preExam70 : fallback,
+        cwSum: rec.cwTotal !== null ? rec.cwTotal : cwDetail,
+        monthsSum: rec.monthsTotal !== null ? rec.monthsTotal : monthsDetail,
+        status: "present"
+      };
     }
 
     function switchSubjectEntryMode(subj, nextMode) {
       const prevMode = subj.entryMode;
       if (prevMode === nextMode) return;
       const g = gState();
-      if (nextMode === "combined70") {
-        g.students.forEach((st) => {
-          const rec = getPreRecord(subj.id, st.id);
-          const calc = computePre70(rec, prevMode, subj.partialMonthsMode);
-          if (calc.total !== null) rec.preExam70 = calc.total;
-        });
-      }
+      g.students.forEach((st) => {
+        const rec = getPreRecord(subj.id, st.id);
+        const calc = computePre70(rec, prevMode, subj.partialMonthsMode);
+        if (nextMode === "combined70" && calc.total !== null) {
+          rec.preExam70 = calc.total;
+        }
+        if (nextMode === "partial") {
+          const cwDetail = sumNullable(rec.cw || []);
+          if (rec.cwTotal === null && cwDetail !== null) rec.cwTotal = cwDetail;
+          const mDetail = sumNullable(rec.months || []);
+          if (rec.monthsTotal === null && mDetail !== null) rec.monthsTotal = mDetail;
+        }
+        if (nextMode === "cwDetailedMonthsTotal") {
+          const mDetail = sumNullable(rec.months || []);
+          if (rec.monthsTotal === null && mDetail !== null) rec.monthsTotal = mDetail;
+        }
+      });
       subj.entryMode = nextMode;
-    }
-
-    function getExamRecord(subjectId, studentId) {
-      const g = gState();
-      if (!g.examScores[subjectId]) g.examScores[subjectId] = {};
-      if (!g.examScores[subjectId][studentId]) {
-        g.examScores[subjectId][studentId] = {
-          t1: null, t1Status: "present", t1Verified: false,
-          t2: null, t2Status: "present", t2Verified: false
-        };
-      }
-      return g.examScores[subjectId][studentId];
     }
 
     function getQuarterThreshold(examMax) {
@@ -1422,159 +1477,214 @@
 
     function evaluateStudentSubject(st, subj) {
       const preRec = getPreRecord(subj.id, st.id);
-      const pre = computePre70(preRec, subj.entryMode, subj.partialMonthsMode);
-      const ex = getExamRecord(subj.id, st.id);
-      const examMax = Math.max(1, Number(subj.examMax) || 30);
+      const exRec = getExamRecord(subj.id, st.id);
+      const preCalc = computePre70(preRec, subj.entryMode, subj.partialMonthsMode);
+      const examMax = Number(subj.examMax) || 30;
       const quarterMin = getQuarterThreshold(examMax);
       const maxTotal = 70 + examMax;
       const passMin = (Number(subj.passPct) / 100) * maxTotal;
 
-      const t1Val = ex.t1Status === "present" ? ex.t1 : null;
-      const t2Val = ex.t2Status === "present" ? ex.t2 : null;
-      const activeExam = state.examType === "آخر العام" ? (t2Val ?? t1Val) : t1Val;
-      const hasAny = pre.total !== null || activeExam !== null || ex.t1Status !== "present" || ex.t2Status !== "present";
-      const total = hasAny ? (pre.total ?? 0) + (activeExam ?? 0) : null;
+      const isMidYear = state.examType === "نصف العام";
+      const activeExam = isMidYear ? exRec.t1 : (exRec.t2 !== null ? exRec.t2 : exRec.t1);
+      const activeStatus = isMidYear ? exRec.t1Status : (exRec.t2 !== null || exRec.t2Status !== "present" ? exRec.t2Status : exRec.t1Status);
+      const total = preCalc.total === null && activeExam === null ? null : (preCalc.total ?? 0) + (activeExam ?? 0);
 
-      const needQ = subj.requireQuarter !== false;
-      const q1Ok = !needQ || (t1Val !== null && t1Val >= quarterMin);
-      const q2Ok = !needQ || (t2Val !== null && t2Val >= quarterMin);
-
-      let statusLabel = "—";
-      let reason = "";
-      let passed = true;
-
-      if (!hasAny) {
-        statusLabel = "غير مرصود";
-        passed = false;
-      } else if (state.examType === "نصف العام") {
-        if (ex.t1Status === "absent") {
-          statusLabel = "غائب (ف1)";
-          passed = false;
-        } else if (ex.t1Status === "excused") {
-          statusLabel = "عذر (ف1)";
-          passed = false;
-        } else if (needQ && t1Val !== null && !q1Ok) {
-          statusLabel = "دون ربع التحريري (ف1)";
-          passed = true;
-        } else if (total < passMin) {
-          statusLabel = "دون حد النجاح";
-          passed = false;
-        } else {
-          statusLabel = "مطابق";
-          passed = true;
-        }
-      } else {
-        const qAny = q1Ok || q2Ok;
-        if (!qAny && total >= passMin) {
-          statusLabel = "راسب";
-          reason = "عدم تحقق ربع التحريري";
-          passed = false;
-        } else if (!qAny) {
-          statusLabel = "راسب";
-          reason = "دون الربع والمجموع";
-          passed = false;
-        } else if (total < passMin) {
-          statusLabel = "راسب";
-          reason = "دون حد النجاح";
-          passed = false;
-        } else {
-          statusLabel = "ناجح";
-          passed = true;
-        }
+      if (isMidYear) {
+        const belowQ1 = subj.requireQuarter !== false && (exRec.t1Status !== "present" || exRec.t1 === null || exRec.t1 < quarterMin);
+        return {
+          pre70: preCalc.total,
+          activeExam,
+          examStatus: activeStatus,
+          total,
+          maxTotal,
+          passed: true,
+          reason: belowQ1 ? "دون ربع التحريري (ف1)" : "",
+          statusLabel: belowQ1 ? "تنبيه: دون ربع التحريري (ف1)" : "مؤشر نصف العام"
+        };
       }
 
-      return {
-        pre70: pre.total,
-        examT1: t1Val,
-        examT2: t2Val,
-        activeExam,
-        total,
-        maxTotal,
-        passMin,
-        quarterMin,
-        statusLabel,
-        reason,
-        passed,
-        examStatus: state.examType === "آخر العام" ? ex.t2Status : ex.t1Status
-      };
+      const q1Ok = exRec.t1Status === "present" && exRec.t1 !== null && exRec.t1 >= quarterMin;
+      const q2Ok = exRec.t2Status === "present" && exRec.t2 !== null && exRec.t2 >= quarterMin;
+      const quarterOk = subj.requireQuarter === false ? true : (q1Ok || q2Ok);
+      const totalOk = total !== null && total >= passMin;
+
+      if (!quarterOk) {
+        return { pre70: preCalc.total, activeExam, examStatus: activeStatus, total, maxTotal, passed: false, reason: "عدم تحقق ربع التحريري", statusLabel: "عدم تحقق ربع التحريري" };
+      }
+      if (!totalOk) {
+        return { pre70: preCalc.total, activeExam, examStatus: activeStatus, total, maxTotal, passed: false, reason: "دون حد النجاح", statusLabel: "دون حد النجاح" };
+      }
+      return { pre70: preCalc.total, activeExam, examStatus: activeStatus, total, maxTotal, passed: true, reason: "", statusLabel: "ناجح" };
     }
 
-    function readCellMetaState(meta) {
-      const g = gState();
-      if (meta.scoreKind === "pre") {
-        const rec = getPreRecord(meta.itemId, meta.sid);
-        return { value: readPreField(rec, meta.field), status: rec.status || "present" };
-      }
-      if (meta.scoreKind === "exam") {
-        const rec = getExamRecord(meta.itemId, meta.sid);
-        return meta.term === "t1"
-          ? { value: rec.t1, status: rec.t1Status || "present" }
-          : { value: rec.t2, status: rec.t2Status || "present" };
-      }
-      const cur = ((g.activityScores[meta.itemId] || {})[meta.sid]) || {};
-      return { value: cur[meta.field] ?? null, status: cur[meta.field + "_status"] || "present" };
+    /* =========================================================
+       مصدر الحقيقة الواحد لقراءة/كتابة الخلايا + التزامن الكامل
+       ========================================================= */
+    function readPreField(rec, field) {
+      if (field === "cw0") return rec.cw[0];
+      if (field === "cw1") return rec.cw[1];
+      if (field === "cw2") return rec.cw[2];
+      if (field === "cwTotal") return rec.cwTotal;
+      if (field === "m0") return rec.months[0];
+      if (field === "m1") return rec.months[1];
+      if (field === "monthsTotal") return rec.monthsTotal;
+      if (field === "preExam70") return rec.preExam70;
+      return null;
     }
 
-    function writeCellMetaState(meta, value, status, rerender = true) {
-      const g = gState();
-      if (meta.scoreKind === "pre") {
-        const rec = getPreRecord(meta.itemId, meta.sid);
+    function writePreField(rec, field, val) {
+      if (field === "cw0") rec.cw[0] = val;
+      else if (field === "cw1") rec.cw[1] = val;
+      else if (field === "cw2") rec.cw[2] = val;
+      else if (field === "cwTotal") rec.cwTotal = val;
+      else if (field === "m0") rec.months[0] = val;
+      else if (field === "m1") rec.months[1] = val;
+      else if (field === "monthsTotal") rec.monthsTotal = val;
+      else if (field === "preExam70") rec.preExam70 = val;
+    }
+
+    function formatCellValue(value, status) {
+      if (status === "absent") return "غ";
+      if (status === "excused") return "ع";
+      return value === null || value === undefined ? "" : String(value);
+    }
+
+    function getColDef(field) {
+      return gradingModel.allCols.find((c) => c.field === field) || gradingModel.visibleCols[0] || { field: "exam", title: "الدرجة", label: "الدرجة", max: 30 };
+    }
+
+    function readCellValue(studentId, field) {
+      if (!studentId || !field) return { value: null, status: "present" };
+      if (gradingModel.contextKind === "pre") {
+        const rec = getPreRecord(gradingModel.itemId, studentId);
+        return { value: readPreField(rec, field), status: rec.status || "present" };
+      }
+      if (gradingModel.contextKind === "act") {
+        const rec = getActRecord(gradingModel.itemId, studentId);
+        return { value: rec[field] ?? null, status: rec.status || "present" };
+      }
+      const rec = getExamRecord(gradingModel.itemId, studentId);
+      return gradingModel.term === "t1"
+        ? { value: rec.t1, status: rec.t1Status || "present" }
+        : { value: rec.t2, status: rec.t2Status || "present" };
+    }
+
+    function writeCellValue(studentId, field, value, status, rerender = true) {
+      if (!studentId || !field) return;
+      if (gradingModel.contextKind === "pre") {
+        const rec = getPreRecord(gradingModel.itemId, studentId);
         rec.status = status;
-        writePreField(rec, meta.field, status === "present" ? value : null);
-        saveState(true);
-        if (rerender) renderPre70Screen();
-        return;
-      }
-      if (meta.scoreKind === "exam") {
-        const rec = getExamRecord(meta.itemId, meta.sid);
-        if (meta.term === "t1") {
+        writePreField(rec, field, status === "present" ? value : null);
+      } else if (gradingModel.contextKind === "act") {
+        const rec = getActRecord(gradingModel.itemId, studentId);
+        rec.status = status;
+        rec[field] = status === "present" ? value : null;
+      } else {
+        const rec = getExamRecord(gradingModel.itemId, studentId);
+        if (gradingModel.term === "t1") {
           rec.t1Status = status;
           rec.t1 = status === "present" ? value : null;
         } else {
           rec.t2Status = status;
           rec.t2 = status === "present" ? value : null;
         }
-        saveState(true);
-        if (rerender) renderExamEntryScreen();
+      }
+      saveState(true);
+      if (rerender) {
+        if (gradingModel.contextKind === "exam") renderExamEntryScreen();
+        else renderPre70Screen();
+      }
+    }
+
+    function ensureActiveCellValid() {
+      if (!gradingModel.rows.length || !gradingModel.allCols.length) {
+        activeCellRef = { studentId: null, field: null };
+        return null;
+      }
+      const rowOk = gradingModel.rows.some((r) => r.studentId === activeCellRef.studentId);
+      if (!rowOk) activeCellRef.studentId = gradingModel.rows[0].studentId;
+
+      const colPool = gradingModel.visibleCols.length ? gradingModel.visibleCols : gradingModel.allCols;
+      const colOk = gradingModel.allCols.some((c) => c.field === activeCellRef.field);
+      if (!colOk) activeCellRef.field = colPool[0].field;
+
+      return { ...activeCellRef };
+    }
+
+    function getPre70ColumnsForSubject(subj) {
+      if (subj.entryMode === "detailed") {
+        return [
+          { field: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
+          { field: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
+          { field: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
+          { field: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
+          { field: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
+        ];
+      }
+      if (subj.entryMode === "partial") {
+        const cols = [{ field: "cwTotal", title: "م.الأعمال", label: "م.الأعمال (40)", max: 40 }];
+        if (subj.partialMonthsMode === "split15") {
+          cols.push(
+            { field: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
+            { field: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
+          );
+        } else {
+          cols.push({ field: "monthsTotal", title: "م.الشهور", label: "م.الشهور (30)", max: 30 });
+        }
+        return cols;
+      }
+      if (subj.entryMode === "cwDetailedMonthsTotal") {
+        return [
+          { field: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
+          { field: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
+          { field: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
+          { field: "monthsTotal", title: "م.الشهور", label: "م.الشهور (30)", max: 30 }
+        ];
+      }
+      return [{ field: "preExam70", title: "م.70", label: "م.70 (70)", max: 70 }];
+    }
+
+    function syncColFilterDropdowns(cols, show) {
+      const optionsHtml = `<option value="ALL">الكل (جميع الخانات)</option>` +
+        cols.map((c) => `<option value="${escapeHtml(c.field)}">${escapeHtml(c.title)} (${c.max})</option>`).join("");
+
+      if (pre70ColFilter !== "ALL" && !cols.some((c) => c.field === pre70ColFilter)) {
+        pre70ColFilter = "ALL";
+      }
+
+      const mainWrap = document.getElementById("pre70ColFilterWrap");
+      const mainSel = document.getElementById("pre70ColFilterSelect");
+      const focusWrap = document.getElementById("focusColFilterBar");
+      const focusSel = document.getElementById("focusColFilterSelect");
+
+      if (!show || !cols.length) {
+        pre70ColFilter = "ALL";
+        mainWrap.classList.add("hidden");
+        focusWrap.classList.add("hidden");
         return;
       }
-      if (!g.activityScores[meta.itemId]) g.activityScores[meta.itemId] = {};
-      if (!g.activityScores[meta.itemId][meta.sid]) g.activityScores[meta.itemId][meta.sid] = {};
-      const cur = g.activityScores[meta.itemId][meta.sid];
-      cur[meta.field + "_status"] = status;
-      cur[meta.field] = status === "present" ? value : null;
-      saveState(true);
-      if (rerender) renderPre70Screen();
+
+      mainWrap.classList.remove("hidden");
+      mainSel.innerHTML = optionsHtml;
+      mainSel.value = pre70ColFilter;
+
+      focusWrap.classList.toggle("hidden", !focusModeActive);
+      focusSel.innerHTML = optionsHtml;
+      focusSel.value = pre70ColFilter;
     }
 
-    function rebuildCellRegistryFromDOM() {
-      const inputs = [...document.querySelectorAll(".score-nav")];
-      cellRegistry = inputs.map((el) => ({
-        cellKey: el.dataset.cellKey,
-        rowLabel: el.dataset.rowLabel || "",
-        rowSub: el.dataset.rowSub || "",
-        fieldLabel: el.dataset.fieldLabel || "",
-        scoreKind: el.dataset.scoreKind,
-        itemId: el.dataset.itemId,
-        sid: el.dataset.sid,
-        field: el.dataset.field || "",
-        term: el.dataset.term || "",
-        maxVal: Number(el.dataset.maxVal) || 30,
-        colKey: el.dataset.colKey
-      }));
-    }
-
-    function getActiveCellMeta() {
-      if (!cellRegistry.length) return null;
-      if (activeCellKey) {
-        const found = cellRegistry.find((c) => c.cellKey === activeCellKey);
-        if (found) return found;
+    function applyColFilter(nextFilter) {
+      pre70ColFilter = nextFilter || "ALL";
+      if (pre70ColFilter !== "ALL") {
+        activeCellRef.field = pre70ColFilter;
       }
-      return cellRegistry[0];
+      zeroCycleState = { targetKey: null, count: 0 };
+      renderPre70Screen();
     }
 
     function enterFocusGradingMode() {
-      if (!cellRegistry.length) return;
+      const ref = ensureActiveCellValid();
+      if (!ref) return;
       if (!focusModeActive) {
         savedScrollY = window.scrollY || 0;
         focusModeActive = true;
@@ -1582,7 +1692,7 @@
       document.body.classList.add("focus-grading-mode");
       document.getElementById("focusGradingDock").classList.remove("hidden");
       document.getElementById("numericKeypad").classList.remove("hidden");
-      highlightActiveCell();
+      syncFocusAndKeypadUI();
     }
 
     function exitFocusGradingMode() {
@@ -1591,33 +1701,116 @@
       document.body.classList.remove("focus-grading-mode");
       document.getElementById("focusGradingDock").classList.add("hidden");
       document.getElementById("numericKeypad").classList.add("hidden");
+      document.getElementById("focusColFilterBar").classList.add("hidden");
       if (wasActive) {
         requestAnimationFrame(() => window.scrollTo(0, savedScrollY));
       }
     }
 
-    function renderFocusStrip() {
-      const dock = document.getElementById("focusGradingDock");
-      const rowsEl = document.getElementById("focusThreeRows");
-      const titleEl = document.getElementById("focusContextTitle");
-      if (!focusModeActive || !cellRegistry.length) {
-        dock.classList.add("hidden");
+    function syncFocusAndKeypadUI() {
+      document.querySelectorAll(".score-active-cell").forEach((el) => el.classList.remove("score-active-cell"));
+      const ref = ensureActiveCellValid();
+      if (!ref) {
+        document.getElementById("focusThreeRows").innerHTML = "";
+        document.getElementById("focusStudentCard").classList.add("hidden");
         return;
       }
 
-      const active = getActiveCellMeta();
-      if (!active) return;
-      const idx = cellRegistry.findIndex((c) => c.cellKey === active.cellKey);
-      titleEl.textContent = `${active.fieldLabel} (0..${active.maxVal})`;
+      const col = getColDef(ref.field);
+      const stState = readCellValue(ref.studentId, ref.field);
+      const activeInput = [...document.querySelectorAll(".score-nav")].find(
+        (el) => el.dataset.studentId === ref.studentId && el.dataset.field === ref.field
+      );
+      if (activeInput) activeInput.classList.add("score-active-cell");
 
+      document.getElementById("keypadCellMeta").textContent =
+        `⋮⋮ ${col.title} (0..${col.max}) • ${formatCellValue(stState.value, stState.status) || "فارغ"}`;
+
+      const showFocusFilter = gradingModel.contextKind === "pre" && gradingModel.allCols.length > 0 && focusModeActive;
+      document.getElementById("focusColFilterBar").classList.toggle("hidden", !showFocusFilter);
+      if (showFocusFilter) {
+        document.getElementById("focusColFilterSelect").value = pre70ColFilter;
+      }
+
+      if (!focusModeActive) return;
+
+      const rowIdx = Math.max(0, gradingModel.rows.findIndex((r) => r.studentId === ref.studentId));
+      const curRow = gradingModel.rows[rowIdx];
+
+      // بطاقة درجات الطالب الحالي
+      const cardEl = document.getElementById("focusStudentCard");
+      if (gradingModel.contextKind !== "exam" && gradingModel.allCols.length > 0 && curRow) {
+        cardEl.classList.remove("hidden");
+        let sumBadge = "";
+        if (gradingModel.contextKind === "pre") {
+          const subj = gState().subjects.find((s) => s.id === gradingModel.itemId);
+          if (subj) {
+            const calc = computePre70(getPreRecord(subj.id, curRow.studentId), subj.entryMode, subj.partialMonthsMode);
+            const txt = calc.status === "absent" ? "غ" : calc.status === "excused" ? "ع" : (calc.total ?? "—");
+            sumBadge = `<span class="badge-gold text-[11px] font-extrabold px-2 py-0.5 rounded-lg">م.70: ${escapeHtml(txt)}</span>`;
+          }
+        }
+        cardEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="font-extrabold text-sky-200 truncate">
+              ${escapeHtml(curRow.rowLabel)}
+              ${curRow.rowSub ? `<span class="text-slate-400 font-bold">• ${escapeHtml(curRow.rowSub)}</span>` : ""}
+            </div>
+            ${sumBadge}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${gradingModel.allCols.map((c) => {
+              const cell = readCellValue(curRow.studentId, c.field);
+              const valTxt = formatCellValue(cell.value, cell.status) || "—";
+              const isCur = c.field === ref.field;
+              return `
+                <button
+                  type="button"
+                  data-card-field="${escapeHtml(c.field)}"
+                  class="px-2.5 py-1.5 rounded-lg border text-xs font-extrabold ${
+                    isCur
+                      ? "bg-amber-300 text-slate-950 border-amber-200"
+                      : "bg-slate-950/80 text-slate-100 border-sky-300/25 hover:border-amber-300/60"
+                  }"
+                >
+                  <span>${escapeHtml(c.title)}:</span>
+                  <span class="mr-1">${escapeHtml(valTxt)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        cardEl.querySelectorAll("[data-card-field]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pickedField = btn.dataset.cardField;
+            activeCellRef = { studentId: curRow.studentId, field: pickedField };
+            zeroCycleState = { targetKey: null, count: 0 };
+            if (gradingModel.contextKind === "pre" && pre70ColFilter !== "ALL" && pre70ColFilter !== pickedField) {
+              pre70ColFilter = pickedField;
+              renderPre70Screen();
+            } else {
+              syncFocusAndKeypadUI();
+            }
+          });
+        });
+      } else {
+        cardEl.classList.add("hidden");
+        cardEl.innerHTML = "";
+      }
+
+      const modeNote = pre70ColFilter !== "ALL" && gradingModel.contextKind === "pre" ? " • عمود محدد" : "";
+      document.getElementById("focusContextTitle").textContent = `${col.title} (0..${col.max})${modeNote}`;
+
+      // 3 سطور: السابق / الجاري / التالي لنفس العمود النشط
       const slots = [
-        { tag: "السابق", item: idx > 0 ? cellRegistry[idx - 1] : null, isCurrent: false },
-        { tag: "الجاري", item: active, isCurrent: true },
-        { tag: "التالي", item: idx < cellRegistry.length - 1 ? cellRegistry[idx + 1] : null, isCurrent: false }
+        { tag: "السابق", row: rowIdx > 0 ? gradingModel.rows[rowIdx - 1] : null, isCurrent: false },
+        { tag: "الجاري", row: curRow || null, isCurrent: true },
+        { tag: "التالي", row: rowIdx < gradingModel.rows.length - 1 ? gradingModel.rows[rowIdx + 1] : null, isCurrent: false }
       ];
 
-      rowsEl.innerHTML = slots.map(({ tag, item, isCurrent }) => {
-        if (!item) {
+      const rowsEl = document.getElementById("focusThreeRows");
+      rowsEl.innerHTML = slots.map(({ tag, row, isCurrent }) => {
+        if (!row) {
           return `
             <div class="flex items-center justify-between rounded-xl px-3 py-2 bg-slate-900/45 border border-slate-800/70 text-xs text-slate-500">
               <span>${tag}: —</span>
@@ -1625,7 +1818,7 @@
             </div>
           `;
         }
-        const st = readCellMetaState(item);
+        const st = readCellValue(row.studentId, ref.field);
         const txt = formatCellValue(st.value, st.status) || "—";
         const boxCls = isCurrent
           ? "bg-amber-500/15 border-amber-300/75 text-amber-100"
@@ -1633,14 +1826,14 @@
         return `
           <button
             type="button"
-            data-focus-pick="${escapeHtml(item.cellKey)}"
+            data-focus-student="${escapeHtml(row.studentId)}"
             class="w-full text-right flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${boxCls}"
           >
             <div class="min-w-0">
               <div class="text-[11px] font-bold ${isCurrent ? "text-amber-300" : "text-sky-300"}">
-                ${tag} • ${escapeHtml(item.fieldLabel)} ${item.rowSub ? `• ${escapeHtml(item.rowSub)}` : ""}
+                ${tag} • ${escapeHtml(col.title)} ${row.rowSub ? `• ${escapeHtml(row.rowSub)}` : ""}
               </div>
-              <div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(item.rowLabel)}</div>
+              <div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(row.rowLabel)}</div>
             </div>
             <span class="px-3 py-1 rounded-lg font-extrabold text-sm ${
               st.status === "absent"
@@ -1655,67 +1848,63 @@
         `;
       }).join("");
 
-      rowsEl.querySelectorAll("[data-focus-pick]").forEach((btn) => {
+      rowsEl.querySelectorAll("[data-focus-student]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeCellKey = btn.dataset.focusPick;
-          zeroCycleState = { cellKey: activeCellKey, count: 0 };
-          highlightActiveCell();
+          activeCellRef = { studentId: btn.dataset.focusStudent, field: ref.field };
+          zeroCycleState = { targetKey: null, count: 0 };
+          syncFocusAndKeypadUI();
         });
       });
     }
 
-    function highlightActiveCell() {
-      document.querySelectorAll(".score-active-cell").forEach((el) => el.classList.remove("score-active-cell"));
-      const active = getActiveCellMeta();
-      if (!active) return;
-      activeCellKey = active.cellKey;
+    function commitWithUndo(studentId, field, nextValue, nextStatus) {
+      const prev = readCellValue(studentId, field);
+      undoStack.push({
+        contextKind: gradingModel.contextKind,
+        itemId: gradingModel.itemId,
+        term: gradingModel.term,
+        entries: [{ studentId, field, prev }]
+      });
+      if (undoStack.length > 40) undoStack.shift();
+      writeCellValue(studentId, field, nextValue, nextStatus, true);
+    }
 
-      const domEl = [...document.querySelectorAll(".score-nav")].find((el) => el.dataset.cellKey === active.cellKey);
-      if (domEl) domEl.classList.add("score-active-cell");
-
-      const st = readCellMetaState(active);
-      const metaEl = document.getElementById("keypadCellMeta");
-      if (metaEl) {
-        metaEl.textContent = `⋮⋮ ${active.fieldLabel} (0..${active.maxVal}) • ${formatCellValue(st.value, st.status) || "فارغ"}`;
+    function applyKeypadInput(key) {
+      const ref = ensureActiveCellValid();
+      if (!ref) {
+        showToast("اختر خانة درجة أولاً", "warn");
+        return;
       }
-      renderFocusStrip();
-    }
-
-    function commitMetaWithUndo(meta, nextValue, nextStatus) {
-      const prev = readCellMetaState(meta);
-      undoSnapshot = { entries: [{ meta: { ...meta }, prev }] };
-      writeCellMetaState(meta, nextValue, nextStatus, true);
-    }
-
-    function handleDigitOrTokenOnMeta(meta, key) {
-      const maxVal = Number(meta.maxVal) || 30;
-      const cur = readCellMetaState(meta);
+      const col = getColDef(ref.field);
+      const maxVal = Number(col.max) || 30;
+      const cur = readCellValue(ref.studentId, ref.field);
+      const targetKey = `${gradingModel.contextKind}:${gradingModel.itemId}:${gradingModel.term}:${ref.studentId}:${ref.field}`;
 
       if (key === "0") {
-        const isSameZeroCell = zeroCycleState.cellKey === meta.cellKey;
-        const nextCount = isSameZeroCell ? zeroCycleState.count + 1 : 1;
+        const sameCell = zeroCycleState.targetKey === targetKey;
+        const nextCount = sameCell ? zeroCycleState.count + 1 : 1;
         if (cur.status === "absent") {
-          zeroCycleState = { cellKey: meta.cellKey, count: 3 };
-          commitMetaWithUndo(meta, null, "excused");
+          zeroCycleState = { targetKey, count: 3 };
+          commitWithUndo(ref.studentId, ref.field, null, "excused");
           return;
         }
         if (cur.status === "excused") {
-          zeroCycleState = { cellKey: meta.cellKey, count: 1 };
-          commitMetaWithUndo(meta, 0, "present");
+          zeroCycleState = { targetKey, count: 1 };
+          commitWithUndo(ref.studentId, ref.field, 0, "present");
           return;
         }
         if (cur.status === "present" && cur.value === 0 && nextCount >= 2) {
-          zeroCycleState = { cellKey: meta.cellKey, count: 2 };
-          commitMetaWithUndo(meta, null, "absent");
+          zeroCycleState = { targetKey, count: 2 };
+          commitWithUndo(ref.studentId, ref.field, null, "absent");
           return;
         }
         if (cur.value === null || cur.value === 0) {
-          zeroCycleState = { cellKey: meta.cellKey, count: 1 };
-          commitMetaWithUndo(meta, 0, "present");
+          zeroCycleState = { targetKey, count: 1 };
+          commitWithUndo(ref.studentId, ref.field, 0, "present");
           return;
         }
       } else {
-        zeroCycleState = { cellKey: meta.cellKey, count: 0 };
+        zeroCycleState = { targetKey: null, count: 0 };
       }
 
       if (key === "HALF") {
@@ -1725,18 +1914,18 @@
           showToast(`لا يمكن تجاوز النهاية العظمى (${maxVal})`, "err");
           return;
         }
-        commitMetaWithUndo(meta, nextVal, "present");
+        commitWithUndo(ref.studentId, ref.field, nextVal, "present");
         return;
       }
 
       if (key === "BACKSPACE") {
         if (cur.status !== "present") {
-          commitMetaWithUndo(meta, null, "present");
+          commitWithUndo(ref.studentId, ref.field, null, "present");
           return;
         }
         const s = cur.value === null ? "" : String(cur.value);
         const trimmed = s.slice(0, -1).replace(/\.$/, "");
-        commitMetaWithUndo(meta, trimmed === "" ? null : Number(trimmed), "present");
+        commitWithUndo(ref.studentId, ref.field, trimmed === "" ? null : Number(trimmed), "present");
         return;
       }
 
@@ -1747,68 +1936,94 @@
           showToast(`القيمة المسموحة 0..${maxVal}`, "err");
           return;
         }
-        commitMetaWithUndo(meta, nextNum, "present");
+        commitWithUndo(ref.studentId, ref.field, nextNum, "present");
       }
     }
 
-    function moveActiveCell(delta) {
-      if (!cellRegistry.length) return;
-      const active = getActiveCellMeta();
-      const idx = Math.max(0, cellRegistry.findIndex((c) => c.cellKey === active.cellKey));
-      const nextIdx = Math.min(cellRegistry.length - 1, Math.max(0, idx + delta));
-      activeCellKey = cellRegistry[nextIdx].cellKey;
-      zeroCycleState = { cellKey: activeCellKey, count: 0 };
-      if (!focusModeActive) {
-        const domEl = [...document.querySelectorAll(".score-nav")].find((el) => el.dataset.cellKey === activeCellKey);
-        if (domEl) domEl.focus();
+    function stepActiveCell(delta) {
+      const ref = ensureActiveCellValid();
+      if (!ref || !gradingModel.rows.length) return;
+
+      const rowIdx = Math.max(0, gradingModel.rows.findIndex((r) => r.studentId === ref.studentId));
+      const verticalOnly = gradingModel.contextKind === "exam" || pre70ColFilter !== "ALL";
+
+      if (verticalOnly) {
+        const nextRow = Math.min(gradingModel.rows.length - 1, Math.max(0, rowIdx + delta));
+        activeCellRef = { studentId: gradingModel.rows[nextRow].studentId, field: ref.field };
+      } else {
+        const cols = gradingModel.visibleCols.length ? gradingModel.visibleCols : gradingModel.allCols;
+        const flat = [];
+        gradingModel.rows.forEach((r) => cols.forEach((c) => flat.push({ studentId: r.studentId, field: c.field })));
+        let idx = flat.findIndex((x) => x.studentId === ref.studentId && x.field === ref.field);
+        if (idx === -1) idx = 0;
+        const nextIdx = Math.min(flat.length - 1, Math.max(0, idx + delta));
+        activeCellRef = { ...flat[nextIdx] };
       }
-      highlightActiveCell();
+
+      zeroCycleState = { targetKey: null, count: 0 };
+      syncFocusAndKeypadUI();
     }
 
-    function performUndoStep() {
-      if (!undoSnapshot || !undoSnapshot.entries.length) {
+    function performUndo() {
+      if (!undoStack.length) {
         showToast("لا توجد خطوة للتراجع", "warn");
         return;
       }
-      const snap = undoSnapshot;
-      undoSnapshot = null;
+      const snap = undoStack.pop();
+      const prevModel = {
+        contextKind: gradingModel.contextKind,
+        itemId: gradingModel.itemId,
+        term: gradingModel.term
+      };
+      gradingModel.contextKind = snap.contextKind;
+      gradingModel.itemId = snap.itemId;
+      gradingModel.term = snap.term;
       snap.entries.forEach((item) => {
-        writeCellMetaState(item.meta, item.prev.value, item.prev.status, false);
+        writeCellValue(item.studentId, item.field, item.prev.value, item.prev.status, false);
       });
-      if (snap.entries[0].meta.scoreKind === "exam") renderExamEntryScreen();
+      gradingModel.contextKind = prevModel.contextKind;
+      gradingModel.itemId = prevModel.itemId;
+      gradingModel.term = prevModel.term;
+
+      if (snap.contextKind === "exam") renderExamEntryScreen();
       else renderPre70Screen();
       showToast("تم التراجع خطوة واحدة");
     }
 
-    async function fillActiveColumn() {
-      const active = getActiveCellMeta();
-      if (!active) {
+    async function fillCurrentColumn() {
+      const ref = ensureActiveCellValid();
+      if (!ref || !gradingModel.rows.length) {
         showToast("اختر خانة في العمود أولاً", "warn");
         return;
       }
-      const src = readCellMetaState(active);
-      const targets = cellRegistry.filter((c) => c.colKey === active.colKey);
-      if (!targets.length) return;
-
+      const col = getColDef(ref.field);
+      const src = readCellValue(ref.studentId, ref.field);
       const label = src.status === "absent" ? "غ" : src.status === "excused" ? "ع" : (src.value ?? "فارغ");
-      const ok = await askConfirm("توحيد العمود", `تطبيق «${label}» على ${targets.length} صفاً ظاهراً؟`);
+      const ok = await askConfirm("توحيد العمود", `تطبيق «${label}» على عمود «${col.title}» (${gradingModel.rows.length} صفاً)؟`);
       if (!ok) return;
 
-      undoSnapshot = {
-        entries: targets.map((t) => ({
-          meta: { ...t },
-          prev: readCellMetaState(t)
+      undoStack.push({
+        contextKind: gradingModel.contextKind,
+        itemId: gradingModel.itemId,
+        term: gradingModel.term,
+        entries: gradingModel.rows.map((r) => ({
+          studentId: r.studentId,
+          field: ref.field,
+          prev: readCellValue(r.studentId, ref.field)
         }))
-      };
+      });
+      if (undoStack.length > 40) undoStack.shift();
 
-      targets.forEach((t) => writeCellMetaState(t, src.value, src.status, false));
-      if (active.scoreKind === "exam") renderExamEntryScreen();
+      gradingModel.rows.forEach((r) => {
+        writeCellValue(r.studentId, ref.field, src.value, src.status, false);
+      });
+      if (gradingModel.contextKind === "exam") renderExamEntryScreen();
       else renderPre70Screen();
-      showToast(`تم توحيد العمود (${targets.length} صفاً)`);
+      showToast(`تم توحيد عمود ${col.title}`);
     }
 
     /* =========================================================
-       سحب لوحة الأرقام بالماوس واللمس مع حصرها داخل الشاشة
+       سحب لوحة الأرقام بالماوس واللمس داخل حدود الشاشة
        ========================================================= */
     function initDraggableKeypad() {
       const pad = document.getElementById("numericKeypad");
@@ -1838,10 +2053,8 @@
         if (!dragging) return;
         const maxLeft = Math.max(4, window.innerWidth - pad.offsetWidth - 4);
         const maxTop = Math.max(4, window.innerHeight - pad.offsetHeight - 4);
-        const nextLeft = Math.min(maxLeft, Math.max(4, origLeft + (e.clientX - startX)));
-        const nextTop = Math.min(maxTop, Math.max(4, origTop + (e.clientY - startY)));
-        pad.style.left = `${nextLeft}px`;
-        pad.style.top = `${nextTop}px`;
+        pad.style.left = `${Math.min(maxLeft, Math.max(4, origLeft + (e.clientX - startX)))}px`;
+        pad.style.top = `${Math.min(maxTop, Math.max(4, origTop + (e.clientY - startY)))}px`;
       });
 
       const stopDrag = () => { dragging = false; };
@@ -1997,7 +2210,7 @@
           <td class="p-2 font-bold text-sky-300">${st.committee ?? "—"}</td>
           <td class="p-2 font-bold text-sky-200">${st.secretGroup ? `مجموعة ${st.secretGroup}` : "—"}</td>
           <td class="p-2 font-bold text-amber-300">${st.secretNo ?? "—"}</td>
-          <td class="p-2"><button data-del-student="${st.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button></td>
+          <td class="p-2"><button type="button" data-del-student="${st.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button></td>
         </tr>
       `).join("");
 
@@ -2045,9 +2258,9 @@
           <td class="p-2">
             <select data-subj-mode="${s.id}" class="ctrl-select text-xs">
               <option value="detailed" ${s.entryMode === "detailed" ? "selected" : ""}>تفصيلي: التقييمات + الواجب والحصة + المواظبة والسلوك + 15+15</option>
-              <option value="partial" ${s.entryMode === "partial" ? "selected" : ""}>جزئي 40 + 30</option>
-              <option value="cwDetailedMonthsTotal" ${s.entryMode === "cwDetailedMonthsTotal" ? "selected" : ""}>التقييمات + الواجب والحصة + المواظبة والسلوك + 30</option>
-              <option value="combined70" ${s.entryMode === "combined70" ? "selected" : ""}>مجمّع 70</option>
+              <option value="partial" ${s.entryMode === "partial" ? "selected" : ""}>جزئي: م.الأعمال (40) + 30</option>
+              <option value="cwDetailedMonthsTotal" ${s.entryMode === "cwDetailedMonthsTotal" ? "selected" : ""}>التقييمات + الواجب والحصة + المواظبة والسلوك + م.الشهور</option>
+              <option value="combined70" ${s.entryMode === "combined70" ? "selected" : ""}>م.70</option>
             </select>
           </td>
         </tr>
@@ -2088,7 +2301,7 @@
           const subj = g.subjects.find((x) => x.id === el.dataset.subjMode);
           switchSubjectEntryMode(subj, el.value);
           saveState(true);
-          renderPre70Screen();
+          if (activeTabId === "pre70") renderPre70Screen();
         });
       });
 
@@ -2102,12 +2315,12 @@
           <input type="text" value="${escapeHtml(act.name)}" data-act-name="${act.id}" class="ctrl-input text-xs sm:text-sm flex-1 min-w-[140px]" />
           <select data-act-mode="${act.id}" class="ctrl-select text-xs">
             <option value="direct" ${act.mode === "direct" ? "selected" : ""}>درجة مباشرة</option>
-            <option value="seventy_exam" ${act.mode === "seventy_exam" ? "selected" : ""}>نظام 70 + تحريري</option>
+            <option value="seventy_exam" ${act.mode === "seventy_exam" ? "selected" : ""}>نظام المواد (70 + تحريري)</option>
             <option value="two_term_avg" ${act.mode === "two_term_avg" ? "selected" : ""}>متوسط فصلين</option>
             <option value="grade" ${act.mode === "grade" ? "selected" : ""}>تقدير / اجتياز</option>
           </select>
           <input type="number" min="1" max="100" value="${act.maxScore}" data-act-max="${act.id}" class="ctrl-input w-20 text-xs text-center" />
-          <button data-act-del="${act.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button>
+          <button type="button" data-act-del="${act.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button>
         </div>
       `).join("");
 
@@ -2122,7 +2335,7 @@
         el.addEventListener("change", () => {
           g.activities.find((x) => x.id === el.dataset.actMode).mode = el.value;
           saveState(true);
-          renderPre70Screen();
+          if (activeTabId === "pre70") renderPre70Screen();
         });
       });
       actList.querySelectorAll("[data-act-max]").forEach((el) => {
@@ -2167,35 +2380,26 @@
         modeWrap.classList.add("hidden");
         partialWrap.classList.add("hidden");
         splitBtn.classList.add("hidden");
-        const actId = itemKey.slice(4);
-        const act = g.activities.find((a) => a.id === actId);
-        if (!act) return;
-        if (!g.activityScores[act.id]) g.activityScores[act.id] = {};
+        syncColFilterDropdowns([], false);
 
-        const renderActInput = (st, field, fieldLabel, maxVal) => {
-          const cur = g.activityScores[act.id][st.id] || {};
-          const stFlag = cur[field + "_status"] || "present";
-          const cellKey = `act:${act.id}:${st.id}:${field}`;
-          return `
-            <input
-              type="text"
-              inputmode="none"
-              readonly
-              value="${formatCellValue(cur[field] ?? null, stFlag)}"
-              title="${escapeHtml(fieldLabel)}"
-              data-score-kind="act"
-              data-item-id="${act.id}"
-              data-sid="${st.id}"
-              data-field="${field}"
-              data-field-label="${escapeHtml(fieldLabel)}"
-              data-row-label="${escapeHtml(st.name)}"
-              data-row-sub="جلوس ${st.seatNo ?? "—"}"
-              data-max-val="${maxVal}"
-              data-col-key="act:${act.id}:${field}"
-              data-cell-key="${cellKey}"
-              class="ctrl-input w-20 text-center score-nav ${statusClassFor(stFlag)}"
-            />
-          `;
+        const act = g.activities.find((a) => a.id === itemKey.slice(4));
+        if (!act) return;
+
+        const actCols = act.mode === "grade"
+          ? []
+          : act.mode === "two_term_avg"
+            ? [{ field: "t1", title: "فصل 1", label: `فصل 1 (${act.maxScore})`, max: act.maxScore }, { field: "t2", title: "فصل 2", label: `فصل 2 (${act.maxScore})`, max: act.maxScore }]
+            : act.mode === "seventy_exam"
+              ? [{ field: "pre70", title: "الـ 70", label: "الـ 70 (70)", max: 70 }, { field: "exam", title: "التحريري", label: `التحريري (${act.maxScore})`, max: act.maxScore }]
+              : [{ field: "direct", title: act.name, label: `${act.name} (${act.maxScore})`, max: act.maxScore }];
+
+        gradingModel = {
+          contextKind: "act",
+          itemId: act.id,
+          term: "",
+          rows: actCols.length ? students.map((s) => ({ studentId: s.id, rowLabel: s.name, rowSub: `جلوس ${s.seatNo ?? "—"}` })) : [],
+          allCols: actCols,
+          visibleCols: actCols
         };
 
         wrap.innerHTML = `
@@ -2204,60 +2408,52 @@
               <tr class="border-b border-sky-300/25 text-amber-200">
                 <th class="p-2">الجلوس</th>
                 <th class="p-2">الاسم</th>
-                ${act.mode === "two_term_avg"
-                  ? `<th class="p-2">ف<sup>1</sup></th><th class="p-2">ف<sup>2</sup></th><th class="p-2">المتوسط</th>`
-                  : act.mode === "seventy_exam"
-                    ? `<th class="p-2">الـ 70</th><th class="p-2">التحريري</th><th class="p-2">المجموع</th>`
-                    : `<th class="p-2">الرصد</th>`}
+                ${act.mode === "grade"
+                  ? `<th class="p-2">التقدير / الاجتياز</th>`
+                  : actCols.map((c) => `<th class="p-2 text-center">${escapeHtml(c.label)}</th>`).join("")}
               </tr>
             </thead>
             <tbody>
               ${students.map((st) => {
-                const cur = g.activityScores[act.id][st.id] || {};
+                const rec = getActRecord(act.id, st.id);
                 if (act.mode === "grade") {
                   return `
-                    <tr class="border-b border-slate-800/70">
-                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                    <tr class="border-b border-slate-800/75">
+                      <td class="p-2 text-sky-300 font-bold">${st.seatNo ?? "—"}</td>
                       <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
                       <td class="p-2">
                         <select data-act-grade="${st.id}" class="ctrl-select text-xs">
-                          <option value="">—</option>
-                          ${["اجتاز", "لم يجتز", "ممتاز", "جيد جداً", "جيد", "مقبول", "دون المستوى"]
-                            .map((opt) => `<option value="${opt}" ${cur.grade === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                          <option value="" ${rec.grade === "" ? "selected" : ""}>—</option>
+                          <option value="ممتاز" ${rec.grade === "ممتاز" ? "selected" : ""}>ممتاز</option>
+                          <option value="جيد جداً" ${rec.grade === "جيد جداً" ? "selected" : ""}>جيد جداً</option>
+                          <option value="جيد" ${rec.grade === "جيد" ? "selected" : ""}>جيد</option>
+                          <option value="مقبول" ${rec.grade === "مقبول" ? "selected" : ""}>مقبول</option>
+                          <option value="دون المستوى" ${rec.grade === "دون المستوى" ? "selected" : ""}>دون المستوى</option>
+                          <option value="اجتاز" ${rec.grade === "اجتاز" ? "selected" : ""}>اجتاز</option>
+                          <option value="لم يجتز" ${rec.grade === "لم يجتز" ? "selected" : ""}>لم يجتز</option>
                         </select>
                       </td>
                     </tr>
                   `;
                 }
-                if (act.mode === "two_term_avg") {
-                  const avg = cur.t1 != null && cur.t2 != null ? ((cur.t1 + cur.t2) / 2).toFixed(1) : "—";
-                  return `
-                    <tr class="border-b border-slate-800/70">
-                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
-                      <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                      <td class="p-2">${renderActInput(st, "t1", "فصل 1", act.maxScore)}</td>
-                      <td class="p-2">${renderActInput(st, "t2", "فصل 2", act.maxScore)}</td>
-                      <td class="p-2 font-extrabold text-amber-300">${avg}</td>
-                    </tr>
-                  `;
-                }
-                if (act.mode === "seventy_exam") {
-                  const sum = cur.pre70 != null || cur.exam != null ? (cur.pre70 ?? 0) + (cur.exam ?? 0) : "—";
-                  return `
-                    <tr class="border-b border-slate-800/70">
-                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
-                      <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                      <td class="p-2">${renderActInput(st, "pre70", "الـ 70", 70)}</td>
-                      <td class="p-2">${renderActInput(st, "exam", "التحريري", act.maxScore)}</td>
-                      <td class="p-2 font-extrabold text-amber-300">${sum}</td>
-                    </tr>
-                  `;
-                }
                 return `
-                  <tr class="border-b border-slate-800/70">
-                    <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                  <tr class="border-b border-slate-800/75">
+                    <td class="p-2 text-sky-300 font-bold">${st.seatNo ?? "—"}</td>
                     <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
-                    <td class="p-2">${renderActInput(st, "direct", act.name, act.maxScore)}</td>
+                    ${actCols.map((c) => `
+                      <td class="p-1.5 text-center">
+                        <input
+                          type="text"
+                          inputmode="none"
+                          readonly
+                          value="${formatCellValue(rec[c.field], rec.status)}"
+                          data-student-id="${st.id}"
+                          data-field="${c.field}"
+                          data-max="${c.max}"
+                          class="ctrl-input w-20 text-center text-xs sm:text-sm score-nav ${statusClassFor(rec.status)}"
+                        />
+                      </td>
+                    `).join("")}
                   </tr>
                 `;
               }).join("")}
@@ -2265,14 +2461,14 @@
           </table>
         `;
 
-        wrap.querySelectorAll("[data-act-grade]").forEach((el) => {
-          el.addEventListener("change", () => {
-            g.activityScores[act.id][el.dataset.actGrade] = { grade: el.value };
+        wrap.querySelectorAll("[data-act-grade]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            getActRecord(act.id, sel.dataset.actGrade).grade = sel.value;
             saveState(true);
           });
         });
-        rebuildCellRegistryFromDOM();
-        highlightActiveCell();
+
+        syncFocusAndKeypadUI();
         return;
       }
 
@@ -2283,35 +2479,18 @@
       document.getElementById("partialMonthsSelect").value = subj.partialMonthsMode || "total30";
       splitBtn.classList.toggle("hidden", subj.entryMode === "combined70");
 
-      let cols = [];
-      if (subj.entryMode === "detailed") {
-        cols = [
-          { f: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
-          { f: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
-          { f: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
-          { f: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
-          { f: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
-        ];
-      } else if (subj.entryMode === "partial") {
-        cols = [{ f: "cwTotal", title: "أعمال السنة", label: "أعمال السنة (40)", max: 40 }];
-        if (subj.partialMonthsMode === "split15") {
-          cols.push(
-            { f: "m0", title: "شهر 1", label: "شهر 1 (15)", max: 15 },
-            { f: "m1", title: "شهر 2", label: "شهر 2 (15)", max: 15 }
-          );
-        } else {
-          cols.push({ f: "monthsTotal", title: "شهور", label: "شهور (30)", max: 30 });
-        }
-      } else if (subj.entryMode === "cwDetailedMonthsTotal") {
-        cols = [
-          { f: "cw0", title: "التقييمات", label: "التقييمات (20)", max: 20 },
-          { f: "cw1", title: "الواجب والحصة", label: "الواجب والحصة (10)", max: 10 },
-          { f: "cw2", title: "المواظبة والسلوك", label: "المواظبة والسلوك (10)", max: 10 },
-          { f: "monthsTotal", title: "شهور", label: "شهور (30)", max: 30 }
-        ];
-      } else {
-        cols = [{ f: "preExam70", title: "مجمّع 70", label: "مجمّع (70)", max: 70 }];
-      }
+      const allCols = getPre70ColumnsForSubject(subj);
+      syncColFilterDropdowns(allCols, true);
+      const visibleCols = pre70ColFilter === "ALL" ? allCols : allCols.filter((c) => c.field === pre70ColFilter);
+
+      gradingModel = {
+        contextKind: "pre",
+        itemId: subj.id,
+        term: "",
+        rows: students.map((s) => ({ studentId: s.id, rowLabel: s.name, rowSub: `جلوس ${s.seatNo ?? "—"}` })),
+        allCols,
+        visibleCols
+      };
 
       wrap.innerHTML = `
         <table class="w-full text-xs sm:text-sm text-right border-collapse">
@@ -2319,8 +2498,8 @@
             <tr class="border-b border-sky-300/25 text-amber-200">
               <th class="p-2">الجلوس</th>
               <th class="p-2">الاسم</th>
-              ${cols.map((c) => `<th class="p-2 text-center">${c.label}</th>`).join("")}
-              <th class="p-2 text-center">م. 70</th>
+              ${visibleCols.map((c) => `<th class="p-2 text-center">${escapeHtml(c.label)}</th>`).join("")}
+              <th class="p-2 text-center">م.70</th>
             </tr>
           </thead>
           <tbody>
@@ -2331,24 +2510,17 @@
                 <tr class="border-b border-slate-800/75">
                   <td class="p-2 font-bold text-sky-300">${st.seatNo ?? "—"}</td>
                   <td class="p-2 font-bold min-w-[160px]">${escapeHtml(st.name)}</td>
-                  ${cols.map((c) => `
+                  ${visibleCols.map((c) => `
                     <td class="p-1.5 text-center">
                       <input
                         type="text"
                         inputmode="none"
                         readonly
-                        value="${formatCellValue(readPreField(rec, c.f), rec.status)}"
-                        title="${c.label}"
-                        data-score-kind="pre"
-                        data-item-id="${subj.id}"
-                        data-sid="${st.id}"
-                        data-field="${c.f}"
-                        data-field-label="${c.title}"
-                        data-row-label="${escapeHtml(st.name)}"
-                        data-row-sub="جلوس ${st.seatNo ?? "—"}"
-                        data-max-val="${c.max}"
-                        data-col-key="pre:${subj.id}:${c.f}"
-                        data-cell-key="pre:${subj.id}:${st.id}:${c.f}"
+                        value="${formatCellValue(readPreField(rec, c.field), rec.status)}"
+                        title="${escapeHtml(c.label)}"
+                        data-student-id="${st.id}"
+                        data-field="${c.field}"
+                        data-max="${c.max}"
                         class="ctrl-input w-16 text-center text-xs sm:text-sm score-nav ${statusClassFor(rec.status)}"
                       />
                     </td>
@@ -2366,8 +2538,8 @@
           </tbody>
         </table>
       `;
-      rebuildCellRegistryFromDOM();
-      highlightActiveCell();
+
+      syncFocusAndKeypadUI();
     }
 
     /* =========================================================
@@ -2395,7 +2567,7 @@
         keyHeader.textContent = "رقم الجلوس";
         searchEl.placeholder = "بحث برقم الجلوس...";
       } else {
-        hintEl.textContent = "مرتب تصاعدياً بالرقم السري مع إخفاء الاسم ورقم الجلوس.";
+        hintEl.textContent = "مرتب تصاعدياً بالرقم السري مع إخفاء الاسم ورقم الجلوس تماماً.";
         badgeEl.textContent = "بالرقم السري (أعمى)";
         keyHeader.textContent = "الرقم السري";
         searchEl.placeholder = "بحث بالرقم السري...";
@@ -2406,16 +2578,27 @@
         .filter((x) => x.keyVal !== null && (!q || String(x.keyVal).includes(q)))
         .sort((a, b) => a.keyVal - b.keyVal);
 
+      const keyTitle = entryBy === "seat" ? "رقم الجلوس" : "الرقم السري";
+      const examCol = [{ field: "exam", title: `تحريري ${subj.name}`, label: `تحريري ${subj.name} (${subj.examMax})`, max: subj.examMax }];
+
+      gradingModel = {
+        contextKind: "exam",
+        itemId: subj.id,
+        term,
+        rows: rows.map(({ st, keyVal }) => ({ studentId: st.id, rowLabel: `${keyTitle}: ${keyVal}`, rowSub: "" })),
+        allCols: examCol,
+        visibleCols: examCol
+      };
+
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">${
           entryBy === "seat" ? "ولّد أرقام الجلوس أولاً." : "نفّذ الكتشنة أولاً."
         }</td></tr>`;
-        cellRegistry = [];
+        syncFocusAndKeypadUI();
         return;
       }
 
       const quarterMin = getQuarterThreshold(subj.examMax);
-      const keyTitle = entryBy === "seat" ? "رقم الجلوس" : "الرقم السري";
       tbody.innerHTML = rows.map(({ st, keyVal }) => {
         const rec = getExamRecord(subj.id, st.id);
         const val = term === "t1" ? rec.t1 : rec.t2;
@@ -2431,17 +2614,9 @@
                 inputmode="none"
                 readonly
                 value="${formatCellValue(val, stFlag)}"
-                title="تحريري ${escapeHtml(subj.name)}"
-                data-score-kind="exam"
-                data-item-id="${subj.id}"
-                data-sid="${st.id}"
-                data-term="${term}"
-                data-field-label="تحريري ${escapeHtml(subj.name)}"
-                data-row-label="${keyTitle}: ${keyVal}"
-                data-row-sub=""
-                data-max-val="${subj.examMax}"
-                data-col-key="exam:${subj.id}:${term}"
-                data-cell-key="exam:${subj.id}:${term}:${st.id}"
+                data-student-id="${st.id}"
+                data-field="exam"
+                data-max="${subj.examMax}"
                 class="ctrl-input w-24 text-center text-sm score-nav ${statusClassFor(stFlag)}"
                 placeholder="0..${subj.examMax}"
               />
@@ -2468,8 +2643,8 @@
           saveState(true);
         });
       });
-      rebuildCellRegistryFromDOM();
-      highlightActiveCell();
+
+      syncFocusAndKeypadUI();
     }
 
     /* =========================================================
@@ -2520,7 +2695,7 @@
                 <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
                 ${g.subjects.map((s) => {
                   const ev = bySubj[s.id];
-                  const cls = ev.passed && !ev.statusLabel.includes("دون ربع") ? "text-emerald-300" : "text-amber-300";
+                  const cls = ev.passed && !ev.reason ? "text-emerald-300" : "text-amber-300";
                   return `<td class="p-1.5 text-center ${cls}">
                     <div class="font-extrabold">${ev.total ?? "—"}</div>
                     <div class="text-[10px] opacity-85">${ev.pre70 ?? "—"} + ${ev.activeExam ?? "—"}</div>
@@ -2568,27 +2743,6 @@
         </table>
       `;
 
-      const numericActivities = g.activities.filter((a) => a.mode !== "grade");
-      const actStatsRows = numericActivities.map((act) => {
-        const vals = g.students.map((st) => {
-          const cur = (g.activityScores[act.id] || {})[st.id];
-          if (!cur) return null;
-          if (act.mode === "two_term_avg") return cur.t1 != null && cur.t2 != null ? (cur.t1 + cur.t2) / 2 : null;
-          if (act.mode === "seventy_exam") return cur.pre70 != null || cur.exam != null ? (cur.pre70 ?? 0) + (cur.exam ?? 0) : null;
-          return cur.direct ?? null;
-        }).filter((v) => v !== null);
-        const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : "—";
-        const highest = vals.length ? Math.max(...vals) : "—";
-        return `
-          <tr class="border-b border-slate-800/75">
-            <td class="p-2 font-bold">${escapeHtml(act.name)}</td>
-            <td class="p-2">${g.students.length}</td><td class="p-2">${vals.length}</td><td class="p-2">—</td>
-            <td class="p-2">—</td><td class="p-2">—</td><td class="p-2">—</td><td class="p-2">—</td>
-            <td class="p-2">${highest}</td><td class="p-2">${avg}</td>
-          </tr>
-        `;
-      }).join("");
-
       document.getElementById("subjectStatsWrap").innerHTML = `
         <table class="w-full text-xs text-right border-collapse">
           <thead>
@@ -2622,7 +2776,6 @@
                 </tr>
               `;
             }).join("")}
-            ${actStatsRows}
           </tbody>
         </table>
       `;
@@ -2667,8 +2820,7 @@
       const area = document.getElementById("printPreviewArea");
       const pageStyle = document.getElementById("dynamicPageStyle");
 
-      const isA3 = tpl.startsWith("a3_");
-      pageStyle.textContent = isA3
+      pageStyle.textContent = tpl.startsWith("a3_")
         ? "@page { size: A3 landscape; margin: 7mm; }"
         : "@page { size: A4 portrait; margin: 7mm; }";
 
@@ -2876,7 +3028,7 @@
             ${schoolPrintHeader(`شيت التقييمات والواجب والمواظبة والشهور اليدوي A3 — ${subj.name} (صفحة ${pIdx + 1} / ${Math.max(1, pages.length)})`)}
             <table class="print-table">
               <thead>
-                <tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>التقييمات (20)</th><th>الواجب والحصة (10)</th><th>المواظبة والسلوك (10)</th><th>أعمال 40</th><th>15</th><th>15</th><th>شهور 30</th><th>المجموع 70</th></tr>
+                <tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>التقييمات (20)</th><th>الواجب والحصة (10)</th><th>المواظبة والسلوك (10)</th><th>م.الأعمال 40</th><th>15</th><th>15</th><th>م.الشهور 30</th><th>م.70</th></tr>
               </thead>
               <tbody>
                 ${group.map((st, idx) => `
@@ -2933,7 +3085,7 @@
       const pages = chunkArray(g.students, 25);
       area.innerHTML = (pages.length ? pages : [[]]).map((group, pIdx) => `
         <div class="print-sheet-page">
-          ${schoolPrintHeader(`الشيت الورقي الكامل A3 — صفحة (${pIdx + 1} من ${Math.max(1, pages.length)})`)}
+          ${schoolPrintHeader(`الشيت الورقي الكامل A3 — التقييمات / الواجب والحصة / المواظبة والسلوك — صفحة (${pIdx + 1} من ${Math.max(1, pages.length)})`)}
           <table class="print-table a3-compact">
             <thead>
               <tr>
@@ -2987,8 +3139,8 @@
       renderStudentsTable();
       checkDuplicateNamesWarning();
       renderSubjectsAndActivities();
-      renderPre70Screen();
-      renderExamEntryScreen();
+      if (activeTabId === "examEntry") renderExamEntryScreen();
+      else renderPre70Screen();
       renderResultsAndStats();
       renderPrintPreview();
     }
@@ -2998,26 +3150,29 @@
        ========================================================= */
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        activeTabId = btn.dataset.tab;
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
-        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
-        if (btn.dataset.tab === "pre70") {
+        document.getElementById("tab-" + activeTabId).classList.remove("hidden");
+
+        if (activeTabId === "pre70") {
           renderPre70Screen();
           enterFocusGradingMode();
-        } else if (btn.dataset.tab === "examEntry") {
+        } else if (activeTabId === "examEntry") {
           renderExamEntryScreen();
           enterFocusGradingMode();
         } else {
           exitFocusGradingMode();
         }
-        if (btn.dataset.tab === "results") renderResultsAndStats();
-        if (btn.dataset.tab === "printCenter") renderPrintPreview();
+        if (activeTabId === "results") renderResultsAndStats();
+        if (activeTabId === "printCenter") renderPrintPreview();
       });
     });
 
     document.getElementById("gradeSwitcher").addEventListener("change", (e) => {
       state.activeGrade = e.target.value;
+      activeCellRef = { studentId: null, field: null };
       saveState(true);
       refreshAll();
     });
@@ -3107,11 +3262,11 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed || !parsed.grades) throw new Error("صيغة غير صالحة");
-          if (parsed.school) state.school = parsed.school;
-          if (parsed.security && parsed.security.pin) state.security = parsed.security;
+          if (parsed.school) state.school = { ...state.school, ...parsed.school };
+          if (parsed.security && parsed.security.pin) state.security = { ...state.security, ...parsed.security };
           if (parsed.examType) state.examType = parsed.examType;
-          if (parsed.grades.prep1) state.grades.prep1 = parsed.grades.prep1;
-          if (parsed.grades.prep2) state.grades.prep2 = parsed.grades.prep2;
+          if (parsed.grades.prep1) state.grades.prep1 = hydrateGrade(parsed.grades.prep1, "الصف الأول الإعدادي");
+          if (parsed.grades.prep2) state.grades.prep2 = hydrateGrade(parsed.grades.prep2, "الصف الثاني الإعدادي");
           saveState();
           refreshAll();
           showToast("تم استيراد النسخة الاحتياطية");
@@ -3129,6 +3284,7 @@
       const ok2 = await askConfirm("تأكيد نهائي", "هل أنت متأكد؟");
       if (!ok2) return;
       state.grades[state.activeGrade] = createEmptyGradeState(gState().label);
+      activeCellRef = { studentId: null, field: null };
       saveState();
       refreshAll();
     });
@@ -3225,10 +3381,12 @@
       saveState(true);
       renderPre70Screen();
     });
+    document.getElementById("pre70ColFilterSelect").addEventListener("change", (e) => applyColFilter(e.target.value));
+    document.getElementById("focusColFilterSelect").addEventListener("change", (e) => applyColFilter(e.target.value));
+
     document.getElementById("splitCombinedBtn").addEventListener("click", () => {
       const key = document.getElementById("pre70ItemSelect").value;
-      const g = gState();
-      g.students.forEach((st) => {
+      gState().students.forEach((st) => {
         getPreRecord(key, st.id).preExam70 = null;
       });
       saveState(true);
@@ -3260,15 +3418,12 @@
 
     document.addEventListener("click", (e) => {
       if (e.target && e.target.classList.contains("score-nav")) {
-        activeCellKey = e.target.dataset.cellKey;
+        activeCellRef = {
+          studentId: e.target.dataset.studentId,
+          field: e.target.dataset.field
+        };
+        zeroCycleState = { targetKey: null, count: 0 };
         enterFocusGradingMode();
-      }
-    });
-
-    document.addEventListener("focusin", (e) => {
-      if (e.target && e.target.classList.contains("score-nav")) {
-        activeCellKey = e.target.dataset.cellKey;
-        highlightActiveCell();
       }
     });
 
@@ -3276,26 +3431,23 @@
       const tag = (e.target && e.target.tagName) || "";
       const isTextControl = (tag === "INPUT" && !e.target.classList.contains("score-nav")) || tag === "TEXTAREA" || tag === "SELECT";
       if (isTextControl) return;
-
-      const active = getActiveCellMeta();
-      if (!active) return;
       if (!focusModeActive && !(e.target && e.target.classList.contains("score-nav"))) return;
 
       if (e.key === "Enter" || e.key === "ArrowDown") {
         e.preventDefault();
-        moveActiveCell(1);
+        stepActiveCell(1);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        moveActiveCell(-1);
+        stepActiveCell(-1);
       } else if (/^[0-9]$/.test(e.key)) {
         e.preventDefault();
-        handleDigitOrTokenOnMeta(active, e.key);
+        applyKeypadInput(e.key);
       } else if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
-        handleDigitOrTokenOnMeta(active, "BACKSPACE");
+        applyKeypadInput("BACKSPACE");
       } else if (e.key === ".") {
         e.preventDefault();
-        handleDigitOrTokenOnMeta(active, "HALF");
+        applyKeypadInput("HALF");
       }
     });
 
@@ -3304,8 +3456,9 @@
         exitFocusGradingMode();
         return;
       }
-      if (!cellRegistry.length) renderPre70Screen();
-      if (!cellRegistry.length) {
+      if (activeTabId === "examEntry") renderExamEntryScreen();
+      else renderPre70Screen();
+      if (!gradingModel.rows.length) {
         showToast("أضف طلاباً أولاً لبدء الرصد", "warn");
         return;
       }
@@ -3317,28 +3470,11 @@
     document.querySelectorAll("[data-kp]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.kp;
-        if (key === "UNDO") {
-          performUndoStep();
-          return;
-        }
-        if (key === "FILL_COL") {
-          fillActiveColumn();
-          return;
-        }
-        if (key === "NEXT") {
-          moveActiveCell(1);
-          return;
-        }
-        if (key === "PREV") {
-          moveActiveCell(-1);
-          return;
-        }
-        const active = getActiveCellMeta();
-        if (!active) {
-          showToast("اختر خانة درجة أولاً", "warn");
-          return;
-        }
-        handleDigitOrTokenOnMeta(active, key);
+        if (key === "UNDO") return performUndo();
+        if (key === "FILL_COL") return fillCurrentColumn();
+        if (key === "NEXT") return stepActiveCell(1);
+        if (key === "PREV") return stepActiveCell(-1);
+        applyKeypadInput(key);
       });
     });
 
