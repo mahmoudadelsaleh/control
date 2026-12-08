@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>كنترول الإعدادي - Almas Edu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* هوية داكنة كحلي/أسود بلمسات ذهبية وماسيّة */
+    :root {
+      --bg-void: #070b14;
+      --bg-panel: #0d1424;
+      --gold: #d4af37;
+      --diamond: #7dd3fc;
+      --border-soft: rgba(125, 211, 252, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top right, #13213d 0%, var(--bg-void) 55%, #04070d 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .panel-card {
+      background: linear-gradient(180deg, rgba(13, 20, 36, 0.97), rgba(7, 11, 20, 0.98));
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .badge-gold {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f3d778;
+    }
+
+    .badge-diamond {
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #bae6fd;
+    }
+
+    .ctrl-input,
+    .ctrl-select,
+    .ctrl-textarea {
+      background: #060a12;
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.48rem 0.68rem;
+      outline: none;
+    }
+
+    .ctrl-input:focus,
+    .ctrl-select:focus,
+    .ctrl-textarea:focus,
+    .score-active-cell {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.34) !important;
+    }
+
+    .score-absent {
+      background: rgba(239, 68, 68, 0.2) !important;
+      border-color: rgba(248, 113, 113, 0.7) !important;
+      color: #fecaca !important;
+      font-weight: 800;
+    }
+
+    .score-excused {
+      background: rgba(245, 158, 11, 0.2) !important;
+      border-color: rgba(251, 191, 36, 0.72) !important;
+      color: #fde68a !important;
+      font-weight: 800;
+    }
+
+    .ctrl-btn {
+      border-radius: 10px;
+      padding: 0.54rem 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .ctrl-btn:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, #e0bd4c, #b99122); color: #070b14; }
+    .btn-diamond { background: rgba(125, 211, 252, 0.16); border: 1px solid rgba(125, 211, 252, 0.48); color: #e0f2fe; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.48); color: #fecaca; }
+    .btn-ghost { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #e2e8f0; }
+
+    .tab-btn {
+      white-space: nowrap;
+      border-radius: 10px;
+      padding: 0.54rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      background: rgba(13, 20, 36, 0.72);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(125, 211, 252, 0.14));
+      border-color: rgba(212, 175, 55, 0.72);
+      color: #fde68a;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(7, 11, 20, 0.96);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: almasMarquee 26s linear infinite;
+    }
+
+    @keyframes almasMarquee {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* صفحات الطباعة عالية التباين (أسود على أبيض) */
+    .print-sheet-page {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #000000;
+      font-size: 12px;
+    }
+
+    .print-table th,
+    .print-table td {
+      border: 1px solid #000000;
+      padding: 4px 5px;
+      text-align: center;
+    }
+
+    .print-table thead { display: table-header-group; }
+    .print-table th { background: #f3f4f6; font-weight: 800; color: #000000; }
+    .group-divider td { border-bottom: 2.5px solid #000000 !important; }
+
+    .envelope-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10mm;
+    }
+
+    .envelope-card {
+      border: 2px solid #000000;
+      border-radius: 6px;
+      padding: 12px;
+      background: #ffffff;
+      color: #000000;
+      min-height: 126mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .id-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(5, 52mm);
+      gap: 3.5mm;
+    }
+
+    .id-card-box {
+      border: 1.5px dashed #000000;
+      border-radius: 6px;
+      padding: 7px 10px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .a3-compact th,
+    .a3-compact td {
+      padding: 2.5px 3.5px;
+      font-size: 10.5px;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+      main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      .tab-panel { display: none !important; }
+      #tab-printCenter { display: block !important; }
+      .print-sheet-page {
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-sheet-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-table th {
+        background: #f3f4f6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <style id="dynamicPageStyle">
+    @page { size: A4 portrait; margin: 7mm; }
+  </style>
+</head>
+<body class="pb-20">
+  <!-- بوابة قفل الدخول بالرقم السري -->
+  <div id="pinLockOverlay" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-[#04070d]/95 backdrop-blur-md p-4">
+    <div class="panel-card w-full max-w-sm p-5 space-y-4 text-center">
+      <div class="inline-flex badge-gold text-xs font-extrabold px-3 py-1 rounded-full">Almas Edu • قفل الكنترول</div>
+      <h2 id="pinGateSchoolName" class="text-base font-extrabold text-amber-300"></h2>
+      <p class="text-xs text-slate-300 leading-6">
+        أدخل الرقم السري للدخول. الافتراضي أول مرة: <strong class="text-sky-300">1234</strong>
+      </p>
+      <input
+        id="pinUnlockInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="12"
+        class="ctrl-input w-full text-center text-lg tracking-widest font-extrabold"
+        placeholder="••••"
+      />
+      <p id="pinUnlockError" class="hidden text-xs font-bold text-red-300"></p>
+      <button id="pinUnlockBtn" class="ctrl-btn btn-gold w-full text-sm">دخول</button>
+      <p class="text-[11px] text-slate-400 leading-5">
+        القفل المحلي يمنع العبث العابر على الجهاز ولا يمنع من يفحص تخزين المتصفح. احتفظ بنسخة JSON؛ وعند نسيان الرقم السري يمكنك تصفير بيانات المتصفح ثم استيراد النسخة.
+      </p>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="no-print sticky top-0 z-30 backdrop-blur-md bg-[#070b14]/95 border-b border-sky-300/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge-gold text-xs font-extrabold px-2.5 py-0.5 rounded-full">Almas Edu</span>
+            <h1 class="text-base sm:text-lg font-extrabold text-amber-300">كنترول الإعدادي - Almas Edu</h1>
+          </div>
+          <p id="headerSchoolLine" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="gradeSwitcher" class="ctrl-select text-xs sm:text-sm font-bold" aria-label="الصف الدراسي">
+            <option value="prep1">الصف الأول الإعدادي</option>
+            <option value="prep2">الصف الثاني الإعدادي</option>
+          </select>
+          <select id="examTypeSwitcher" class="ctrl-select text-xs sm:text-sm font-bold" aria-label="نوع الامتحان">
+            <option value="نصف العام">نصف العام</option>
+            <option value="آخر العام">آخر العام</option>
+            <option value="دور ثانٍ">دور ثانٍ</option>
+          </select>
+          <button id="fullscreenBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">ملء الشاشة</button>
+          <button id="lockNowBtn" class="ctrl-btn btn-ghost text-xs sm:text-sm">قفل الآن</button>
+          <button id="toggleKeypadBtn" class="ctrl-btn btn-gold text-xs sm:text-sm">لوحة الأرقام</button>
+        </div>
+      </div>
+
+      <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+        <span id="statStudentsBadge" class="badge-diamond px-2.5 py-1 rounded-lg font-bold"></span>
+        <span id="statCommitteesBadge" class="badge-diamond px-2.5 py-1 rounded-lg font-bold"></span>
+        <span id="statLockBadge" class="badge-gold px-2.5 py-1 rounded-lg font-bold"></span>
+        <span id="statSaveBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold"></span>
+      </div>
+
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="أقسام الكنترول">
+        <button class="tab-btn active" data-tab="setup">1) الإعدادات والنسخ الاحتياطي</button>
+        <button class="tab-btn" data-tab="students">2) الطلاب والجلوس والكتشنة</button>
+        <button class="tab-btn" data-tab="subjects">3) المواد والأنشطة</button>
+        <button class="tab-btn" data-tab="pre70">4) أعمال السنة والشهور (بالاسم)</button>
+        <button class="tab-btn" data-tab="examEntry">5) التحريري (سري / جلوس)</button>
+        <button class="tab-btn" data-tab="results">6) النتيجة والأوائل والإحصاء</button>
+        <button class="tab-btn" data-tab="printCenter">7) مركز الطباعة A4 / A3</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- إشعار داخلي ومربع تأكيد (بديل alert / confirm) -->
+  <div id="toastBar" class="no-print fixed top-4 left-4 z-50 hidden max-w-md rounded-xl px-4 py-3 text-sm font-bold shadow-2xl border"></div>
+
+  <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="panel-card w-full max-w-md p-5">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-amber-300">تأكيد الإجراء</h3>
+      <p id="confirmMessage" class="text-sm text-slate-200 mt-2 leading-6"></p>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
+        <button id="confirmOkBtn" class="ctrl-btn btn-danger text-sm">تأكيد التنفيذ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير الرقم السري -->
+  <div id="changePinModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="panel-card w-full max-w-md p-5 space-y-3">
+      <h3 class="text-base font-extrabold text-amber-300">تغيير الرقم السري للدخول</h3>
+      <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+        الرقم السري الحالي
+        <input id="oldPinInput" type="password" inputmode="numeric" class="ctrl-input text-sm" />
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+        الرقم السري الجديد (4 أرقام فأكثر)
+        <input id="newPinInput" type="password" inputmode="numeric" class="ctrl-input text-sm" />
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+        تأكيد الرقم السري الجديد
+        <input id="confirmNewPinInput" type="password" inputmode="numeric" class="ctrl-input text-sm" />
+      </label>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelChangePinBtn" class="ctrl-btn btn-ghost text-sm">إلغاء</button>
+        <button id="saveChangePinBtn" class="ctrl-btn btn-gold text-sm">حفظ الرقم الجديد</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-5">
+    <!-- 1. الإعدادات والنسخ الاحتياطي -->
+    <section id="tab-setup" class="tab-panel space-y-4">
+      <div class="panel-card p-4 sm:p-5">
+        <h2 class="text-base font-extrabold text-amber-300 mb-3">بيانات المدرسة وإعدادات الصف النشط</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            المحافظة
+            <input id="cfgGovernorate" class="ctrl-input text-sm" type="text" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            الإدارة التعليمية
+            <input id="cfgDirectorate" class="ctrl-input text-sm" type="text" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            اسم المدرسة
+            <input id="cfgSchoolName" class="ctrl-input text-sm" type="text" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            السعة الافتراضية للصف
+            <input id="cfgDefaultCap" class="ctrl-input text-sm" type="number" min="1" max="500" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            الحد الأقصى للصف (حتى 500)
+            <input id="cfgMaxCap" class="ctrl-input text-sm" type="number" min="1" max="500" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            السعة الافتراضية للجنة
+            <input id="cfgCommitteeSize" class="ctrl-input text-sm" type="number" min="1" max="100" />
+          </label>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="saveSettingsBtn" class="ctrl-btn btn-gold text-sm">حفظ الإعدادات</button>
+          <label class="flex items-center gap-2 text-xs font-bold text-sky-200">
+            <input id="cfgNormalizeAbd" type="checkbox" class="w-4 h-4 accent-amber-400" />
+            دمج «عبد ...» في مفتاح الفرز الأبجدي (مثل عبد الله ← عبدالله)
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-amber-300">قفل الدخول بالرقم السري</h2>
+        <p class="text-xs text-slate-300 leading-6">
+          الرقم السري الافتراضي <strong class="text-sky-300">1234</strong>، ويُحفظ محلياً لكل متصفح/مدرسة.
+          يحدّ من العبث العابر على الجهاز لكنه لا يحمي ممن يفتح أدوات تخزين المتصفح.
+          عند نسيانه: احفظ نسخة JSON أولاً، ثم امسح بيانات الموقع وأعد استيراد النسخة.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-200">
+            <input id="cfgPinEnabled" type="checkbox" class="w-4 h-4 accent-amber-400" />
+            تفعيل طلب الرقم السري عند فتح البرنامج
+          </label>
+          <button id="openChangePinBtn" class="ctrl-btn btn-diamond text-sm">تغيير الرقم السري</button>
+          <button id="lockNowSettingsBtn" class="ctrl-btn btn-ghost text-sm">قفل الشاشة الآن</button>
+        </div>
+      </div>
+
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-sky-300">النسخ الاحتياطي والاستيراد (JSON)</h2>
+        <p class="text-xs text-slate-300">
+          بيانات الصف الأول الإعدادي (prep1) والصف الثاني الإعدادي (prep2) مفصولة بالكامل في LocalStorage.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="exportBothJsonBtn" class="ctrl-btn btn-gold text-sm">تصدير الصفين معاً (JSON)</button>
+          <button id="exportActiveJsonBtn" class="ctrl-btn btn-diamond text-sm">تصدير الصف النشط فقط (JSON)</button>
+          <label class="ctrl-btn btn-diamond text-sm cursor-pointer">
+            استيراد نسخة JSON
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="resetGradeBtn" class="ctrl-btn btn-danger text-sm">تصفير الصف النشط</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. الطلاب والجلوس والكتشنة -->
+    <section id="tab-students" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-amber-300">استيراد الأسماء فقط (عمود واحد من Excel)</h2>
+          <p class="text-xs text-slate-300">
+            ينظف المسافات، يتجاهل السطور الفارغة وعنوان «الاسم»، وينبه عند تشابه الأسماء دون حذف أي طالب.
+          </p>
+          <textarea id="pasteNamesArea" rows="6" class="ctrl-textarea w-full text-sm" placeholder="أحمد محمد علي حسن&#10;إبراهيم سعيد محمود&#10;السيد عبد الرحمن طه"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="importPasteBtn" class="ctrl-btn btn-gold text-sm">استيراد الأسماء الملصوقة</button>
+            <label class="ctrl-btn btn-diamond text-sm cursor-pointer">
+              رفع ملف CSV / TXT
+              <input id="importCsvInput" type="file" accept=".csv,.txt,text/plain,text/csv" class="hidden" />
+            </label>
+          </div>
+          <div id="duplicateWarningBox" class="hidden rounded-xl p-3 bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs leading-6"></div>
+        </div>
+
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-sky-300">إضافة طالب متأخر / منفرد</h2>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="singleStudentName" class="ctrl-input flex-1 text-sm" type="text" placeholder="الاسم الرباعي للطالب" />
+            <button id="addSingleStudentBtn" class="ctrl-btn btn-gold text-sm">إضافة</button>
+          </div>
+          <p class="text-xs text-slate-300">
+            بعد توليد الجلوس يُقفل الترتيب الأبجدي، ويُضاف الطالب المتأخر في نهاية الكشف بآخر رقم جلوس.
+          </p>
+
+          <hr class="border-sky-300/15" />
+
+          <h3 class="text-sm font-extrabold text-amber-300">الترتيب الأبجدي وأرقام الجلوس واللجان</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              بداية الجلوس
+              <input id="seatStartInput" class="ctrl-input text-sm" type="number" min="1" value="101" />
+            </label>
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              الخطوة
+              <input id="seatStepInput" class="ctrl-input text-sm" type="number" min="1" value="1" />
+            </label>
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              قفزة بداية لجنة
+              <select id="seatJumpMode" class="ctrl-select text-sm">
+                <option value="none">بدون قفزة</option>
+                <option value="100">مضاعف 100</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="sortArabicBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">ترتيب أبجدي عربي</button>
+            <button id="generateSeatsBtn" class="ctrl-btn btn-gold text-xs sm:text-sm">توليد الجلوس واللجان</button>
+            <button id="toggleSortLockBtn" class="ctrl-btn btn-ghost text-xs sm:text-sm">فك / تفعيل قفل الترتيب</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-amber-300">الكتشنة (مجموعات متوازنة ببدايات سري مستقلة)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              عدد المجموعات
+              <input id="secretGroupCount" class="ctrl-input text-sm" type="number" min="1" max="12" value="3" />
+            </label>
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              داخل كل مجموعة
+              <select id="secretInnerOrder" class="ctrl-select text-sm">
+                <option value="sequential">متسلسل</option>
+                <option value="shuffled">مبعثر</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 font-bold text-slate-300">
+              خريطة السري
+              <select id="secretScopeSelect" class="ctrl-select text-sm">
+                <option value="perSubject">مستقلة لكل مادة</option>
+                <option value="unified">مشتركة لكل المواد</option>
+              </select>
+            </label>
+          </div>
+          <div id="secretGroupsConfig" class="space-y-2 text-xs"></div>
+          <button id="generateSecretsBtn" class="ctrl-btn btn-gold text-sm">تنفيذ الكتشنة</button>
+        </div>
+
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-sky-300">تخصيص سعة ومقر كل لجنة</h2>
+          <div id="committeeOverridesList" class="flex flex-wrap gap-2 text-xs"></div>
+          <button id="redistributeCommitteesBtn" class="ctrl-btn btn-diamond text-xs sm:text-sm">تحديث توزيع اللجان بالسعات المحددة</button>
+        </div>
+      </div>
+
+      <div class="panel-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-extrabold text-amber-300">كشف الطلاب (مسلسل / جلوس / لجنة / مجموعة / سري)</h2>
+          <input id="studentSearchInput" class="ctrl-input text-sm w-full sm:w-64" type="search" placeholder="بحث بالاسم أو رقم الجلوس..." />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-sky-300/25 text-amber-200">
+                <th class="p-2">م</th>
+                <th class="p-2">الاسم</th>
+                <th class="p-2">رقم الجلوس</th>
+                <th class="p-2">اللجنة</th>
+                <th class="p-2">المجموعة</th>
+                <th class="p-2">السري العام</th>
+                <th class="p-2">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. المواد والأنشطة -->
+    <section id="tab-subjects" class="tab-panel hidden space-y-4">
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-amber-300">المواد الدراسية (حد النجاح 50% — والتربية الدينية 70%)</h2>
+          <label class="flex items-center gap-2 text-xs font-bold text-sky-200">
+            تقريب ربع التحريري:
+            <select id="quarterRoundingSelect" class="ctrl-select text-xs">
+              <option value="exact">دقيق (0.25 × عظمى)</option>
+              <option value="ceil">جبر للأعلى (ceil)</option>
+            </select>
+          </label>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-sky-300/25 text-amber-200">
+                <th class="p-2">المادة</th>
+                <th class="p-2">تُضاف للمجموع</th>
+                <th class="p-2">حد النجاح %</th>
+                <th class="p-2">عظمى التحريري</th>
+                <th class="p-2">حد الربع</th>
+                <th class="p-2">شرط الربع</th>
+                <th class="p-2">نمط رصد الـ 70</th>
+              </tr>
+            </thead>
+            <tbody id="subjectsConfigBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-sky-300">الأنشطة الإضافية (activities[])</h2>
+          <button id="addActivityBtn" class="ctrl-btn btn-gold text-sm">+ إضافة نشاط</button>
+        </div>
+        <div id="activitiesConfigList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 4. أعمال السنة والشهور (بالاسم ورقم الجلوس) -->
+    <section id="tab-pre70" class="tab-panel hidden space-y-4">
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-end gap-3">
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[200px]">
+            المادة أو النشاط
+            <select id="pre70ItemSelect" class="ctrl-select text-sm"></select>
+          </label>
+          <label id="pre70ModeWrap" class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[270px]">
+            نمط رصد الـ 70
+            <select id="pre70ModeSelect" class="ctrl-select text-sm">
+              <option value="detailed">تفصيلي: أعمال (20+10+10) + شهور (15+15)</option>
+              <option value="partial">جزئي: أعمال (40) + شهور (30 أو 15+15)</option>
+              <option value="cwDetailedMonthsTotal">أعمال تفصيلي (20+10+10) + شهور (30)</option>
+              <option value="combined70">مجمّع كلي (70)</option>
+            </select>
+          </label>
+          <label id="partialMonthsWrap" class="hidden flex-col gap-1 text-xs font-bold text-slate-300">
+            شهور النمط الجزئي
+            <select id="partialMonthsSelect" class="ctrl-select text-sm">
+              <option value="total30">شهور مجمّعة (30)</option>
+              <option value="split15">شهور تفصيلية (15+15)</option>
+            </select>
+          </label>
+          <button id="splitCombinedBtn" class="ctrl-btn btn-ghost text-xs hidden">مسح المجمّع المحفوظ للبدء بالتفصيل</button>
+          <input id="pre70SearchInput" class="ctrl-input text-sm flex-1 min-w-[180px]" type="search" placeholder="بحث بالاسم أو رقم الجلوس..." />
+        </div>
+        <p class="text-xs text-slate-300">
+          تُفتح لوحة الأرقام المدمجة تلقائياً دون كيبورد الموبايل. ضغط <strong class="text-amber-300">0</strong> مرتين ← <strong class="text-red-300">غ</strong>، وثالثة ← <strong class="text-amber-300">ع</strong>، ورابعة ← <strong class="text-sky-300">0</strong>.
+        </p>
+        <div id="pre70TableWrap" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- 5. التحريري (بالرقم السري أو برقم الجلوس) -->
+    <section id="tab-examEntry" class="tab-panel hidden space-y-4">
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-amber-300">رصد التحريري</h2>
+            <p id="examEntryHint" class="text-xs text-slate-300 mt-0.5"></p>
+          </div>
+          <span id="examEntryBadge" class="badge-gold text-xs font-extrabold px-3 py-1 rounded-full"></span>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3">
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[210px]">
+            طريقة الرصد
+            <select id="examEntryBySelect" class="ctrl-select text-sm">
+              <option value="secret">بالرقم السري (يخفي الاسم والجلوس)</option>
+              <option value="seat">برقم الجلوس</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[190px]">
+            المادة
+            <select id="examSubjectSelect" class="ctrl-select text-sm"></select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[190px]">
+            الفصل
+            <select id="examTermSelect" class="ctrl-select text-sm">
+              <option value="t1">نصف العام (ف1)</option>
+              <option value="t2">آخر العام (ف2)</option>
+            </select>
+          </label>
+          <input id="examSearchInput" class="ctrl-input text-sm w-full sm:w-56" type="search" placeholder="بحث..." />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-sky-300/25 text-amber-200">
+                <th id="examKeyHeader" class="p-2">الرقم السري</th>
+                <th class="p-2">الدرجة / غ / ع</th>
+                <th class="p-2">الحالة وفحص الربع</th>
+                <th class="p-2">مراجعة</th>
+              </tr>
+            </thead>
+            <tbody id="examEntryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. النتيجة والأوائل والإحصاء -->
+    <section id="tab-results" class="tab-panel hidden space-y-4">
+      <div class="panel-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-amber-300">نتيجة الطلاب</h2>
+          <input id="resultsSearchInput" class="ctrl-input text-sm w-full sm:w-64" type="search" placeholder="بحث بالاسم أو رقم الجلوس..." />
+        </div>
+        <div id="resultsTableWrap" class="overflow-x-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-amber-300">الأوائل (المواد المضافة — ترتيب 1، 2، 2، 4)</h2>
+            <label class="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+              أول
+              <input id="topNInput" class="ctrl-input w-16 text-xs text-center" type="number" min="1" max="100" value="10" />
+            </label>
+          </div>
+          <div id="topStudentsWrap" class="overflow-x-auto"></div>
+        </div>
+
+        <div class="panel-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-sky-300">إحصائيات المواد</h2>
+          <div id="subjectStatsWrap" class="overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. مركز الطباعة A4 / A3 -->
+    <section id="tab-printCenter" class="tab-panel hidden space-y-4">
+      <div class="no-print panel-card p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-amber-300">مركز الطباعة (A4 بالطول و A3 بالعرض)</h2>
+        <div class="flex flex-wrap items-end gap-3">
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[290px]">
+            المطبوع
+            <select id="printTemplateSelect" class="ctrl-select text-sm">
+              <option value="door">1) كشف باب اللجنة (A4 بالطول)</option>
+              <option value="envelope">2) غلاف حافظة الإجابات — بطاقتان/ورقة (A4 بالطول)</option>
+              <option value="cards">3) بطاقات مقاعد الطلاب — 2×5 = 10/ورقة (A4 بالطول)</option>
+              <option value="committees_guide">4) دليل اللجان الشامل (A4 بالطول)</option>
+              <option value="grading_guide">5) دليل التصحيح والرصد وفك الكتشنة (A4 بالطول)</option>
+              <option value="a3_pre70">6-أ) شيت أعمال السنة والشهور بالاسم (A3 بالعرض)</option>
+              <option value="a3_secret">6-ب) شيت التحريري بالسري فقط (A3 بالعرض)</option>
+              <option value="a3_seat">6-ج) شيت التحريري برقم الجلوس (A3 بالعرض)</option>
+              <option value="a3_master">6-د) الشيت الورقي الكامل — 25/صفحة بديباجة مكررة (A3 بالعرض)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300 min-w-[180px]">
+            المادة
+            <select id="printSubjectSelect" class="ctrl-select text-sm"></select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            اليوم والتاريخ
+            <input id="printDateInput" class="ctrl-input text-sm" type="text" placeholder="الأحد 2027/1/10" />
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-slate-300">
+            الفترة
+            <input id="printPeriodInput" class="ctrl-input text-sm w-28" type="text" value="الأولى" />
+          </label>
+          <button id="executePrintBtn" class="ctrl-btn btn-gold text-sm">طباعة</button>
+        </div>
+      </div>
+
+      <div id="printPreviewArea"></div>
+    </section>
+  </main>
+
+  <!-- لوحة الأرقام المدمجة -->
+  <aside id="numericKeypad" class="no-print fixed bottom-11 left-3 z-40 hidden w-72 panel-card p-3 border-amber-300/50">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span id="keypadCellMeta" class="text-[11px] font-extrabold text-amber-300 truncate">لوحة الرصد السريع</span>
+      <button id="closeKeypadBtn" class="text-xs text-slate-300 hover:text-white">إغلاق</button>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5 text-sm font-extrabold">
+      <button class="ctrl-btn btn-ghost py-2" data-kp="7">7</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="8">8</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="9">9</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="4">4</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="5">5</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="6">6</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="1">1</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="2">2</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="3">3</button>
+      <button class="ctrl-btn btn-ghost py-2" data-kp="0">0</button>
+      <button class="ctrl-btn btn-diamond py-2" data-kp="HALF">½</button>
+      <button class="ctrl-btn btn-danger py-2" data-kp="BACKSPACE">حذف</button>
+      <button class="ctrl-btn btn-ghost py-2 text-xs" data-kp="PREV">السابق</button>
+      <button class="ctrl-btn btn-gold py-2 text-xs" data-kp="NEXT">التالي</button>
+      <button class="ctrl-btn btn-diamond py-2 text-xs" data-kp="UNDO">تراجع</button>
+    </div>
+    <button class="ctrl-btn btn-gold w-full mt-1.5 py-2 text-xs" data-kp="FILL_COL">توحيد العمود</button>
+  </aside>
+
+  <!-- شريط التذييل المتحرك -->
+  <footer class="no-print fixed bottom-0 inset-x-0 z-20 marquee-wrap py-1.5 text-xs font-bold text-amber-200/95">
+    <div class="marquee-track">
+      محمود عادل صالح — Almas Edu &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; محمود عادل صالح — Almas Edu &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; محمود عادل صالح — Almas Edu
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       التخزين وبنية البيانات المستقلة (prep1 / prep2) + قفل الدخول
+       ========================================================= */
+    const STORAGE_KEY = "almas_edu_prep_control_v3";
+
+    function createDefaultSubjects() {
+      return [
+        { id: "arabic", name: "لغة عربية", inTotal: true, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "english", name: "إنجليزي", inTotal: true, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "social", name: "دراسات", inTotal: true, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "science", name: "علوم", inTotal: true, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "math", name: "رياضيات", inTotal: true, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "religion", name: "تربية دينية", inTotal: false, passPct: 70, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "ict", name: "تكنولوجيا المعلومات", inTotal: false, passPct: 50, examMax: 30, requireQuarter: true, entryMode: "detailed", partialMonthsMode: "total30" },
+        { id: "activity1", name: "نشاط 1", inTotal: false, passPct: 50, examMax: 30, requireQuarter: false, entryMode: "combined70", partialMonthsMode: "total30" },
+        { id: "activity2", name: "نشاط 2", inTotal: false, passPct: 50, examMax: 30, requireQuarter: false, entryMode: "combined70", partialMonthsMode: "total30" }
+      ];
+    }
+
+    function createEmptyGradeState(label) {
+      return {
+        label,
+        defaultCap: 200,
+        maxCap: 500,
+        defaultCommitteeSize: 20,
+        quarterRounding: "exact",
+        normalizeAbd: false,
+        committeeOverrides: {},
+        committeeLocations: {},
+        seatStart: 101,
+        seatStep: 1,
+        seatJumpMode: "none",
+        sortLocked: false,
+        secretGroupCount: 3,
+        secretGroupStarts: [101, 501, 801],
+        secretInnerOrder: "sequential",
+        secretScope: "perSubject",
+        examEntryBy: "secret",
+        nextImportIndex: 1,
+        students: [],
+        subjects: createDefaultSubjects(),
+        activities: [],
+        preScores: {},
+        examScores: {},
+        activityScores: {}
+      };
+    }
+
+    function createInitialState() {
+      return {
+        school: {
+          governorate: "البحيرة",
+          directorate: "إدارة المحمودية التعليمية",
+          name: "مدرسة الزهور الإعدادية للبنين"
+        },
+        security: {
+          enabled: true,
+          pin: "1234"
+        },
+        activeGrade: "prep1",
+        examType: "نصف العام",
+        lastSavedAt: null,
+        grades: {
+          prep1: createEmptyGradeState("الصف الأول الإعدادي"),
+          prep2: createEmptyGradeState("الصف الثاني الإعدادي")
+        }
+      };
+    }
+
+    let state = loadState();
+    let activeCellKey = null;
+    let undoSnapshot = null; // تراجع خطوة واحدة (خلية أو توحيد عمود)
+    let zeroCycleState = { cellKey: null, count: 0 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.grades || !parsed.grades.prep1 || !parsed.grades.prep2) {
+          return createInitialState();
+        }
+        if (!parsed.security) parsed.security = { enabled: true, pin: "1234" };
+        if (!parsed.security.pin) parsed.security.pin = "1234";
+        return parsed;
+      } catch (err) {
+        return createInitialState();
+      }
+    }
+
+    function gState() {
+      return state.grades[state.activeGrade];
+    }
+
+    function saveState(silent = false) {
+      try {
+        state.lastSavedAt = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateStatusBar();
+        if (!silent) showToast("تم الحفظ محلياً", "ok");
+      } catch (err) {
+        showToast("تعذّر الحفظ في المتصفح: " + err.message, "err");
+      }
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toastBar");
+      el.textContent = msg;
+      el.className = "no-print fixed top-4 left-4 z-50 max-w-md rounded-xl px-4 py-3 text-sm font-bold shadow-2xl border";
+      if (type === "err") el.classList.add("bg-red-950/95", "border-red-400/60", "text-red-100");
+      else if (type === "warn") el.classList.add("bg-amber-950/95", "border-amber-400/60", "text-amber-100");
+      else el.classList.add("bg-slate-900/95", "border-sky-300/60", "text-sky-100");
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function askConfirm(title, message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirmModal");
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        const finish = (val) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          document.getElementById("confirmOkBtn").onclick = null;
+          document.getElementById("confirmCancelBtn").onclick = null;
+          resolve(val);
+        };
+        document.getElementById("confirmOkBtn").onclick = () => finish(true);
+        document.getElementById("confirmCancelBtn").onclick = () => finish(false);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================
+       قفل الدخول بالرقم السري + ملء الشاشة
+       ========================================================= */
+    function openPinLockGate() {
+      const overlay = document.getElementById("pinLockOverlay");
+      document.getElementById("pinGateSchoolName").textContent = state.school.name;
+      document.getElementById("pinUnlockInput").value = "";
+      document.getElementById("pinUnlockError").classList.add("hidden");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      setTimeout(() => document.getElementById("pinUnlockInput").focus(), 40);
+    }
+
+    function tryUnlockPin() {
+      const entered = String(document.getElementById("pinUnlockInput").value || "").trim();
+      const errEl = document.getElementById("pinUnlockError");
+      if (entered === String(state.security.pin || "1234")) {
+        const overlay = document.getElementById("pinLockOverlay");
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+        errEl.classList.add("hidden");
+        showToast("تم فتح الكنترول");
+      } else {
+        errEl.textContent = "الرقم السري غير صحيح";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (!document.documentElement.requestFullscreen) {
+            showToast("ملء الشاشة غير مدعوم داخل هذا العارض (WebView)", "warn");
+            return;
+          }
+          await document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        showToast("تعذّر تفعيل ملء الشاشة داخل هذا العارض", "warn");
+      }
+    }
+
+    /* =========================================================
+       الترتيب الأبجدي العربي بمفتاح فرز منفصل (يحفظ الـ كما هي)
+       ========================================================= */
+    function normalizeArabicSortKey(name) {
+      let key = String(name || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (gState().normalizeAbd) {
+        key = key.replace(/(^|\s)عبد\s+/g, "$1عبد");
+      }
+      return key;
+    }
+
+    function reindexSerials() {
+      gState().students.forEach((st, idx) => { st.serial = idx + 1; });
+    }
+
+    async function sortStudentsArabic() {
+      const g = gState();
+      if (g.sortLocked) {
+        const ok = await askConfirm("الترتيب مقفول بعد الجلوس", "تغيير الترتيب الآن قد يغيّر مطابقة الجلوس والبطاقات. هل تريد التجاوز والترتيب؟");
+        if (!ok) return;
+      }
+      g.students.sort((a, b) => {
+        const ka = normalizeArabicSortKey(a.name);
+        const kb = normalizeArabicSortKey(b.name);
+        if (ka < kb) return -1;
+        if (ka > kb) return 1;
+        return a.importIndex - b.importIndex;
+      });
+      reindexSerials();
+      saveState();
+      refreshAll();
+      showToast("تم الترتيب الأبجدي العربي وتحديث المسلسل");
+    }
+
+    /* =========================================================
+       اللجان وأرقام الجلوس
+       ========================================================= */
+    function getCommitteeLocation(committeeNo) {
+      return gState().committeeLocations[committeeNo] || `مقر لجنة ${committeeNo}`;
+    }
+
+    function assignCommitteesOnly() {
+      const g = gState();
+      const defSize = Math.max(1, Number(g.defaultCommitteeSize) || 20);
+      let idx = 0;
+      let comm = 1;
+      while (idx < g.students.length) {
+        const cap = Math.max(1, Number(g.committeeOverrides[comm]) || defSize);
+        for (let k = 0; k < cap && idx < g.students.length; k++, idx++) {
+          g.students[idx].committee = comm;
+        }
+        comm++;
+      }
+    }
+
+    async function generateSeatNumbersAndCommittees() {
+      const g = gState();
+      if (!g.students.length) {
+        showToast("استورد أسماء الطلاب أولاً", "warn");
+        return;
+      }
+      if (g.sortLocked) {
+        const ok = await askConfirm("إعادة توليد أرقام الجلوس", "أرقام الجلوس مولّدة بالفعل. هل تريد إعادة التوليد؟");
+        if (!ok) return;
+      }
+      g.seatStart = Math.max(1, Number(document.getElementById("seatStartInput").value) || 101);
+      g.seatStep = Math.max(1, Number(document.getElementById("seatStepInput").value) || 1);
+      g.seatJumpMode = document.getElementById("seatJumpMode").value;
+
+      assignCommitteesOnly();
+
+      let currentSeat = g.seatStart;
+      let prevComm = null;
+      g.students.forEach((st, idx) => {
+        if (idx > 0) {
+          if (g.seatJumpMode === "100" && st.committee !== prevComm) {
+            currentSeat = (Math.floor((currentSeat - 1) / 100) + 1) * 100 + 1;
+          } else {
+            currentSeat += g.seatStep;
+          }
+        }
+        st.seatNo = currentSeat;
+        prevComm = st.committee;
+      });
+
+      g.sortLocked = true;
+      saveState();
+      refreshAll();
+      showToast("تم توليد الجلوس واللجان وقفل الترتيب الأبجدي");
+    }
+
+    /* =========================================================
+       الكتشنة: مجموعات متوازنة ببداية سري مستقلة لكل مجموعة
+       ========================================================= */
+    function fisherYates(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureSecretGroupDefaults(g) {
+      const count = Math.min(12, Math.max(1, Number(g.secretGroupCount) || 3));
+      g.secretGroupCount = count;
+      if (!Array.isArray(g.secretGroupStarts)) g.secretGroupStarts = [101, 501, 801];
+      const presets = [101, 501, 801, 1101, 1401, 1701, 2001, 2301, 2601, 2901, 3201, 3501];
+      while (g.secretGroupStarts.length < count) {
+        const idx = g.secretGroupStarts.length;
+        const prev = Number(g.secretGroupStarts[idx - 1]) || 101;
+        g.secretGroupStarts.push(presets[idx] || prev + 300);
+      }
+    }
+
+    function computeBalancedGroupSlices(students, groupCount) {
+      const n = students.length;
+      const gCount = Math.min(12, Math.max(1, Number(groupCount) || 3));
+      const base = Math.floor(n / gCount);
+      const rem = n % gCount;
+      const slices = [];
+      let startIdx = 0;
+
+      for (let gIdx = 0; gIdx < gCount; gIdx++) {
+        const size = base + (gIdx < rem ? 1 : 0);
+        const items = students.slice(startIdx, startIdx + size);
+        const seats = items.map((s) => s.seatNo).filter((v) => v != null);
+        slices.push({
+          groupNo: gIdx + 1,
+          startIdx,
+          size,
+          items,
+          serialFrom: items.length ? items[0].serial : null,
+          serialTo: items.length ? items[items.length - 1].serial : null,
+          seatFrom: seats.length ? Math.min(...seats) : null,
+          seatTo: seats.length ? Math.max(...seats) : null
+        });
+        startIdx += size;
+      }
+      return slices;
+    }
+
+    function buildGroupSecretNumbers(size, startVal, innerOrder) {
+      const pool = Array.from({ length: size }, (_, k) => startVal + k);
+      if (innerOrder !== "shuffled" || size <= 2) return pool;
+      let shuffled = fisherYates(pool);
+      for (let attempt = 0; attempt < 12; attempt++) {
+        let adjacent = false;
+        for (let i = 1; i < shuffled.length; i++) {
+          if (Math.abs(shuffled[i] - shuffled[i - 1]) === 1) {
+            adjacent = true;
+            break;
+          }
+        }
+        if (!adjacent) break;
+        shuffled = fisherYates(pool);
+      }
+      return shuffled;
+    }
+
+    function assignSecretsByGroups(students, groupCount, groupStarts, innerOrder, subjectOffset = 0) {
+      const slices = computeBalancedGroupSlices(students, groupCount);
+      const out = new Array(students.length);
+      slices.forEach((sl, gIdx) => {
+        const startVal = (Number(groupStarts[gIdx]) || (101 + gIdx * 400)) + subjectOffset;
+        const nums = buildGroupSecretNumbers(sl.size, startVal, innerOrder);
+        sl.items.forEach((_, localIdx) => {
+          out[sl.startIdx + localIdx] = { groupNo: sl.groupNo, secret: nums[localIdx] };
+        });
+      });
+      return out;
+    }
+
+    function hasAnyExamScores(g) {
+      return Object.values(g.examScores || {}).some((subjMap) =>
+        Object.values(subjMap || {}).some((rec) =>
+          rec && (rec.t1 != null || (rec.t1Status && rec.t1Status !== "present") ||
+                  rec.t2 != null || (rec.t2Status && rec.t2Status !== "present"))
+        )
+      );
+    }
+
+    function downloadJsonBackup(bothGrades = true) {
+      const payload = bothGrades
+        ? state
+        : {
+            school: state.school,
+            security: state.security,
+            activeGrade: state.activeGrade,
+            examType: state.examType,
+            grades: { [state.activeGrade]: gState() }
+          };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `prep_control_${bothGrades ? "all" : state.activeGrade}_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function runSecretShuffling() {
+      const g = gState();
+      ensureSecretGroupDefaults(g);
+      if (!g.students.length) {
+        showToast("أضف الطلاب أولاً قبل الكتشنة", "warn");
+        return;
+      }
+      g.secretGroupCount = Math.min(12, Math.max(1, Number(document.getElementById("secretGroupCount").value) || 3));
+      g.secretInnerOrder = document.getElementById("secretInnerOrder").value;
+      g.secretScope = document.getElementById("secretScopeSelect").value;
+      ensureSecretGroupDefaults(g);
+
+      if (hasAnyExamScores(g)) {
+        const ok1 = await askConfirm("تحذير قفل الكتشنة", "توجد درجات تحريري مرصودة بالفعل. هل تريد إعادة الكتشنة؟");
+        if (!ok1) return;
+        const ok2 = await askConfirm("نسخة احتياطية تلقائية", "سيتم تنزيل نسخة JSON تلقائياً قبل إعادة الكتشنة.");
+        if (!ok2) return;
+        downloadJsonBackup(true);
+      }
+
+      const unified = assignSecretsByGroups(g.students, g.secretGroupCount, g.secretGroupStarts, g.secretInnerOrder, 0);
+      g.students.forEach((st, idx) => {
+        st.secretGroup = unified[idx].groupNo;
+        st.secretNo = unified[idx].secret;
+        st.subjectSecrets = {};
+      });
+
+      if (g.secretScope === "perSubject") {
+        g.subjects.forEach((subj, sIdx) => {
+          const list = assignSecretsByGroups(g.students, g.secretGroupCount, g.secretGroupStarts, g.secretInnerOrder, sIdx * 23);
+          g.students.forEach((st, idx) => { st.subjectSecrets[subj.id] = list[idx].secret; });
+        });
+      } else {
+        g.subjects.forEach((subj) => {
+          g.students.forEach((st) => { st.subjectSecrets[subj.id] = st.secretNo; });
+        });
+      }
+
+      saveState();
+      refreshAll();
+      showToast(`تم تنفيذ الكتشنة على ${g.secretGroupCount} مجموعات`);
+    }
+
+    function getStudentSecret(st, subjectId) {
+      const g = gState();
+      if (g.secretScope === "perSubject" && st.subjectSecrets && st.subjectSecrets[subjectId] != null) {
+        return st.subjectSecrets[subjectId];
+      }
+      return st.secretNo ?? null;
+    }
+
+    /* =========================================================
+       استيراد الأسماء (عمود واحد) وفحص التشابه
+       ========================================================= */
+    function parseNamesText(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/);
+      const out = [];
+      lines.forEach((line, idx) => {
+        const firstCol = line.split(/[,\t;]/)[0].replace(/^"|"$/g, "").replace(/\s+/g, " ").trim();
+        if (!firstCol) return;
+        if (idx === 0 && /^(الاسم|اسم الطالب|name)$/i.test(firstCol)) return;
+        out.push(firstCol);
+      });
+      return out;
+    }
+
+    function addStudentsBatch(names) {
+      const g = gState();
+      const maxCap = Math.min(500, Math.max(1, Number(g.maxCap) || 500));
+      if (!names.length) {
+        showToast("لم يتم العثور على أسماء صالحة", "warn");
+        return;
+      }
+      const remaining = maxCap - g.students.length;
+      if (remaining <= 0) {
+        showToast(`تم بلوغ الحد الأقصى للصف (${maxCap} طالب)`, "err");
+        return;
+      }
+
+      const toAdd = names.slice(0, remaining);
+      let maxSeat = g.students.reduce((m, s) => Math.max(m, Number(s.seatNo) || 0), (g.seatStart || 101) - 1);
+
+      toAdd.forEach((name) => {
+        g.students.push({
+          id: "S_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          importIndex: g.nextImportIndex++,
+          serial: g.students.length + 1,
+          name,
+          seatNo: g.sortLocked ? ++maxSeat : null,
+          committee: null,
+          secretGroup: null,
+          secretNo: null,
+          subjectSecrets: {}
+        });
+      });
+
+      if (g.sortLocked) assignCommitteesOnly();
+      reindexSerials();
+      saveState();
+      refreshAll();
+      showToast(toAdd.length < names.length ? `أُضيف ${toAdd.length} لبلوغ الحد الأقصى (${maxCap})` : `أُضيف ${toAdd.length} طالباً`);
+    }
+
+    function checkDuplicateNamesWarning() {
+      const counts = {};
+      gState().students.forEach((s) => {
+        const k = normalizeArabicSortKey(s.name);
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      const dups = Object.entries(counts).filter(([, c]) => c > 1);
+      const box = document.getElementById("duplicateWarningBox");
+      if (!dups.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = "<strong>تنبيه تشابه أسماء (دون حذف):</strong> " +
+        dups.map(([k, c]) => `${escapeHtml(k)} (${c})`).join(" • ");
+    }
+
+    /* =========================================================
+       حساب الـ 70 المرن والتحريري + لوحة الأرقام المخصصة
+       ========================================================= */
+    function parseScoreToken(raw, maxVal) {
+      const txt = String(raw ?? "").trim();
+      if (!txt) return { empty: true, status: "present", value: null };
+      if (txt === "غ") return { empty: false, status: "absent", value: null };
+      if (txt === "ع") return { empty: false, status: "excused", value: null };
+      const normalized = txt.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+      const num = Number(normalized);
+      if (Number.isNaN(num) || num < 0 || num > maxVal) return { invalid: true };
+      if (Math.round(num * 2) !== num * 2) return { invalid: true };
+      return { empty: false, status: "present", value: num };
+    }
+
+    function formatCellValue(val, status) {
+      if (status === "absent") return "غ";
+      if (status === "excused") return "ع";
+      return val === null || val === undefined ? "" : String(val);
+    }
+
+    function getPreRecord(itemId, studentId) {
+      const g = gState();
+      if (!g.preScores[itemId]) g.preScores[itemId] = {};
+      if (!g.preScores[itemId][studentId]) {
+        g.preScores[itemId][studentId] = {
+          cw: [null, null, null],
+          cwTotal: null,
+          months: [null, null],
+          monthsTotal: null,
+          preExam70: null,
+          status: "present"
+        };
+      }
+      return g.preScores[itemId][studentId];
+    }
+
+    function readPreField(rec, f) {
+      if (f === "cw0") return rec.cw[0];
+      if (f === "cw1") return rec.cw[1];
+      if (f === "cw2") return rec.cw[2];
+      if (f === "m0") return rec.months[0];
+      if (f === "m1") return rec.months[1];
+      return rec[f];
+    }
+
+    function writePreField(rec, f, val) {
+      if (f === "cw0") rec.cw[0] = val;
+      else if (f === "cw1") rec.cw[1] = val;
+      else if (f === "cw2") rec.cw[2] = val;
+      else if (f === "m0") rec.months[0] = val;
+      else if (f === "m1") rec.months[1] = val;
+      else rec[f] = val;
+    }
+
+    function sumDefined(arr) {
+      const nums = (arr || []).filter((v) => v !== null && v !== undefined);
+      return nums.length ? nums.reduce((a, b) => a + b, 0) : null;
+    }
+
+    function computePre70(rec, mode, partialMonthsMode = "total30") {
+      if (!rec) return { total: null, status: "present" };
+      if (rec.status === "absent" || rec.status === "excused") return { total: null, status: rec.status };
+
+      if (mode === "combined70") return { total: rec.preExam70 ?? null, status: "present" };
+      if (mode === "detailed") {
+        const s = sumDefined([...(rec.cw || []), ...(rec.months || [])]);
+        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+      }
+      if (mode === "partial") {
+        const mPart = partialMonthsMode === "split15" ? sumDefined(rec.months || []) : rec.monthsTotal;
+        const s = sumDefined([rec.cwTotal, mPart]);
+        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+      }
+      if (mode === "cwDetailedMonthsTotal") {
+        const s = sumDefined([...(rec.cw || []), rec.monthsTotal]);
+        return { total: s !== null ? s : (rec.preExam70 ?? null), status: "present" };
+      }
+      return { total: null, status: "present" };
+    }
+
+    function switchSubjectEntryMode(subj, nextMode) {
+      const prevMode = subj.entryMode;
+      if (prevMode === nextMode) return;
+      const g = gState();
+      if (nextMode === "combined70") {
+        g.students.forEach((st) => {
+          const rec = getPreRecord(subj.id, st.id);
+          const calc = computePre70(rec, prevMode, subj.partialMonthsMode);
+          if (calc.total !== null) rec.preExam70 = calc.total;
+        });
+      }
+      subj.entryMode = nextMode;
+    }
+
+    function getExamRecord(subjectId, studentId) {
+      const g = gState();
+      if (!g.examScores[subjectId]) g.examScores[subjectId] = {};
+      if (!g.examScores[subjectId][studentId]) {
+        g.examScores[subjectId][studentId] = {
+          t1: null, t1Status: "present", t1Verified: false,
+          t2: null, t2Status: "present", t2Verified: false
+        };
+      }
+      return g.examScores[subjectId][studentId];
+    }
+
+    function getQuarterThreshold(examMax) {
+      const raw = 0.25 * (Number(examMax) || 30);
+      return gState().quarterRounding === "ceil" ? Math.ceil(raw) : raw;
+    }
+
+    function evaluateStudentSubject(st, subj) {
+      const preRec = getPreRecord(subj.id, st.id);
+      const pre = computePre70(preRec, subj.entryMode, subj.partialMonthsMode);
+      const ex = getExamRecord(subj.id, st.id);
+      const examMax = Math.max(1, Number(subj.examMax) || 30);
+      const quarterMin = getQuarterThreshold(examMax);
+      const maxTotal = 70 + examMax;
+      const passMin = (Number(subj.passPct) / 100) * maxTotal;
+
+      const t1Val = ex.t1Status === "present" ? ex.t1 : null;
+      const t2Val = ex.t2Status === "present" ? ex.t2 : null;
+      const activeExam = state.examType === "آخر العام" ? (t2Val ?? t1Val) : t1Val;
+      const hasAny = pre.total !== null || activeExam !== null || ex.t1Status !== "present" || ex.t2Status !== "present";
+      const total = hasAny ? (pre.total ?? 0) + (activeExam ?? 0) : null;
+
+      const needQ = subj.requireQuarter !== false;
+      const q1Ok = !needQ || (t1Val !== null && t1Val >= quarterMin);
+      const q2Ok = !needQ || (t2Val !== null && t2Val >= quarterMin);
+
+      let statusLabel = "—";
+      let reason = "";
+      let passed = true;
+
+      if (!hasAny) {
+        statusLabel = "غير مرصود";
+        passed = false;
+      } else if (state.examType === "نصف العام") {
+        if (ex.t1Status === "absent") {
+          statusLabel = "غائب (ف1)";
+          passed = false;
+        } else if (ex.t1Status === "excused") {
+          statusLabel = "عذر (ف1)";
+          passed = false;
+        } else if (needQ && t1Val !== null && !q1Ok) {
+          statusLabel = "دون ربع التحريري (ف1)";
+          passed = true;
+        } else if (total < passMin) {
+          statusLabel = "دون حد النجاح";
+          passed = false;
+        } else {
+          statusLabel = "مطابق";
+          passed = true;
+        }
+      } else {
+        const qAny = q1Ok || q2Ok;
+        if (!qAny && total >= passMin) {
+          statusLabel = "راسب";
+          reason = "عدم تحقق ربع التحريري";
+          passed = false;
+        } else if (!qAny) {
+          statusLabel = "راسب";
+          reason = "دون الربع والمجموع";
+          passed = false;
+        } else if (total < passMin) {
+          statusLabel = "راسب";
+          reason = "دون حد النجاح";
+          passed = false;
+        } else {
+          statusLabel = "ناجح";
+          passed = true;
+        }
+      }
+
+      return {
+        pre70: pre.total,
+        examT1: t1Val,
+        examT2: t2Val,
+        activeExam,
+        total,
+        maxTotal,
+        passMin,
+        quarterMin,
+        statusLabel,
+        reason,
+        passed,
+        examStatus: state.examType === "آخر العام" ? ex.t2Status : ex.t1Status
+      };
+    }
+
+    function getVisibleScoreCells() {
+      return [...document.querySelectorAll(".score-nav")].filter((el) => el.offsetParent !== null);
+    }
+
+    function getActiveScoreCell() {
+      const cells = getVisibleScoreCells();
+      if (!cells.length) return null;
+      if (activeCellKey) {
+        const match = cells.find((el) => el.dataset.cellKey === activeCellKey);
+        if (match) return match;
+      }
+      return cells[0];
+    }
+
+    function highlightActiveCell() {
+      document.querySelectorAll(".score-active-cell").forEach((el) => el.classList.remove("score-active-cell"));
+      const cell = getActiveScoreCell();
+      if (!cell) return;
+      activeCellKey = cell.dataset.cellKey;
+      cell.classList.add("score-active-cell");
+      const meta = document.getElementById("keypadCellMeta");
+      if (meta) meta.textContent = `الحد الأقصى: ${cell.dataset.maxVal} • القيمة: ${cell.value || "فارغ"}`;
+    }
+
+    function readCellState(el) {
+      const g = gState();
+      const kind = el.dataset.scoreKind;
+      if (kind === "pre") {
+        const rec = getPreRecord(el.dataset.itemId, el.dataset.sid);
+        return { value: readPreField(rec, el.dataset.field), status: rec.status || "present" };
+      }
+      if (kind === "exam") {
+        const rec = getExamRecord(el.dataset.itemId, el.dataset.sid);
+        const term = el.dataset.term;
+        return term === "t1"
+          ? { value: rec.t1, status: rec.t1Status || "present" }
+          : { value: rec.t2, status: rec.t2Status || "present" };
+      }
+      const cur = ((g.activityScores[el.dataset.itemId] || {})[el.dataset.sid]) || {};
+      return { value: cur[el.dataset.field] ?? null, status: cur[el.dataset.field + "_status"] || "present" };
+    }
+
+    function writeCellState(el, value, status, rerender = true) {
+      const g = gState();
+      const kind = el.dataset.scoreKind;
+      if (kind === "pre") {
+        const rec = getPreRecord(el.dataset.itemId, el.dataset.sid);
+        rec.status = status;
+        writePreField(rec, el.dataset.field, status === "present" ? value : null);
+        saveState(true);
+        if (rerender) renderPre70Screen();
+        return;
+      }
+      if (kind === "exam") {
+        const rec = getExamRecord(el.dataset.itemId, el.dataset.sid);
+        if (el.dataset.term === "t1") {
+          rec.t1Status = status;
+          rec.t1 = status === "present" ? value : null;
+        } else {
+          rec.t2Status = status;
+          rec.t2 = status === "present" ? value : null;
+        }
+        saveState(true);
+        if (rerender) renderExamEntryScreen();
+        return;
+      }
+      if (!g.activityScores[el.dataset.itemId]) g.activityScores[el.dataset.itemId] = {};
+      if (!g.activityScores[el.dataset.itemId][el.dataset.sid]) g.activityScores[el.dataset.itemId][el.dataset.sid] = {};
+      const cur = g.activityScores[el.dataset.itemId][el.dataset.sid];
+      cur[el.dataset.field + "_status"] = status;
+      cur[el.dataset.field] = status === "present" ? value : null;
+      saveState(true);
+      if (rerender) renderPre70Screen();
+    }
+
+    function commitCellWithUndo(el, nextValue, nextStatus) {
+      const prev = readCellState(el);
+      undoSnapshot = { entries: [{ elKey: el.dataset.cellKey, meta: { ...el.dataset }, prev }] };
+      writeCellState(el, nextValue, nextStatus, true);
+    }
+
+    function applyDirectCellMeta(meta, value, status) {
+      const fake = { dataset: meta };
+      writeCellState(fake, value, status, false);
+    }
+
+    function handleDigitOrTokenOnCell(el, key) {
+      const maxVal = Number(el.dataset.maxVal) || 30;
+      const cur = readCellState(el);
+
+      if (key === "0") {
+        const isSameZeroCell = zeroCycleState.cellKey === el.dataset.cellKey;
+        const nextCount = isSameZeroCell ? zeroCycleState.count + 1 : 1;
+        if (cur.status === "absent") {
+          zeroCycleState = { cellKey: el.dataset.cellKey, count: 3 };
+          commitCellWithUndo(el, null, "excused");
+          return;
+        }
+        if (cur.status === "excused") {
+          zeroCycleState = { cellKey: el.dataset.cellKey, count: 1 };
+          commitCellWithUndo(el, 0, "present");
+          return;
+        }
+        if (cur.status === "present" && cur.value === 0 && nextCount >= 2) {
+          zeroCycleState = { cellKey: el.dataset.cellKey, count: 2 };
+          commitCellWithUndo(el, null, "absent");
+          return;
+        }
+        if (cur.value === null || cur.value === 0) {
+          zeroCycleState = { cellKey: el.dataset.cellKey, count: 1 };
+          commitCellWithUndo(el, 0, "present");
+          return;
+        }
+      } else {
+        zeroCycleState = { cellKey: el.dataset.cellKey, count: 0 };
+      }
+
+      if (key === "HALF") {
+        const base = cur.status === "present" && cur.value !== null ? Math.floor(cur.value) : 0;
+        const nextVal = base + 0.5;
+        if (nextVal > maxVal) {
+          showToast(`لا يمكن تجاوز النهاية العظمى (${maxVal})`, "err");
+          return;
+        }
+        commitCellWithUndo(el, nextVal, "present");
+        return;
+      }
+
+      if (key === "BACKSPACE") {
+        if (cur.status !== "present") {
+          commitCellWithUndo(el, null, "present");
+          return;
+        }
+        const s = cur.value === null ? "" : String(cur.value);
+        const trimmed = s.slice(0, -1).replace(/\.$/, "");
+        commitCellWithUndo(el, trimmed === "" ? null : Number(trimmed), "present");
+        return;
+      }
+
+      if (/^[0-9]$/.test(key)) {
+        const baseStr = cur.status === "present" && cur.value !== null && cur.value !== 0 ? String(cur.value) : "";
+        const nextNum = Number(baseStr + key);
+        if (Number.isNaN(nextNum) || nextNum > maxVal) {
+          showToast(`القيمة المسموحة 0..${maxVal}`, "err");
+          return;
+        }
+        commitCellWithUndo(el, nextNum, "present");
+      }
+    }
+
+    function moveActiveCell(delta) {
+      const cells = getVisibleScoreCells();
+      if (!cells.length) return;
+      const cur = getActiveScoreCell();
+      const idx = Math.max(0, cells.indexOf(cur));
+      const nextIdx = Math.min(cells.length - 1, Math.max(0, idx + delta));
+      activeCellKey = cells[nextIdx].dataset.cellKey;
+      zeroCycleState = { cellKey: activeCellKey, count: 0 };
+      cells[nextIdx].focus();
+      highlightActiveCell();
+    }
+
+    function performUndoStep() {
+      if (!undoSnapshot || !undoSnapshot.entries.length) {
+        showToast("لا توجد خطوة للتراجع", "warn");
+        return;
+      }
+      const snap = undoSnapshot;
+      undoSnapshot = null;
+      snap.entries.forEach((item) => {
+        applyDirectCellMeta(item.meta, item.prev.value, item.prev.status);
+      });
+      if (snap.entries[0].meta.scoreKind === "exam") renderExamEntryScreen();
+      else renderPre70Screen();
+      showToast("تم التراجع خطوة واحدة");
+    }
+
+    async function fillActiveColumn() {
+      const el = getActiveScoreCell();
+      if (!el) {
+        showToast("اختر خانة في العمود أولاً", "warn");
+        return;
+      }
+      const src = readCellState(el);
+      const colKey = el.dataset.colKey;
+      const targets = getVisibleScoreCells().filter((c) => c.dataset.colKey === colKey);
+      if (!targets.length) return;
+
+      const label = src.status === "absent" ? "غ" : src.status === "excused" ? "ع" : (src.value ?? "فارغ");
+      const ok = await askConfirm("توحيد العمود", `تطبيق «${label}» على ${targets.length} صفاً ظاهراً؟`);
+      if (!ok) return;
+
+      undoSnapshot = {
+        entries: targets.map((t) => ({
+          elKey: t.dataset.cellKey,
+          meta: { ...t.dataset },
+          prev: readCellState(t)
+        }))
+      };
+
+      targets.forEach((t) => applyDirectCellMeta({ ...t.dataset }, src.value, src.status));
+      if (el.dataset.scoreKind === "exam") renderExamEntryScreen();
+      else renderPre70Screen();
+      showToast(`تم توحيد العمود (${targets.length} صفاً)`);
+    }
+
+    /* =========================================================
+       تحديث الواجهة والجداول
+       ========================================================= */
+    function updateStatusBar() {
+      const g = gState();
+      document.getElementById("headerSchoolLine").textContent =
+        `${state.school.name} • ${state.school.directorate} • محافظة ${state.school.governorate}`;
+      document.getElementById("gradeSwitcher").value = state.activeGrade;
+      document.getElementById("examTypeSwitcher").value = state.examType;
+
+      document.getElementById("statStudentsBadge").textContent =
+        `الطلاب: ${g.students.length} / ${g.maxCap} (افتراضي ${g.defaultCap})`;
+      const commCount = new Set(g.students.map((s) => s.committee).filter(Boolean)).size;
+      document.getElementById("statCommitteesBadge").textContent =
+        `اللجان: ${commCount} (سعة ${g.defaultCommitteeSize})`;
+      document.getElementById("statLockBadge").textContent =
+        g.sortLocked ? "الترتيب: مقفول بعد الجلوس" : "الترتيب: مفتوح";
+      document.getElementById("statSaveBadge").textContent =
+        state.lastSavedAt ? `حُفظ ${state.lastSavedAt}` : "حفظ محلي تلقائي";
+    }
+
+    function populateSettingsInputs() {
+      const g = gState();
+      ensureSecretGroupDefaults(g);
+      document.getElementById("cfgGovernorate").value = state.school.governorate;
+      document.getElementById("cfgDirectorate").value = state.school.directorate;
+      document.getElementById("cfgSchoolName").value = state.school.name;
+      document.getElementById("cfgDefaultCap").value = g.defaultCap;
+      document.getElementById("cfgMaxCap").value = g.maxCap;
+      document.getElementById("cfgCommitteeSize").value = g.defaultCommitteeSize;
+      document.getElementById("cfgNormalizeAbd").checked = !!g.normalizeAbd;
+      document.getElementById("cfgPinEnabled").checked = state.security.enabled !== false;
+
+      document.getElementById("seatStartInput").value = g.seatStart;
+      document.getElementById("seatStepInput").value = g.seatStep;
+      document.getElementById("seatJumpMode").value = g.seatJumpMode;
+      document.getElementById("secretGroupCount").value = g.secretGroupCount;
+      document.getElementById("secretInnerOrder").value = g.secretInnerOrder;
+      document.getElementById("secretScopeSelect").value = g.secretScope;
+      document.getElementById("examEntryBySelect").value = g.examEntryBy;
+      document.getElementById("quarterRoundingSelect").value = g.quarterRounding || "exact";
+    }
+
+    function syncSelectors() {
+      const g = gState();
+      const subjOpts = g.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      const actOpts = g.activities.map((a) => `<option value="ACT:${a.id}">نشاط إضافي: ${escapeHtml(a.name)}</option>`).join("");
+
+      const fill = (id, html) => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = html;
+        if ([...el.options].some((o) => o.value === prev)) el.value = prev;
+      };
+      fill("pre70ItemSelect", subjOpts + actOpts);
+      fill("examSubjectSelect", subjOpts);
+      fill("printSubjectSelect", subjOpts);
+    }
+
+    function renderSecretGroupsConfig() {
+      const g = gState();
+      ensureSecretGroupDefaults(g);
+      const wrap = document.getElementById("secretGroupsConfig");
+      const slices = computeBalancedGroupSlices(g.students, g.secretGroupCount);
+
+      wrap.innerHTML = slices.map((sl, idx) => {
+        const startVal = Number(g.secretGroupStarts[idx]) || (101 + idx * 400);
+        const serialRange = sl.size ? `م: ${sl.serialFrom}..${sl.serialTo}` : "م: —";
+        const seatRange = sl.seatFrom != null ? `جلوس: ${sl.seatFrom}..${sl.seatTo}` : "جلوس: —";
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/85 border border-sky-300/20 rounded-lg px-3 py-2">
+            <div>
+              <div class="font-extrabold text-amber-200">المجموعة ${sl.groupNo} <span class="text-sky-300">(${sl.size} طالب)</span></div>
+              <div class="text-[11px] text-slate-300">${serialRange} • ${seatRange}</div>
+            </div>
+            <label class="flex items-center gap-1.5 font-bold text-slate-200">
+              بداية السري:
+              <input type="number" min="1" value="${startVal}" data-group-start="${idx}" class="ctrl-input w-24 text-xs text-center py-1" />
+            </label>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-group-start]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          g.secretGroupStarts[Number(inp.dataset.groupStart)] = Math.max(1, Number(inp.value) || 101);
+          saveState(true);
+        });
+      });
+    }
+
+    function renderCommitteeOverrides() {
+      const g = gState();
+      const wrap = document.getElementById("committeeOverridesList");
+      const totalComms = Math.max(1, new Set(g.students.map((s) => s.committee).filter(Boolean)).size ||
+        Math.ceil(Math.max(1, g.students.length) / g.defaultCommitteeSize));
+
+      const chips = [];
+      for (let c = 1; c <= totalComms; c++) {
+        const cap = g.committeeOverrides[c] || g.defaultCommitteeSize;
+        const loc = g.committeeLocations[c] || "";
+        chips.push(`
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/85 border border-sky-300/25 rounded-lg px-2.5 py-1.5">
+            <span class="font-bold text-amber-200">لجنة ${c}</span>
+            <input type="number" min="1" max="100" value="${cap}" data-comm-cap="${c}" class="ctrl-input w-14 text-xs text-center py-1" title="سعة اللجنة" />
+            <input type="text" value="${escapeHtml(loc)}" data-comm-loc="${c}" class="ctrl-input w-36 text-xs py-1" placeholder="مقر اللجنة" />
+          </div>
+        `);
+      }
+      wrap.innerHTML = chips.join("");
+
+      wrap.querySelectorAll("[data-comm-cap]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          g.committeeOverrides[inp.dataset.commCap] = Math.max(1, Number(inp.value) || g.defaultCommitteeSize);
+          saveState(true);
+        });
+      });
+      wrap.querySelectorAll("[data-comm-loc]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const val = inp.value.trim();
+          if (val) g.committeeLocations[inp.dataset.commLoc] = val;
+          else delete g.committeeLocations[inp.dataset.commLoc];
+          saveState(true);
+        });
+      });
+    }
+
+    function renderStudentsTable() {
+      const g = gState();
+      const q = normalizeArabicSortKey(document.getElementById("studentSearchInput").value);
+      const tbody = document.getElementById("studentsTableBody");
+      const filtered = g.students.filter((s) =>
+        !q || normalizeArabicSortKey(s.name).includes(q) || String(s.seatNo || "").includes(q)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا يوجد طلاب بعد. الصق الأسماء أو ارفع ملفاً.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((st) => `
+        <tr class="border-b border-slate-800/80 hover:bg-slate-900/50">
+          <td class="p-2 font-bold text-slate-300">${st.serial}</td>
+          <td class="p-2"><input type="text" value="${escapeHtml(st.name)}" data-edit-name="${st.id}" class="ctrl-input text-xs sm:text-sm w-full min-w-[180px]" /></td>
+          <td class="p-2"><input type="number" value="${st.seatNo ?? ""}" data-edit-seat="${st.id}" class="ctrl-input text-xs sm:text-sm w-24 text-center" /></td>
+          <td class="p-2 font-bold text-sky-300">${st.committee ?? "—"}</td>
+          <td class="p-2 font-bold text-sky-200">${st.secretGroup ? `مجموعة ${st.secretGroup}` : "—"}</td>
+          <td class="p-2 font-bold text-amber-300">${st.secretNo ?? "—"}</td>
+          <td class="p-2"><button data-del-student="${st.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-edit-name]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const st = g.students.find((x) => x.id === inp.dataset.editName);
+          if (st && inp.value.trim()) {
+            st.name = inp.value.replace(/\s+/g, " ").trim();
+            saveState(true);
+            checkDuplicateNamesWarning();
+          }
+        });
+      });
+
+      tbody.querySelectorAll("[data-edit-seat]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const st = g.students.find((x) => x.id === inp.dataset.editSeat);
+          if (st) {
+            st.seatNo = inp.value === "" ? null : Number(inp.value);
+            saveState(true);
+          }
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-student]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          g.students = g.students.filter((x) => x.id !== btn.dataset.delStudent);
+          reindexSerials();
+          saveState();
+          refreshAll();
+        });
+      });
+    }
+
+    function renderSubjectsAndActivities() {
+      const g = gState();
+      document.getElementById("subjectsConfigBody").innerHTML = g.subjects.map((s) => `
+        <tr class="border-b border-slate-800/80">
+          <td class="p-2 font-bold">${escapeHtml(s.name)}</td>
+          <td class="p-2"><input type="checkbox" data-subj-intotal="${s.id}" ${s.inTotal ? "checked" : ""} class="w-4 h-4 accent-amber-400" /></td>
+          <td class="p-2"><input type="number" min="1" max="100" value="${s.passPct}" data-subj-pass="${s.id}" class="ctrl-input w-20 text-xs text-center" /></td>
+          <td class="p-2"><input type="number" min="1" max="100" value="${s.examMax}" data-subj-emax="${s.id}" class="ctrl-input w-20 text-xs text-center" /></td>
+          <td class="p-2 font-bold text-sky-300">${Number(getQuarterThreshold(s.examMax).toFixed(2))}</td>
+          <td class="p-2"><input type="checkbox" data-subj-reqq="${s.id}" ${s.requireQuarter !== false ? "checked" : ""} class="w-4 h-4 accent-sky-400" /></td>
+          <td class="p-2">
+            <select data-subj-mode="${s.id}" class="ctrl-select text-xs">
+              <option value="detailed" ${s.entryMode === "detailed" ? "selected" : ""}>تفصيلي 20+10+10 و 15+15</option>
+              <option value="partial" ${s.entryMode === "partial" ? "selected" : ""}>جزئي 40 + 30</option>
+              <option value="cwDetailedMonthsTotal" ${s.entryMode === "cwDetailedMonthsTotal" ? "selected" : ""}>20+10+10 + 30</option>
+              <option value="combined70" ${s.entryMode === "combined70" ? "selected" : ""}>مجمّع 70</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+
+      const tbody = document.getElementById("subjectsConfigBody");
+      tbody.querySelectorAll("[data-subj-intotal]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.subjects.find((x) => x.id === el.dataset.subjIntotal).inTotal = el.checked;
+          saveState(true);
+          renderResultsAndStats();
+        });
+      });
+      tbody.querySelectorAll("[data-subj-pass]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.subjects.find((x) => x.id === el.dataset.subjPass).passPct = Math.max(1, Math.min(100, Number(el.value) || 50));
+          saveState(true);
+          renderResultsAndStats();
+        });
+      });
+      tbody.querySelectorAll("[data-subj-emax]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.subjects.find((x) => x.id === el.dataset.subjEmax).examMax = Math.max(1, Math.min(100, Number(el.value) || 30));
+          saveState(true);
+          renderSubjectsAndActivities();
+          renderResultsAndStats();
+        });
+      });
+      tbody.querySelectorAll("[data-subj-reqq]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.subjects.find((x) => x.id === el.dataset.subjReqq).requireQuarter = el.checked;
+          saveState(true);
+          renderResultsAndStats();
+        });
+      });
+      tbody.querySelectorAll("[data-subj-mode]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const subj = g.subjects.find((x) => x.id === el.dataset.subjMode);
+          switchSubjectEntryMode(subj, el.value);
+          saveState(true);
+          renderPre70Screen();
+        });
+      });
+
+      const actList = document.getElementById("activitiesConfigList");
+      if (!g.activities.length) {
+        actList.innerHTML = `<p class="text-xs text-slate-400">اضغط «+ إضافة نشاط» لإضافة أنشطة إضافية بأي من الأوضاع الأربعة.</p>`;
+        return;
+      }
+      actList.innerHTML = g.activities.map((act) => `
+        <div class="flex flex-wrap items-center gap-2 bg-slate-900/75 border border-sky-300/20 rounded-xl p-2.5 text-xs">
+          <input type="text" value="${escapeHtml(act.name)}" data-act-name="${act.id}" class="ctrl-input text-xs sm:text-sm flex-1 min-w-[140px]" />
+          <select data-act-mode="${act.id}" class="ctrl-select text-xs">
+            <option value="direct" ${act.mode === "direct" ? "selected" : ""}>درجة مباشرة</option>
+            <option value="seventy_exam" ${act.mode === "seventy_exam" ? "selected" : ""}>نظام 70 + تحريري</option>
+            <option value="two_term_avg" ${act.mode === "two_term_avg" ? "selected" : ""}>متوسط فصلين</option>
+            <option value="grade" ${act.mode === "grade" ? "selected" : ""}>تقدير / اجتياز</option>
+          </select>
+          <input type="number" min="1" max="100" value="${act.maxScore}" data-act-max="${act.id}" class="ctrl-input w-20 text-xs text-center" />
+          <button data-act-del="${act.id}" class="ctrl-btn btn-danger text-xs py-1 px-2">حذف</button>
+        </div>
+      `).join("");
+
+      actList.querySelectorAll("[data-act-name]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.activities.find((x) => x.id === el.dataset.actName).name = el.value.trim() || "نشاط";
+          saveState(true);
+          syncSelectors();
+        });
+      });
+      actList.querySelectorAll("[data-act-mode]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.activities.find((x) => x.id === el.dataset.actMode).mode = el.value;
+          saveState(true);
+          renderPre70Screen();
+        });
+      });
+      actList.querySelectorAll("[data-act-max]").forEach((el) => {
+        el.addEventListener("change", () => {
+          g.activities.find((x) => x.id === el.dataset.actMax).maxScore = Math.max(1, Number(el.value) || 20);
+          saveState(true);
+        });
+      });
+      actList.querySelectorAll("[data-act-del]").forEach((el) => {
+        el.addEventListener("click", () => {
+          g.activities = g.activities.filter((x) => x.id !== el.dataset.actDel);
+          saveState();
+          syncSelectors();
+          renderSubjectsAndActivities();
+        });
+      });
+    }
+
+    /* =========================================================
+       شاشة أعمال السنة والشهور (بالاسم ورقم الجلوس)
+       ========================================================= */
+    function statusClassFor(status) {
+      if (status === "absent") return "score-absent";
+      if (status === "excused") return "score-excused";
+      return "";
+    }
+
+    function renderPre70Screen() {
+      const g = gState();
+      const itemKey = document.getElementById("pre70ItemSelect").value || g.subjects[0].id;
+      const q = normalizeArabicSortKey(document.getElementById("pre70SearchInput").value);
+      const wrap = document.getElementById("pre70TableWrap");
+      const modeWrap = document.getElementById("pre70ModeWrap");
+      const partialWrap = document.getElementById("partialMonthsWrap");
+      const splitBtn = document.getElementById("splitCombinedBtn");
+
+      const students = g.students.filter((s) =>
+        !q || normalizeArabicSortKey(s.name).includes(q) || String(s.seatNo || "").includes(q)
+      );
+
+      if (itemKey.startsWith("ACT:")) {
+        modeWrap.classList.add("hidden");
+        partialWrap.classList.add("hidden");
+        splitBtn.classList.add("hidden");
+        const actId = itemKey.slice(4);
+        const act = g.activities.find((a) => a.id === actId);
+        if (!act) return;
+        if (!g.activityScores[act.id]) g.activityScores[act.id] = {};
+
+        const renderActInput = (sid, field, maxVal) => {
+          const cur = g.activityScores[act.id][sid] || {};
+          const stFlag = cur[field + "_status"] || "present";
+          const cellKey = `act:${act.id}:${sid}:${field}`;
+          return `
+            <input
+              type="text"
+              inputmode="none"
+              readonly
+              value="${formatCellValue(cur[field] ?? null, stFlag)}"
+              data-score-kind="act"
+              data-item-id="${act.id}"
+              data-sid="${sid}"
+              data-field="${field}"
+              data-max-val="${maxVal}"
+              data-col-key="act:${act.id}:${field}"
+              data-cell-key="${cellKey}"
+              class="ctrl-input w-20 text-center score-nav ${statusClassFor(stFlag)}"
+            />
+          `;
+        };
+
+        wrap.innerHTML = `
+          <table class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-sky-300/25 text-amber-200">
+                <th class="p-2">الجلوس</th>
+                <th class="p-2">الاسم</th>
+                ${act.mode === "two_term_avg"
+                  ? `<th class="p-2">ف1</th><th class="p-2">ف2</th><th class="p-2">المتوسط</th>`
+                  : act.mode === "seventy_exam"
+                    ? `<th class="p-2">الـ 70</th><th class="p-2">التحريري</th><th class="p-2">المجموع</th>`
+                    : `<th class="p-2">الرصد</th>`}
+              </tr>
+            </thead>
+            <tbody>
+              ${students.map((st) => {
+                const cur = g.activityScores[act.id][st.id] || {};
+                if (act.mode === "grade") {
+                  return `
+                    <tr class="border-b border-slate-800/70">
+                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                      <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                      <td class="p-2">
+                        <select data-act-grade="${st.id}" class="ctrl-select text-xs">
+                          <option value="">—</option>
+                          ${["اجتاز", "لم يجتز", "ممتاز", "جيد جداً", "جيد", "مقبول", "دون المستوى"]
+                            .map((opt) => `<option value="${opt}" ${cur.grade === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }
+                if (act.mode === "two_term_avg") {
+                  const avg = cur.t1 != null && cur.t2 != null ? ((cur.t1 + cur.t2) / 2).toFixed(1) : "—";
+                  return `
+                    <tr class="border-b border-slate-800/70">
+                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                      <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                      <td class="p-2">${renderActInput(st.id, "t1", act.maxScore)}</td>
+                      <td class="p-2">${renderActInput(st.id, "t2", act.maxScore)}</td>
+                      <td class="p-2 font-extrabold text-amber-300">${avg}</td>
+                    </tr>
+                  `;
+                }
+                if (act.mode === "seventy_exam") {
+                  const sum = cur.pre70 != null || cur.exam != null ? (cur.pre70 ?? 0) + (cur.exam ?? 0) : "—";
+                  return `
+                    <tr class="border-b border-slate-800/70">
+                      <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                      <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                      <td class="p-2">${renderActInput(st.id, "pre70", 70)}</td>
+                      <td class="p-2">${renderActInput(st.id, "exam", act.maxScore)}</td>
+                      <td class="p-2 font-extrabold text-amber-300">${sum}</td>
+                    </tr>
+                  `;
+                }
+                return `
+                  <tr class="border-b border-slate-800/70">
+                    <td class="p-2 text-sky-300">${st.seatNo ?? "—"}</td>
+                    <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                    <td class="p-2">${renderActInput(st.id, "direct", act.maxScore)}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+
+        wrap.querySelectorAll("[data-act-grade]").forEach((el) => {
+          el.addEventListener("change", () => {
+            g.activityScores[act.id][el.dataset.actGrade] = { grade: el.value };
+            saveState(true);
+          });
+        });
+        highlightActiveCell();
+        return;
+      }
+
+      const subj = g.subjects.find((s) => s.id === itemKey) || g.subjects[0];
+      modeWrap.classList.remove("hidden");
+      document.getElementById("pre70ModeSelect").value = subj.entryMode;
+      partialWrap.classList.toggle("hidden", subj.entryMode !== "partial");
+      document.getElementById("partialMonthsSelect").value = subj.partialMonthsMode || "total30";
+      splitBtn.classList.toggle("hidden", subj.entryMode === "combined70");
+
+      let cols = [];
+      if (subj.entryMode === "detailed") {
+        cols = [
+          { f: "cw0", label: "أعمال 1 (20)", max: 20 },
+          { f: "cw1", label: "أعمال 2 (10)", max: 10 },
+          { f: "cw2", label: "أعمال 3 (10)", max: 10 },
+          { f: "m0", label: "شهر 1 (15)", max: 15 },
+          { f: "m1", label: "شهر 2 (15)", max: 15 }
+        ];
+      } else if (subj.entryMode === "partial") {
+        cols = [{ f: "cwTotal", label: "أعمال (40)", max: 40 }];
+        if (subj.partialMonthsMode === "split15") {
+          cols.push({ f: "m0", label: "شهر 1 (15)", max: 15 }, { f: "m1", label: "شهر 2 (15)", max: 15 });
+        } else {
+          cols.push({ f: "monthsTotal", label: "شهور (30)", max: 30 });
+        }
+      } else if (subj.entryMode === "cwDetailedMonthsTotal") {
+        cols = [
+          { f: "cw0", label: "أعمال 1 (20)", max: 20 },
+          { f: "cw1", label: "أعمال 2 (10)", max: 10 },
+          { f: "cw2", label: "أعمال 3 (10)", max: 10 },
+          { f: "monthsTotal", label: "شهور (30)", max: 30 }
+        ];
+      } else {
+        cols = [{ f: "preExam70", label: "مجمّع (70)", max: 70 }];
+      }
+
+      wrap.innerHTML = `
+        <table class="w-full text-xs sm:text-sm text-right border-collapse">
+          <thead>
+            <tr class="border-b border-sky-300/25 text-amber-200">
+              <th class="p-2">الجلوس</th>
+              <th class="p-2">الاسم</th>
+              ${cols.map((c) => `<th class="p-2 text-center">${c.label}</th>`).join("")}
+              <th class="p-2 text-center">م. 70</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${students.map((st) => {
+              const rec = getPreRecord(subj.id, st.id);
+              const calc = computePre70(rec, subj.entryMode, subj.partialMonthsMode);
+              return `
+                <tr class="border-b border-slate-800/75">
+                  <td class="p-2 font-bold text-sky-300">${st.seatNo ?? "—"}</td>
+                  <td class="p-2 font-bold min-w-[160px]">${escapeHtml(st.name)}</td>
+                  ${cols.map((c) => `
+                    <td class="p-1.5 text-center">
+                      <input
+                        type="text"
+                        inputmode="none"
+                        readonly
+                        value="${formatCellValue(readPreField(rec, c.f), rec.status)}"
+                        data-score-kind="pre"
+                        data-item-id="${subj.id}"
+                        data-sid="${st.id}"
+                        data-field="${c.f}"
+                        data-max-val="${c.max}"
+                        data-col-key="pre:${subj.id}:${c.f}"
+                        data-cell-key="pre:${subj.id}:${st.id}:${c.f}"
+                        class="ctrl-input w-16 text-center text-xs sm:text-sm score-nav ${statusClassFor(rec.status)}"
+                      />
+                    </td>
+                  `).join("")}
+                  <td class="p-2 text-center font-extrabold text-amber-300">
+                    ${calc.status === "absent"
+                      ? `<span class="px-2 py-0.5 rounded bg-red-500/25 text-red-200">غ</span>`
+                      : calc.status === "excused"
+                        ? `<span class="px-2 py-0.5 rounded bg-amber-500/25 text-amber-200">ع</span>`
+                        : (calc.total ?? "—")}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+      highlightActiveCell();
+    }
+
+    /* =========================================================
+       شاشة التحريري (بالرقم السري أو برقم الجلوس)
+       ========================================================= */
+    function renderExamEntryScreen() {
+      const g = gState();
+      const entryBy = document.getElementById("examEntryBySelect").value || g.examEntryBy || "secret";
+      g.examEntryBy = entryBy;
+
+      const subjId = document.getElementById("examSubjectSelect").value || g.subjects[0].id;
+      const term = document.getElementById("examTermSelect").value;
+      const subj = g.subjects.find((s) => s.id === subjId) || g.subjects[0];
+      const q = String(document.getElementById("examSearchInput").value || "").trim();
+      const tbody = document.getElementById("examEntryBody");
+
+      const hintEl = document.getElementById("examEntryHint");
+      const badgeEl = document.getElementById("examEntryBadge");
+      const keyHeader = document.getElementById("examKeyHeader");
+      const searchEl = document.getElementById("examSearchInput");
+
+      if (entryBy === "seat") {
+        hintEl.textContent = "مرتب تصاعدياً برقم الجلوس.";
+        badgeEl.textContent = "برقم الجلوس";
+        keyHeader.textContent = "رقم الجلوس";
+        searchEl.placeholder = "بحث برقم الجلوس...";
+      } else {
+        hintEl.textContent = "مرتب تصاعدياً بالرقم السري مع إخفاء الاسم ورقم الجلوس.";
+        badgeEl.textContent = "بالرقم السري (أعمى)";
+        keyHeader.textContent = "الرقم السري";
+        searchEl.placeholder = "بحث بالرقم السري...";
+      }
+
+      const rows = g.students
+        .map((st) => ({ st, keyVal: entryBy === "seat" ? (st.seatNo ?? null) : getStudentSecret(st, subj.id) }))
+        .filter((x) => x.keyVal !== null && (!q || String(x.keyVal).includes(q)))
+        .sort((a, b) => a.keyVal - b.keyVal);
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">${
+          entryBy === "seat" ? "ولّد أرقام الجلوس أولاً." : "نفّذ الكتشنة أولاً."
+        }</td></tr>`;
+        return;
+      }
+
+      const quarterMin = getQuarterThreshold(subj.examMax);
+      tbody.innerHTML = rows.map(({ st, keyVal }) => {
+        const rec = getExamRecord(subj.id, st.id);
+        const val = term === "t1" ? rec.t1 : rec.t2;
+        const stFlag = term === "t1" ? rec.t1Status : rec.t2Status;
+        const verified = term === "t1" ? rec.t1Verified : rec.t2Verified;
+        const warnQ = subj.requireQuarter !== false && stFlag === "present" && val !== null && val < quarterMin;
+        return `
+          <tr class="border-b border-slate-800/80">
+            <td class="p-2 font-extrabold text-amber-300 text-sm">${keyVal}</td>
+            <td class="p-2">
+              <input
+                type="text"
+                inputmode="none"
+                readonly
+                value="${formatCellValue(val, stFlag)}"
+                data-score-kind="exam"
+                data-item-id="${subj.id}"
+                data-sid="${st.id}"
+                data-term="${term}"
+                data-max-val="${subj.examMax}"
+                data-col-key="exam:${subj.id}:${term}"
+                data-cell-key="exam:${subj.id}:${term}:${st.id}"
+                class="ctrl-input w-24 text-center text-sm score-nav ${statusClassFor(stFlag)}"
+                placeholder="0..${subj.examMax}"
+              />
+            </td>
+            <td class="p-2 text-xs font-bold ${warnQ ? "text-amber-300" : "text-sky-200"}">
+              ${stFlag === "absent"
+                ? `<span class="px-2 py-0.5 rounded bg-red-500/25 text-red-200">غائب (غ)</span>`
+                : stFlag === "excused"
+                  ? `<span class="px-2 py-0.5 rounded bg-amber-500/25 text-amber-200">عذر (ع)</span>`
+                  : warnQ
+                    ? `دون الربع (< ${Number(quarterMin.toFixed(2))})`
+                    : val !== null ? "مرصود" : "—"}
+            </td>
+            <td class="p-2"><input type="checkbox" data-ex-ver="${st.id}" ${verified ? "checked" : ""} class="w-4 h-4 accent-emerald-400" /></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-ex-ver]").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const rec = getExamRecord(subj.id, chk.dataset.exVer);
+          if (term === "t1") rec.t1Verified = chk.checked;
+          else rec.t2Verified = chk.checked;
+          saveState(true);
+        });
+      });
+      highlightActiveCell();
+    }
+
+    /* =========================================================
+       النتيجة والأوائل (1، 2، 2، 4) والإحصاءات
+       ========================================================= */
+    function computeStudentSummary(st) {
+      const g = gState();
+      let inTotalSum = 0;
+      let inTotalMax = 0;
+      const bySubj = {};
+
+      g.subjects.forEach((subj) => {
+        const ev = evaluateStudentSubject(st, subj);
+        bySubj[subj.id] = ev;
+        if (subj.inTotal) {
+          inTotalSum += ev.total ?? 0;
+          inTotalMax += ev.maxTotal;
+        }
+      });
+
+      const pct = inTotalMax > 0 ? (inTotalSum / inTotalMax) * 100 : 0;
+      return { st, bySubj, inTotalSum, inTotalMax, pct };
+    }
+
+    function renderResultsAndStats() {
+      const g = gState();
+      const q = normalizeArabicSortKey(document.getElementById("resultsSearchInput").value);
+      const summaries = g.students.map(computeStudentSummary);
+      const filtered = summaries.filter((x) =>
+        !q || normalizeArabicSortKey(x.st.name).includes(q) || String(x.st.seatNo || "").includes(q)
+      );
+
+      document.getElementById("resultsTableWrap").innerHTML = `
+        <table class="w-full text-xs text-right border-collapse">
+          <thead>
+            <tr class="border-b border-sky-300/25 text-amber-200">
+              <th class="p-2">الجلوس</th>
+              <th class="p-2">الاسم</th>
+              ${g.subjects.map((s) => `<th class="p-2 text-center">${escapeHtml(s.name)}</th>`).join("")}
+              <th class="p-2 text-center">المجموع</th>
+              <th class="p-2 text-center">النسبة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(({ st, bySubj, inTotalSum, pct }) => `
+              <tr class="border-b border-slate-800/75">
+                <td class="p-2 font-bold text-sky-300">${st.seatNo ?? "—"}</td>
+                <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                ${g.subjects.map((s) => {
+                  const ev = bySubj[s.id];
+                  const cls = ev.passed && !ev.statusLabel.includes("دون ربع") ? "text-emerald-300" : "text-amber-300";
+                  return `<td class="p-1.5 text-center ${cls}">
+                    <div class="font-extrabold">${ev.total ?? "—"}</div>
+                    <div class="text-[10px] opacity-85">${ev.pre70 ?? "—"} + ${ev.activeExam ?? "—"}</div>
+                    <div class="text-[10px]">${escapeHtml(ev.reason || ev.statusLabel)}</div>
+                  </td>`;
+                }).join("")}
+                <td class="p-2 text-center font-extrabold text-amber-300">${inTotalSum}</td>
+                <td class="p-2 text-center font-bold text-sky-200">${pct.toFixed(1)}%</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const topN = Math.max(1, Number(document.getElementById("topNInput").value) || 10);
+      const ranked = summaries.slice().sort((a, b) => b.inTotalSum - a.inTotalSum);
+      let rank = 0;
+      let prevScore = null;
+      const withRanks = ranked.map((item, idx) => {
+        if (prevScore === null || item.inTotalSum !== prevScore) {
+          rank = idx + 1;
+          prevScore = item.inTotalSum;
+        }
+        return { ...item, rank };
+      }).filter((x) => x.rank <= topN);
+
+      document.getElementById("topStudentsWrap").innerHTML = `
+        <table class="w-full text-xs text-right border-collapse">
+          <thead>
+            <tr class="border-b border-sky-300/25 text-amber-200">
+              <th class="p-2">الترتيب</th><th class="p-2">الجلوس</th><th class="p-2">الاسم</th><th class="p-2">المجموع</th><th class="p-2">النسبة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${withRanks.map((r) => `
+              <tr class="border-b border-slate-800/75">
+                <td class="p-2 font-extrabold text-amber-300">${r.rank}</td>
+                <td class="p-2 text-sky-300">${r.st.seatNo ?? "—"}</td>
+                <td class="p-2 font-bold">${escapeHtml(r.st.name)}</td>
+                <td class="p-2 font-extrabold">${r.inTotalSum}</td>
+                <td class="p-2">${r.pct.toFixed(1)}%</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const numericActivities = g.activities.filter((a) => a.mode !== "grade");
+      const actStatsRows = numericActivities.map((act) => {
+        const vals = g.students.map((st) => {
+          const cur = (g.activityScores[act.id] || {})[st.id];
+          if (!cur) return null;
+          if (act.mode === "two_term_avg") return cur.t1 != null && cur.t2 != null ? (cur.t1 + cur.t2) / 2 : null;
+          if (act.mode === "seventy_exam") return cur.pre70 != null || cur.exam != null ? (cur.pre70 ?? 0) + (cur.exam ?? 0) : null;
+          return cur.direct ?? null;
+        }).filter((v) => v !== null);
+        const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : "—";
+        const highest = vals.length ? Math.max(...vals) : "—";
+        return `
+          <tr class="border-b border-slate-800/75">
+            <td class="p-2 font-bold">${escapeHtml(act.name)}</td>
+            <td class="p-2">${g.students.length}</td><td class="p-2">${vals.length}</td><td class="p-2">—</td>
+            <td class="p-2">—</td><td class="p-2">—</td><td class="p-2">—</td><td class="p-2">—</td>
+            <td class="p-2">${highest}</td><td class="p-2">${avg}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("subjectStatsWrap").innerHTML = `
+        <table class="w-full text-xs text-right border-collapse">
+          <thead>
+            <tr class="border-b border-sky-300/25 text-amber-200">
+              <th class="p-2">المادة</th><th class="p-2">مقيد</th><th class="p-2">حاضر</th><th class="p-2">غائب</th>
+              <th class="p-2">ناجح</th><th class="p-2">دون</th><th class="p-2">% حاضرين</th><th class="p-2">% مقيدين</th>
+              <th class="p-2">أعلى</th><th class="p-2">متوسط</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${g.subjects.map((subj) => {
+              let enrolled = g.students.length, present = 0, absent = 0, passed = 0, below = 0;
+              const totals = [];
+              summaries.forEach((s) => {
+                const ev = s.bySubj[subj.id];
+                if (ev.examStatus === "absent") absent++;
+                else if (ev.examStatus !== "excused") present++;
+                if (ev.total !== null) totals.push(ev.total);
+                if (ev.passed && !ev.reason) passed++; else below++;
+              });
+              const pctPres = present ? ((passed / present) * 100).toFixed(1) : "0.0";
+              const pctEnr = enrolled ? ((passed / enrolled) * 100).toFixed(1) : "0.0";
+              const highest = totals.length ? Math.max(...totals) : "—";
+              const avg = totals.length ? (totals.reduce((a, b) => a + b, 0) / totals.length).toFixed(1) : "—";
+              return `
+                <tr class="border-b border-slate-800/75">
+                  <td class="p-2 font-bold">${escapeHtml(subj.name)}</td>
+                  <td class="p-2">${enrolled}</td><td class="p-2">${present}</td><td class="p-2">${absent}</td>
+                  <td class="p-2 text-emerald-300 font-bold">${passed}</td><td class="p-2 text-amber-300">${below}</td>
+                  <td class="p-2 font-bold">${pctPres}%</td><td class="p-2">${pctEnr}%</td><td class="p-2">${highest}</td><td class="p-2">${avg}</td>
+                </tr>
+              `;
+            }).join("")}
+            ${actStatsRows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* =========================================================
+       مركز الطباعة A4 / A3
+       ========================================================= */
+    function chunkArray(arr, size) {
+      const out = [];
+      for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+      return out;
+    }
+
+    function schoolPrintHeader(title) {
+      const g = gState();
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;font-size:12px;">
+          <div>
+            <div><strong>محافظة ${escapeHtml(state.school.governorate)}</strong> — ${escapeHtml(state.school.directorate)}</div>
+            <div><strong>${escapeHtml(state.school.name)}</strong></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:14px;font-weight:800;">${escapeHtml(title)}</div>
+            <div>${escapeHtml(g.label)} • امتحان ${escapeHtml(state.examType)}</div>
+          </div>
+          <div style="text-align:left;">
+            <div>كنترول المرحلة الإعدادية</div>
+            <div>Almas Edu</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrintPreview() {
+      const g = gState();
+      const tpl = document.getElementById("printTemplateSelect").value;
+      const subjId = document.getElementById("printSubjectSelect").value || g.subjects[0].id;
+      const subj = g.subjects.find((s) => s.id === subjId) || g.subjects[0];
+      const dateStr = document.getElementById("printDateInput").value || "____ / ____ / 202__";
+      const periodStr = document.getElementById("printPeriodInput").value || "الأولى";
+      const area = document.getElementById("printPreviewArea");
+      const pageStyle = document.getElementById("dynamicPageStyle");
+
+      const isA3 = tpl.startsWith("a3_");
+      pageStyle.textContent = isA3
+        ? "@page { size: A3 landscape; margin: 7mm; }"
+        : "@page { size: A4 portrait; margin: 7mm; }";
+
+      if (tpl === "door") {
+        const comms = [...new Set(g.students.map((s) => s.committee).filter(Boolean))].sort((a, b) => a - b);
+        area.innerHTML = (comms.length ? comms : [1]).map((c) => {
+          const list = g.students.filter((s) => (s.committee || 1) === c);
+          const seats = list.map((s) => s.seatNo).filter((v) => v != null);
+          const rangeTxt = seats.length ? `من ${Math.min(...seats)} إلى ${Math.max(...seats)}` : "—";
+          const loc = getCommitteeLocation(c);
+          return `
+            <div class="print-sheet-page">
+              ${schoolPrintHeader(`كشف باب لجنة رقم (${c}) — ${loc}`)}
+              <table class="print-table">
+                <thead><tr><th style="width:45px;">م</th><th style="width:110px;">رقم الجلوس</th><th>اسم الطالب</th></tr></thead>
+                <tbody>
+                  ${list.map((st, i) => `<tr><td>${i + 1}</td><td><strong>${st.seatNo ?? "—"}</strong></td><td style="text-align:right;">${escapeHtml(st.name)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+              <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>إجمالي طلاب اللجنة: ${list.length}</span>
+                <span>المقر: ${escapeHtml(loc)}</span>
+                <span>نطاق أرقام الجلوس: ${rangeTxt}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (tpl === "envelope") {
+        const comms = [...new Set(g.students.map((s) => s.committee).filter(Boolean))].sort((a, b) => a - b);
+        const pages = chunkArray(comms.length ? comms : [1], 2);
+        area.innerHTML = pages.map((pair) => `
+          <div class="print-sheet-page">
+            <div class="envelope-pair">
+              ${pair.map((c) => {
+                const count = g.students.filter((s) => (s.committee || 1) === c).length;
+                return `
+                  <div class="envelope-card">
+                    <div>
+                      ${schoolPrintHeader(`غلاف حافظة أوراق الإجابة — لجنة (${c})`)}
+                      <table class="print-table">
+                        <tbody>
+                          <tr><th>المادة</th><td><strong>${escapeHtml(subj.name)}</strong></td><th>اليوم والتاريخ</th><td>${escapeHtml(dateStr)}</td></tr>
+                          <tr><th>الفترة</th><td>${escapeHtml(periodStr)}</td><th>عدد المقيدين</th><td><strong>${count}</strong></td></tr>
+                          <tr><th>الحاضر</th><td></td><th>الغائب</th><td></td></tr>
+                          <tr><th>أوراق الإجابة الفعلية</th><td colspan="3"></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:12px;">
+                      <span>الملاحظ 1: ....................</span>
+                      <span>الملاحظ 2: ....................</span>
+                      <span>استلام الكنترول: ....................</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      if (tpl === "cards") {
+        const pages = chunkArray(g.students, 10);
+        area.innerHTML = (pages.length ? pages : [[]]).map((group) => `
+          <div class="print-sheet-page">
+            <div class="id-cards-grid">
+              ${group.map((st) => `
+                <div class="id-card-box">
+                  <div>
+                    <div style="font-size:10.5px;font-weight:700;">${escapeHtml(state.school.directorate)}</div>
+                    <div style="font-size:12px;font-weight:800;">${escapeHtml(state.school.name)}</div>
+                    <div style="font-size:11px;margin:2px 0;">${escapeHtml(g.label)} • امتحان ${escapeHtml(state.examType)}</div>
+                    <div style="font-size:13px;font-weight:800;margin:4px 0;">${escapeHtml(st.name)}</div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #000;padding-top:4px;">
+                    <span style="font-size:12px;">لجنة: <strong>${st.committee ?? "—"}</strong></span>
+                    <span style="font-size:17px;font-weight:900;">جلوس: ${st.seatNo ?? "—"}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      if (tpl === "committees_guide") {
+        const comms = [...new Set(g.students.map((s) => s.committee).filter(Boolean))].sort((a, b) => a - b);
+        const rows = (comms.length ? comms : [1]).map((c) => {
+          const list = g.students.filter((s) => (s.committee || 1) === c);
+          const seats = list.map((s) => s.seatNo).filter((v) => v != null);
+          return {
+            committee: c,
+            location: getCommitteeLocation(c),
+            count: list.length,
+            fromSeat: seats.length ? Math.min(...seats) : "—",
+            toSeat: seats.length ? Math.max(...seats) : "—"
+          };
+        });
+        area.innerHTML = `
+          <div class="print-sheet-page">
+            ${schoolPrintHeader("دليل اللجان الشامل")}
+            <table class="print-table">
+              <thead><tr><th>رقم اللجنة</th><th>مقر اللجنة</th><th>العدد</th><th>من جلوس</th><th>إلى جلوس</th></tr></thead>
+              <tbody>
+                ${rows.map((r) => `
+                  <tr>
+                    <td><strong>${r.committee}</strong></td>
+                    <td>${escapeHtml(r.location)}</td>
+                    <td><strong>${r.count}</strong></td>
+                    <td>${r.fromSeat}</td>
+                    <td>${r.toSeat}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+              <tfoot>
+                <tr><th colspan="2" style="text-align:right;">إجمالي ${escapeHtml(g.label)}</th><th>${g.students.length}</th><th colspan="2"></th></tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      if (tpl === "grading_guide") {
+        ensureSecretGroupDefaults(g);
+        const slices = computeBalancedGroupSlices(g.students, g.secretGroupCount);
+        const bySeat = g.students.slice().sort((a, b) => (a.seatNo ?? 999999) - (b.seatNo ?? 999999));
+        const secretPages = chunkArray(bySeat, 30);
+
+        const rulesPage = `
+          <div class="print-sheet-page">
+            ${schoolPrintHeader("دليل التصحيح والرصد — القواعد والمجموعات")}
+            <table class="print-table">
+              <thead><tr><th>المادة</th><th>تُضاف للمجموع</th><th>الـ 70</th><th>عظمى التحريري</th><th>شرط الربع</th><th>المجموع</th><th>حد النجاح</th></tr></thead>
+              <tbody>
+                ${g.subjects.map((s) => {
+                  const totalMax = 70 + (Number(s.examMax) || 30);
+                  const passMin = Number(((Number(s.passPct) / 100) * totalMax).toFixed(1));
+                  const qMin = s.requireQuarter !== false ? Number(getQuarterThreshold(s.examMax).toFixed(2)) : "غير مفعل";
+                  return `
+                    <tr>
+                      <td style="text-align:right;"><strong>${escapeHtml(s.name)}</strong></td>
+                      <td>${s.inTotal ? "نعم" : "لا"}</td>
+                      <td>70</td>
+                      <td>${s.examMax}</td>
+                      <td>${qMin}</td>
+                      <td>${totalMax}</td>
+                      <td><strong>${passMin} (${s.passPct}%)</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+            <h4 style="margin:10px 0 4px;font-size:12px;font-weight:800;">جدول مجموعات الكتشنة</h4>
+            <table class="print-table">
+              <thead><tr><th>المجموعة</th><th>العدد</th><th>المسلسل</th><th>أرقام الجلوس</th><th>بداية السري</th></tr></thead>
+              <tbody>
+                ${slices.map((sl, idx) => `
+                  <tr>
+                    <td><strong>مجموعة ${sl.groupNo}</strong></td>
+                    <td>${sl.size}</td>
+                    <td>${sl.size ? `${sl.serialFrom}..${sl.serialTo}` : "—"}</td>
+                    <td>${sl.seatFrom != null ? `${sl.seatFrom}..${sl.seatTo}` : "—"}</td>
+                    <td><strong>${Number(g.secretGroupStarts[idx]) || (101 + idx * 400)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const unmaskPages = secretPages.map((group) => `
+          <div class="print-sheet-page">
+            ${schoolPrintHeader(`كشف فك الكتشنة مرتباً برقم الجلوس (${subj.name})`)}
+            <table class="print-table">
+              <thead><tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>المجموعة</th><th>الرقم السري</th></tr></thead>
+              <tbody>
+                ${group.map((st, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>${st.seatNo ?? "—"}</td>
+                    <td style="text-align:right;">${escapeHtml(st.name)}</td>
+                    <td>${st.secretGroup ? `مجموعة ${st.secretGroup}` : "—"}</td>
+                    <td><strong>${getStudentSecret(st, subj.id) ?? "—"}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `).join("");
+
+        area.innerHTML = rulesPage + unmaskPages;
+        return;
+      }
+
+      if (tpl === "a3_pre70") {
+        const pages = chunkArray(g.students, 25);
+        area.innerHTML = (pages.length ? pages : [[]]).map((group, pIdx) => `
+          <div class="print-sheet-page">
+            ${schoolPrintHeader(`شيت أعمال السنة والشهور اليدوي A3 — ${subj.name} (صفحة ${pIdx + 1} / ${Math.max(1, pages.length)})`)}
+            <table class="print-table">
+              <thead>
+                <tr><th>م</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>20</th><th>10</th><th>10</th><th>أعمال 40</th><th>15</th><th>15</th><th>شهور 30</th><th>المجموع 70</th></tr>
+              </thead>
+              <tbody>
+                ${group.map((st, idx) => `
+                  <tr class="${(idx + 1) % 5 === 0 ? "group-divider" : ""}">
+                    <td>${st.serial}</td><td>${st.seatNo ?? "—"}</td><td style="text-align:right;">${escapeHtml(st.name)}</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:700;">
+              <span>عدد طلاب الصفحة: ${group.length}</span>
+              <span>الراصد: ................</span>
+              <span>المراجع: ................</span>
+              <span>رئيس الكنترول: ................</span>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      if (tpl === "a3_secret" || tpl === "a3_seat") {
+        const bySeatMode = tpl === "a3_seat";
+        const ordered = g.students
+          .map((st) => ({ keyVal: bySeatMode ? (st.seatNo ?? null) : getStudentSecret(st, subj.id) }))
+          .filter((x) => x.keyVal !== null)
+          .sort((a, b) => a.keyVal - b.keyVal);
+        const pages = chunkArray(ordered, 25);
+        const colTitle = bySeatMode ? "رقم الجلوس" : "الرقم السري";
+        area.innerHTML = (pages.length ? pages : [[]]).map((group, pIdx) => `
+          <div class="print-sheet-page">
+            ${schoolPrintHeader(`شيت رصد التحريري اليدوي (${colTitle}) A3 — ${subj.name} (صفحة ${pIdx + 1} / ${Math.max(1, pages.length)})`)}
+            <table class="print-table">
+              <thead><tr><th>${colTitle}</th><th>الدرجة رقماً</th><th>الدرجة بالحروف</th><th>ملاحظة (غ / ع)</th></tr></thead>
+              <tbody>
+                ${group.map((row, idx) => `
+                  <tr class="${(idx + 1) % 5 === 0 ? "group-divider" : ""}">
+                    <td><strong>${row.keyVal}</strong></td><td style="width:120px;"></td><td style="width:260px;"></td><td style="width:120px;"></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:700;">
+              <span>عدد أوراق الصفحة: ${group.length}</span>
+              <span>الراصد: ................</span>
+              <span>المراجع: ................</span>
+              <span>رئيس الكنترول: ................</span>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      const pages = chunkArray(g.students, 25);
+      area.innerHTML = (pages.length ? pages : [[]]).map((group, pIdx) => `
+        <div class="print-sheet-page">
+          ${schoolPrintHeader(`الشيت الورقي الكامل A3 — صفحة (${pIdx + 1} من ${Math.max(1, pages.length)})`)}
+          <table class="print-table a3-compact">
+            <thead>
+              <tr>
+                <th rowspan="2">م</th><th rowspan="2">الجلوس</th><th rowspan="2">الاسم</th>
+                ${g.subjects.map((s) => `<th colspan="3">${escapeHtml(s.name)}</th>`).join("")}
+                <th rowspan="2">المجموع</th><th rowspan="2">النتيجة</th>
+              </tr>
+              <tr>${g.subjects.map(() => `<th>70</th><th>تح</th><th>م</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${group.map((st, idx) => {
+                const sum = computeStudentSummary(st);
+                const failed = g.subjects
+                  .map((s) => ({ name: s.name, ev: sum.bySubj[s.id] }))
+                  .filter((x) => !x.ev.passed || !!x.ev.reason);
+                const overall = failed.length === 0
+                  ? (state.examType === "نصف العام" ? "مطابق" : "ناجح")
+                  : failed.map((x) => x.name).join("، ");
+                return `
+                  <tr class="${(idx + 1) % 5 === 0 ? "group-divider" : ""}">
+                    <td>${st.serial}</td>
+                    <td>${st.seatNo ?? "—"}</td>
+                    <td style="text-align:right;">${escapeHtml(st.name)}</td>
+                    ${g.subjects.map((s) => {
+                      const ev = sum.bySubj[s.id];
+                      return `<td>${ev.pre70 ?? ""}</td><td>${ev.activeExam ?? ""}</td><td><strong>${ev.total ?? ""}</strong></td>`;
+                    }).join("")}
+                    <td><strong>${sum.inTotalSum}</strong></td>
+                    <td>${escapeHtml(overall)}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:700;">
+            <span>عدد طلاب الصفحة: ${group.length}</span>
+            <span>الراصد: ................</span>
+            <span>المراجع: ................</span>
+            <span>رئيس الكنترول: ................</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function refreshAll() {
+      updateStatusBar();
+      populateSettingsInputs();
+      syncSelectors();
+      renderSecretGroupsConfig();
+      renderCommitteeOverrides();
+      renderStudentsTable();
+      checkDuplicateNamesWarning();
+      renderSubjectsAndActivities();
+      renderPre70Screen();
+      renderExamEntryScreen();
+      renderResultsAndStats();
+      renderPrintPreview();
+    }
+
+    /* =========================================================
+       ربط الأحداث والتنقل
+       ========================================================= */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+        if (btn.dataset.tab === "pre70" || btn.dataset.tab === "examEntry") {
+          document.getElementById("numericKeypad").classList.remove("hidden");
+          highlightActiveCell();
+        }
+        if (btn.dataset.tab === "results") renderResultsAndStats();
+        if (btn.dataset.tab === "printCenter") renderPrintPreview();
+      });
+    });
+
+    document.getElementById("gradeSwitcher").addEventListener("change", (e) => {
+      state.activeGrade = e.target.value;
+      saveState(true);
+      refreshAll();
+    });
+
+    document.getElementById("examTypeSwitcher").addEventListener("change", (e) => {
+      state.examType = e.target.value;
+      saveState(true);
+      renderResultsAndStats();
+      renderPrintPreview();
+    });
+
+    document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+    document.getElementById("lockNowBtn").addEventListener("click", openPinLockGate);
+    document.getElementById("lockNowSettingsBtn").addEventListener("click", openPinLockGate);
+    document.getElementById("pinUnlockBtn").addEventListener("click", tryUnlockPin);
+    document.getElementById("pinUnlockInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlockPin();
+    });
+
+    document.getElementById("cfgPinEnabled").addEventListener("change", (e) => {
+      state.security.enabled = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("openChangePinBtn").addEventListener("click", () => {
+      document.getElementById("oldPinInput").value = "";
+      document.getElementById("newPinInput").value = "";
+      document.getElementById("confirmNewPinInput").value = "";
+      const m = document.getElementById("changePinModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+
+    document.getElementById("cancelChangePinBtn").addEventListener("click", () => {
+      const m = document.getElementById("changePinModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    });
+
+    document.getElementById("saveChangePinBtn").addEventListener("click", () => {
+      const oldPin = document.getElementById("oldPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const confirmPin = document.getElementById("confirmNewPinInput").value.trim();
+      if (oldPin !== String(state.security.pin || "1234")) {
+        showToast("الرقم السري الحالي غير صحيح", "err");
+        return;
+      }
+      if (newPin.length < 4) {
+        showToast("الرقم السري الجديد يجب أن يكون 4 خانات فأكثر", "err");
+        return;
+      }
+      if (newPin !== confirmPin) {
+        showToast("تأكيد الرقم السري غير مطابق", "err");
+        return;
+      }
+      state.security.pin = newPin;
+      state.security.enabled = true;
+      saveState();
+      populateSettingsInputs();
+      const m = document.getElementById("changePinModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      showToast("تم تحديث الرقم السري بنجاح");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const g = gState();
+      state.school.governorate = document.getElementById("cfgGovernorate").value.trim() || "البحيرة";
+      state.school.directorate = document.getElementById("cfgDirectorate").value.trim() || "إدارة المحمودية التعليمية";
+      state.school.name = document.getElementById("cfgSchoolName").value.trim() || "مدرسة الزهور الإعدادية للبنين";
+      g.maxCap = Math.min(500, Math.max(1, Number(document.getElementById("cfgMaxCap").value) || 500));
+      g.defaultCap = Math.min(g.maxCap, Math.max(1, Number(document.getElementById("cfgDefaultCap").value) || 200));
+      g.defaultCommitteeSize = Math.max(1, Number(document.getElementById("cfgCommitteeSize").value) || 20);
+      g.normalizeAbd = document.getElementById("cfgNormalizeAbd").checked;
+      saveState();
+      refreshAll();
+    });
+
+    document.getElementById("exportBothJsonBtn").addEventListener("click", () => downloadJsonBackup(true));
+    document.getElementById("exportActiveJsonBtn").addEventListener("click", () => downloadJsonBackup(false));
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !parsed.grades) throw new Error("صيغة غير صالحة");
+          if (parsed.school) state.school = parsed.school;
+          if (parsed.security && parsed.security.pin) state.security = parsed.security;
+          if (parsed.examType) state.examType = parsed.examType;
+          if (parsed.grades.prep1) state.grades.prep1 = parsed.grades.prep1;
+          if (parsed.grades.prep2) state.grades.prep2 = parsed.grades.prep2;
+          saveState();
+          refreshAll();
+          showToast("تم استيراد النسخة الاحتياطية");
+        } catch (err) {
+          showToast("فشل استيراد JSON: " + err.message, "err");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("resetGradeBtn").addEventListener("click", async () => {
+      const ok1 = await askConfirm("تصفير الصف النشط", `سيتم مسح بيانات ${gState().label}.`);
+      if (!ok1) return;
+      const ok2 = await askConfirm("تأكيد نهائي", "هل أنت متأكد؟");
+      if (!ok2) return;
+      state.grades[state.activeGrade] = createEmptyGradeState(gState().label);
+      saveState();
+      refreshAll();
+    });
+
+    document.getElementById("importPasteBtn").addEventListener("click", () => {
+      addStudentsBatch(parseNamesText(document.getElementById("pasteNamesArea").value));
+      document.getElementById("pasteNamesArea").value = "";
+    });
+
+    document.getElementById("importCsvInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => addStudentsBatch(parseNamesText(reader.result));
+      reader.readAsText(file, "UTF-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("addSingleStudentBtn").addEventListener("click", () => {
+      const inp = document.getElementById("singleStudentName");
+      const name = inp.value.replace(/\s+/g, " ").trim();
+      if (!name) return;
+      addStudentsBatch([name]);
+      inp.value = "";
+    });
+
+    document.getElementById("sortArabicBtn").addEventListener("click", sortStudentsArabic);
+    document.getElementById("generateSeatsBtn").addEventListener("click", generateSeatNumbersAndCommittees);
+    document.getElementById("toggleSortLockBtn").addEventListener("click", () => {
+      gState().sortLocked = !gState().sortLocked;
+      saveState();
+      refreshAll();
+    });
+
+    document.getElementById("secretGroupCount").addEventListener("change", (e) => {
+      const g = gState();
+      g.secretGroupCount = Math.min(12, Math.max(1, Number(e.target.value) || 3));
+      ensureSecretGroupDefaults(g);
+      saveState(true);
+      renderSecretGroupsConfig();
+    });
+    document.getElementById("secretInnerOrder").addEventListener("change", (e) => {
+      gState().secretInnerOrder = e.target.value;
+      saveState(true);
+    });
+    document.getElementById("secretScopeSelect").addEventListener("change", (e) => {
+      gState().secretScope = e.target.value;
+      saveState(true);
+    });
+    document.getElementById("generateSecretsBtn").addEventListener("click", runSecretShuffling);
+
+    document.getElementById("redistributeCommitteesBtn").addEventListener("click", () => {
+      assignCommitteesOnly();
+      saveState();
+      refreshAll();
+    });
+
+    document.getElementById("quarterRoundingSelect").addEventListener("change", (e) => {
+      gState().quarterRounding = e.target.value;
+      saveState(true);
+      renderSubjectsAndActivities();
+      renderResultsAndStats();
+    });
+
+    document.getElementById("addActivityBtn").addEventListener("click", () => {
+      const g = gState();
+      g.activities.push({
+        id: "act_" + Date.now(),
+        name: `نشاط إضافي ${g.activities.length + 1}`,
+        mode: "direct",
+        maxScore: 20,
+        passPct: 50
+      });
+      saveState();
+      syncSelectors();
+      renderSubjectsAndActivities();
+    });
+
+    document.getElementById("pre70ItemSelect").addEventListener("change", renderPre70Screen);
+    document.getElementById("pre70ModeSelect").addEventListener("change", (e) => {
+      const key = document.getElementById("pre70ItemSelect").value;
+      const subj = gState().subjects.find((s) => s.id === key);
+      if (!subj) return;
+      switchSubjectEntryMode(subj, e.target.value);
+      saveState(true);
+      renderSubjectsAndActivities();
+      renderPre70Screen();
+    });
+    document.getElementById("partialMonthsSelect").addEventListener("change", (e) => {
+      const key = document.getElementById("pre70ItemSelect").value;
+      const subj = gState().subjects.find((s) => s.id === key);
+      if (!subj) return;
+      subj.partialMonthsMode = e.target.value;
+      saveState(true);
+      renderPre70Screen();
+    });
+    document.getElementById("splitCombinedBtn").addEventListener("click", () => {
+      const key = document.getElementById("pre70ItemSelect").value;
+      const g = gState();
+      g.students.forEach((st) => {
+        getPreRecord(key, st.id).preExam70 = null;
+      });
+      saveState(true);
+      renderPre70Screen();
+      showToast("تم مسح القيمة المجمّعة المحفوظة");
+    });
+    document.getElementById("pre70SearchInput").addEventListener("input", renderPre70Screen);
+
+    document.getElementById("examEntryBySelect").addEventListener("change", (e) => {
+      gState().examEntryBy = e.target.value;
+      saveState(true);
+      renderExamEntryScreen();
+    });
+    document.getElementById("examSubjectSelect").addEventListener("change", renderExamEntryScreen);
+    document.getElementById("examTermSelect").addEventListener("change", renderExamEntryScreen);
+    document.getElementById("examSearchInput").addEventListener("input", renderExamEntryScreen);
+    document.getElementById("studentSearchInput").addEventListener("input", renderStudentsTable);
+    document.getElementById("resultsSearchInput").addEventListener("input", renderResultsAndStats);
+    document.getElementById("topNInput").addEventListener("change", renderResultsAndStats);
+
+    ["printTemplateSelect", "printSubjectSelect", "printDateInput", "printPeriodInput"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderPrintPreview);
+    });
+    document.getElementById("executePrintBtn").addEventListener("click", () => {
+      renderPrintPreview();
+      window.print();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.classList.contains("score-nav")) {
+        activeCellKey = e.target.dataset.cellKey;
+        document.getElementById("numericKeypad").classList.remove("hidden");
+        highlightActiveCell();
+      }
+    });
+
+    document.addEventListener("focusin", (e) => {
+      if (e.target && e.target.classList.contains("score-nav")) {
+        activeCellKey = e.target.dataset.cellKey;
+        highlightActiveCell();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!e.target || !e.target.classList.contains("score-nav")) return;
+      const el = e.target;
+      if (e.key === "Enter" || e.key === "ArrowDown") {
+        e.preventDefault();
+        moveActiveCell(1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moveActiveCell(-1);
+      } else if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        handleDigitOrTokenOnCell(el, e.key);
+      } else if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault();
+        handleDigitOrTokenOnCell(el, "BACKSPACE");
+      } else if (e.key === ".") {
+        e.preventDefault();
+        handleDigitOrTokenOnCell(el, "HALF");
+      }
+    });
+
+    document.getElementById("toggleKeypadBtn").addEventListener("click", () => {
+      document.getElementById("numericKeypad").classList.toggle("hidden");
+      highlightActiveCell();
+    });
+    document.getElementById("closeKeypadBtn").addEventListener("click", () => {
+      document.getElementById("numericKeypad").classList.add("hidden");
+    });
+    document.querySelectorAll("[data-kp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.kp;
+        if (key === "UNDO") {
+          performUndoStep();
+          return;
+        }
+        if (key === "FILL_COL") {
+          fillActiveColumn();
+          return;
+        }
+        if (key === "NEXT") {
+          moveActiveCell(1);
+          return;
+        }
+        if (key === "PREV") {
+          moveActiveCell(-1);
+          return;
+        }
+        const el = getActiveScoreCell();
+        if (!el) {
+          showToast("اختر خانة درجة أولاً", "warn");
+          return;
+        }
+        handleDigitOrTokenOnCell(el, key);
+      });
+    });
+
+    window.onload = function () {
+      refreshAll();
+      if (state.security && state.security.enabled !== false) {
+        openPinLockGate();
+      }
+    };
+  </script>
+</body>
+</html>
