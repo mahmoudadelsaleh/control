@@ -487,19 +487,15 @@ public class MainActivity extends Activity {
             selectedLabel.setText("مفيش طابعة مختارة");
             colourValue.setText("ألوان");
         } else {
-            selectedLabel.setText(cur.label() + "\n" + (cur.mono ? "ماكينة أبيض وأسود" : "ألوان / أبيض وأسود"));
+            selectedLabel.setText(cur.label()
+                    + (cur.mono ? "\nماكينة أبيض وأسود — لو اخترت ألوان هتطبع أبيض وأسود" : ""));
             int pos = "ipp".equals(cur.protocol) ? 1 : "lpr".equals(cur.protocol) ? 2 : "raw".equals(cur.protocol) ? 3 : 0;
             if (sel[SEL_PROTO] != pos) {
                 sel[SEL_PROTO] = pos;
                 if (values[SEL_PROTO] != null) values[SEL_PROTO].setText(OPTIONS[SEL_PROTO][pos]);
             }
-            if (cur.mono) {
-                colourValue.setText("أبيض وأسود (الماكينة مونو)");
-                colourValue.setTextColor(C_DIM);
-            } else {
-                colourValue.setTextColor(C_GOLD);
-                colourValue.setText(OPTIONS[SEL_COLOR][sel[SEL_COLOR]]);
-            }
+            colourValue.setTextColor(C_GOLD);
+            colourValue.setText(OPTIONS[SEL_COLOR][sel[SEL_COLOR]]);
         }
     }
 
@@ -583,9 +579,8 @@ public class MainActivity extends Activity {
 
     private PrintOptions options() {
         PrintOptions o = new PrintOptions();
-        Printer p = currentPrinter();
         o.copies = copies;
-        o.color = p == null || !p.mono ? sel[SEL_COLOR] == 0 : false;
+        o.color = sel[SEL_COLOR] == 0;
         String[] media = {"iso_a4_210x297mm", "iso_a5_148x210mm", "na_letter_8.5x11in", "na_legal_8.5x14in", "iso_b5_176x250mm"};
         o.media = media[Math.max(0, Math.min(sel[SEL_PAPER], media.length - 1))];
         o.sides = sel[SEL_DUPLEX] == 0 ? "one-sided" : "two-sided-long-edge";
