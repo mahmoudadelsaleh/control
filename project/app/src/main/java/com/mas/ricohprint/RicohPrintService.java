@@ -44,6 +44,7 @@ public class RicohPrintService extends PrintService {
             for (Printer p : PrinterStore.load(RicohPrintService.this)) saved.add(info(p));
             if (!saved.isEmpty()) addPrinters(saved);
 
+            stopDiscovery();
             try {
                 discovery = new Discovery(RicohPrintService.this);
                 discovery.start(new Discovery.Listener() {

@@ -1,6 +1,10 @@
 package com.mas.ricohprint;
 
 import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkAddress;
+import android.net.LinkProperties;
+import android.net.Network;
 import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
 import android.net.wifi.WifiManager;
@@ -200,6 +204,24 @@ public class Discovery {
 
     private List<String> prefixes() {
         Set<String> out = new LinkedHashSet<>();
+        // الطريقة الرسمية: عناوين الشبكة الحالية من ConnectivityManager
+        try {
+            ConnectivityManager cm = (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm != null) {
+                for (Network n : cm.getAllNetworks()) {
+                    LinkProperties lp = cm.getLinkProperties(n);
+                    if (lp == null) continue;
+                    for (LinkAddress la : lp.getLinkAddresses()) {
+                        InetAddress a = la.getAddress();
+                        if (!(a instanceof Inet4Address)) continue;
+                        String h = a.getHostAddress();
+                        if (h == null) continue;
+                        String[] parts = h.split("\\.");
+                        if (parts.length == 4) out.add(parts[0] + "." + parts[1] + "." + parts[2] + ".");
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
         try {
             for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!ni.isUp() || ni.isLoopback()) continue;

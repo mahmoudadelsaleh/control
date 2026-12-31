@@ -35,7 +35,7 @@ public class Sender {
         if ("raw".equals(proto)) return rawOnly(p, pdf, opt, diag, res);
 
         // تلقائي
-        Ipp.Resp probe = Ipp.probe(p.host, p.ippPort, p.ippPath, 4000);
+        Ipp.Resp probe = Ipp.probe(p.host, p.ippPort, p.ippPath, 2500);
         if (probe != null && probe.ok()) {
             diag.add("IPP", probe.path + " ← " + probe.summary());
             String model = probe.first("printer-make-and-model");

@@ -21,12 +21,13 @@ import java.util.List;
  */
 public class Impose {
 
-    static final int W = 595;
-    static final int H = 842;
+    static final int PW = 595;
+    static final int PH = 842;
     static final int M = 16;
     static final int GAP = 8;
 
-    public static int[] grid(int perSheet) {
+    public static int[] grid(int perSheet, boolean landscape) {
+        if (landscape && perSheet == 2) return new int[]{2, 1};
         switch (perSheet) {
             case 2: return new int[]{1, 2};
             case 4: return new int[]{2, 2};
@@ -37,9 +38,11 @@ public class Impose {
     }
 
     /** يحوّل PDF لورقات فيها perSheet صفحات في الورقة. */
-    public static byte[] apply(Context c, byte[] srcPdf, int perSheet) throws Exception {
+    public static byte[] apply(Context c, byte[] srcPdf, int perSheet, boolean landscape) throws Exception {
         if (perSheet <= 1 || srcPdf == null || srcPdf.length == 0) return srcPdf;
-        int[] g = grid(perSheet);
+        final int W = landscape ? PH : PW;
+        final int H = landscape ? PW : PH;
+        int[] g = grid(perSheet, landscape);
         int cols = g[0], rows = g[1];
 
         File f = PageRender.writeTemp(c, srcPdf);
@@ -104,7 +107,9 @@ public class Impose {
     }
 
     /** يحوّل عدة صور لملف PDF، كل صورة في صفحة. */
-    public static byte[] fromImages(List<byte[]> images) throws Exception {
+    public static byte[] fromImages(List<byte[]> images, boolean landscape) throws Exception {
+        final int W = landscape ? PH : PW;
+        final int H = landscape ? PW : PH;
         PdfDocument doc = new PdfDocument();
         try {
             int page = 0;

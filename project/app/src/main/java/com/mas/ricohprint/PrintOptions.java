@@ -8,4 +8,5 @@ public class PrintOptions {
     public String sides = "one-sided";
     public String jobName = "Android print";
     public String documentFormat = "application/pdf";
+    public boolean landscape = false;
 }

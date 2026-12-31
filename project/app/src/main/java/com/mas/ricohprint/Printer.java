@@ -14,6 +14,7 @@ public class Printer {
     public String lprQueue = "lp";
     public String ippPath = "";        // فاضي = جرّب المسارات المعروفة
     public String protocol = "auto";   // auto | ipp | lpr | raw
+    public boolean mono = false;       // ماكينة أبيض وأسود
 
     public Printer() { }
 
@@ -38,6 +39,7 @@ public class Printer {
         o.put("lprQueue", lprQueue);
         o.put("ippPath", ippPath);
         o.put("protocol", protocol);
+        o.put("mono", mono);
         return o;
     }
 
@@ -52,6 +54,7 @@ public class Printer {
         p.lprQueue = o.optString("lprQueue", "lp");
         p.ippPath = o.optString("ippPath", "");
         p.protocol = o.optString("protocol", "auto");
+        p.mono = o.optBoolean("mono", false);
         if (p.id == null || p.id.isEmpty()) p.id = p.host;
         return p;
     }

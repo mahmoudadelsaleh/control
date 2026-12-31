@@ -54,6 +54,7 @@ public class PrinterStore {
             if (list.get(i).id.equals(p.id)) {
                 Printer old = list.get(i);
                 p.protocol = old.protocol;
+                p.mono = old.mono;
                 p.ippPath = old.ippPath;
                 p.lprQueue = old.lprQueue;
                 if (old.name != null && !old.name.isEmpty() && p.name != null && p.name.startsWith("طابعة عند")) p.name = old.name;
