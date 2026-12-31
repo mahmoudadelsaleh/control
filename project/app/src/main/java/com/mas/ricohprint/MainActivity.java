@@ -8,6 +8,8 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -20,6 +22,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -31,7 +34,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/** الشاشة الرئيسية: الطابعات، الاكتشاف، الإعدادات، والطباعة. */
+/** الشاشة الرئيسية: الطابعات، الاكتشاف، الإعدادات، المعاينة، والطباعة. */
 public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1001;
@@ -39,7 +42,7 @@ public class MainActivity extends Activity {
     private LinearLayout printerList;
     private TextView selectedText;
     private TextView logView;
-    private Spinner spColor, spPaper, spDuplex, spProto;
+    private Spinner spColor, spPaper, spDuplex, spProto, spPerSheet;
     private EditText etCopies;
 
     private Discovery discovery;
@@ -138,6 +141,9 @@ public class MainActivity extends Activity {
         spDuplex = spinner(new String[]{"وجه واحد", "وجهين (قلب طويل)"});
         addRow(root, "الوجهين", spDuplex);
 
+        spPerSheet = spinner(new String[]{"1 (صفحة لكل ورقة)", "2 في الورقة", "4 في الورقة", "6 في الورقة", "9 في الورقة"});
+        addRow(root, "صفحات في الورقة", spPerSheet);
+
         spProto = spinner(new String[]{"تلقائي", "IPP", "LPR", "9100"});
         spProto.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { saveProtocol(); }
@@ -149,7 +155,8 @@ public class MainActivity extends Activity {
 
         LinearLayout row2 = new LinearLayout(this);
         row2.setOrientation(LinearLayout.HORIZONTAL);
-        Button bFile = button("ملف PDF أو صورة");
+        Button bFile = button("ملف: PDF / صورة / وورد / إكسل");
+        bFile.setTextSize(11);
         bFile.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { pickFile(); }
         });
@@ -157,7 +164,7 @@ public class MainActivity extends Activity {
         bText.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { askText(); }
         });
-        row2.addView(bFile, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row2.addView(bFile, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f));
         row2.addView(space(8));
         row2.addView(bText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(row2);
@@ -407,7 +414,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- الطباعة ----------
+    // ---------- الإعدادات ----------
 
     private PrintOptions options() {
         PrintOptions o = new PrintOptions();
@@ -423,6 +430,130 @@ public class MainActivity extends Activity {
         o.sides = spDuplex.getSelectedItemPosition() == 0 ? "one-sided" : "two-sided-long-edge";
         return o;
     }
+
+    private int perSheet() {
+        int[] vals = {1, 2, 4, 6, 9};
+        int pos = spPerSheet.getSelectedItemPosition();
+        return vals[Math.max(0, Math.min(pos, vals.length - 1))];
+    }
+
+    private String summary() {
+        PrintOptions o = options();
+        String paper = spPaper.getSelectedItem().toString();
+        return o.copies + " نسخة · " + (o.color ? "ألوان" : "أبيض وأسود") + " · " + paper
+                + " · " + (o.sides.startsWith("two") ? "وجهين" : "وجه واحد")
+                + " · " + perSheet() + " في الورقة";
+    }
+
+    // ---------- تجهيز المستند + المعاينة ----------
+
+    private void prepareAndPreview(final byte[] basePdf, final String name) {
+        final int per = perSheet();
+        final ProgressDialog pd = new ProgressDialog(this);
+        pd.setMessage("بجهّز الصفحات…");
+        pd.setCancelable(false);
+        pd.show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                byte[] out = basePdf;
+                String error = null;
+                try {
+                    if (per > 1) out = Impose.apply(MainActivity.this, basePdf, per);
+                } catch (Throwable t) {
+                    error = t.getClass().getSimpleName() + ": " + t.getMessage();
+                }
+                final byte[] fout = out;
+                final String ferr = error;
+                final int pages = error == null ? PageRender.pageCount(MainActivity.this, out) : 0;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try { pd.dismiss(); } catch (Throwable ignored) { }
+                        if (ferr != null) {
+                            toast("مقدرتش أجهّز الصفحات: " + ferr + " — هبعت الملف زي ما هو");
+                            showPreview(basePdf, name, PageRender.pageCount(MainActivity.this, basePdf));
+                        } else {
+                            showPreview(fout, name, pages);
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void showPreview(final byte[] pdf, final String name, final int pages) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(10), dp(10), dp(10), dp(4));
+
+        final TextView info = new TextView(this);
+        info.setTextSize(12);
+        info.setText(summary());
+        box.addView(info);
+
+        final ImageView iv = new ImageView(this);
+        iv.setAdjustViewBounds(true);
+        iv.setBackgroundColor(Color.WHITE);
+        box.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360)));
+
+        final int[] idx = {0};
+        final TextView pager = new TextView(this);
+        pager.setTextSize(12);
+        pager.setGravity(Gravity.CENTER);
+        box.addView(pager);
+
+        final Runnable renderPage = new Runnable() {
+            @Override public void run() {
+                pager.setText("صفحة " + (idx[0] + 1) + " من " + Math.max(1, pages));
+                final int page = idx[0];
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        final Bitmap b = PageRender.render(MainActivity.this, pdf, page, 820);
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                if (b != null) iv.setImageBitmap(b);
+                                else iv.setImageDrawable(null);
+                            }
+                        });
+                    }
+                }).start();
+            }
+        };
+
+        LinearLayout nav = new LinearLayout(this);
+        nav.setOrientation(LinearLayout.HORIZONTAL);
+        Button prev = button("السابق");
+        prev.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (idx[0] > 0) { idx[0]--; renderPage.run(); }
+            }
+        });
+        Button next = button("التالي");
+        next.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (idx[0] < pages - 1) { idx[0]++; renderPage.run(); }
+            }
+        });
+        nav.addView(prev, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        nav.addView(space(8));
+        nav.addView(next, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        box.addView(nav);
+
+        ScrollView wrap = new ScrollView(this);
+        wrap.addView(box);
+
+        new AlertDialog.Builder(this)
+                .setTitle("معاينة قبل الطباعة")
+                .setView(wrap)
+                .setPositiveButton("اطبع", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) { doPrint(pdf, name); }
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
+
+        renderPage.run();
+    }
+
+    // ---------- الطباعة ----------
 
     private void doPrint(final byte[] pdf, final String name) {
         final Printer p = currentPrinter();
@@ -472,7 +603,7 @@ public class MainActivity extends Activity {
         Printer p = currentPrinter();
         try {
             byte[] pdf = Pdf.testPage(p == null ? "—" : p.label(), getString(R.string.app_name));
-            doPrint(pdf, "صفحة اختبار");
+            prepareAndPreview(pdf, "صفحة اختبار");
         } catch (Throwable t) {
             toast("مقدرتش أعمل الصفحة: " + t.getMessage());
         }
@@ -529,7 +660,14 @@ public class MainActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
-        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "image/*"});
+        i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                "application/pdf",
+                "image/*",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "application/octet-stream"
+        });
         try {
             startActivityForResult(i, REQ_FILE);
         } catch (Throwable t) {
@@ -540,17 +678,65 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQ_FILE || resultCode != RESULT_OK || data == null || data.getData() == null) return;
-        Uri uri = data.getData();
+        if (requestCode != REQ_FILE || resultCode != RESULT_OK || data == null) return;
+
+        List<Uri> uris = new ArrayList<>();
+        if (data.getClipData() != null) {
+            ClipData cd = data.getClipData();
+            for (int i = 0; i < cd.getItemCount(); i++) uris.add(cd.getItemAt(i).getUri());
+        } else if (data.getData() != null) {
+            uris.add(data.getData());
+        }
+        if (uris.isEmpty()) return;
+
         try {
-            byte[] raw = readUri(uri);
-            if (raw == null || raw.length == 0) { toast("مقدرتش أقرأ الملف"); return; }
-            boolean isPdf = raw.length > 4 && raw[0] == '%' && raw[1] == 'P' && raw[2] == 'D' && raw[3] == 'F';
-            byte[] pdf = isPdf ? raw : Pdf.fromImage(raw);
-            doPrint(pdf, fileName(uri));
+            byte[] pdf = buildPdf(uris);
+            if (pdf == null || pdf.length == 0) { toast("مقدرتش أجهّز الملف"); return; }
+            prepareAndPreview(pdf, uris.size() == 1 ? fileName(uris.get(0)) : (uris.size() + " ملفات"));
         } catch (Throwable t) {
             toast("مقدرتش أجهّز الملف: " + t.getClass().getSimpleName() + " " + t.getMessage());
         }
+    }
+
+    private byte[] buildPdf(List<Uri> uris) throws Exception {
+        if (uris.size() > 1) {
+            List<byte[]> images = new ArrayList<>();
+            for (Uri u : uris) {
+                byte[] raw = readUri(u);
+                if (raw == null) continue;
+                String kind = detect(raw);
+                if (!"image".equals(kind)) {
+                    throw new Exception("لو اخترت أكتر من ملف، خليهم صور. الملف " + fileName(u) + " نوعه " + kind);
+                }
+                images.add(raw);
+            }
+            if (images.isEmpty()) throw new Exception("مفيش صور مقروءة");
+            return Impose.fromImages(images);
+        }
+
+        Uri u = uris.get(0);
+        byte[] raw = readUri(u);
+        if (raw == null || raw.length == 0) throw new Exception("الملف فاضي أو مش مقروء");
+        String kind = detect(raw);
+        appendLog("نوع الملف: " + kind + " (" + raw.length + " بايت)");
+        if ("pdf".equals(kind)) return raw;
+        if ("docx".equals(kind)) return Office.docxToPdf(raw);
+        if ("xlsx".equals(kind)) return Office.xlsxToPdf(raw);
+        if ("image".equals(kind)) return Impose.fromImages(java.util.Collections.singletonList(raw));
+        throw new Exception("النوع ده مش مدعوم. اطبعه من تطبيق أوفيس نفسه واختار «ريكو طباعة» في قائمة الطباعة.");
+    }
+
+    private String detect(byte[] raw) {
+        if (raw.length > 4 && raw[0] == '%' && raw[1] == 'P' && raw[2] == 'D' && raw[3] == 'F') return "pdf";
+        if (raw.length > 4 && raw[0] == 'P' && raw[1] == 'K') {
+            try { if (Office.isDocx(raw)) return "docx"; } catch (Throwable ignored) { }
+            try { if (Office.isXlsx(raw)) return "xlsx"; } catch (Throwable ignored) { }
+        }
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        try { BitmapFactory.decodeByteArray(raw, 0, raw.length, o); } catch (Throwable ignored) { }
+        if (o.outWidth > 0) return "image";
+        return "غير معروف";
     }
 
     private void askText() {
@@ -561,11 +747,11 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("نص للطباعة")
                 .setView(et)
-                .setPositiveButton("اطبع", new DialogInterface.OnClickListener() {
+                .setPositiveButton("كمّل", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {
                         try {
                             byte[] pdf = Pdf.fromText(et.getText().toString(), null);
-                            doPrint(pdf, "نص");
+                            prepareAndPreview(pdf, "نص");
                         } catch (Throwable t) {
                             toast("مقدرتش أجهّز النص: " + t.getMessage());
                         }
@@ -587,7 +773,7 @@ public class MainActivity extends Activity {
             if (text != null && text.length() > 0) {
                 try {
                     byte[] pdf = Pdf.fromText(text.toString(), null);
-                    doPrint(pdf, "مشاركة نص");
+                    prepareAndPreview(pdf, "مشاركة نص");
                 } catch (Throwable t) {
                     toast("مقدرتش أجهّز النص: " + t.getMessage());
                 }
@@ -599,11 +785,8 @@ public class MainActivity extends Activity {
 
     private void printUri(Uri uri) {
         try {
-            byte[] raw = readUri(uri);
-            if (raw == null || raw.length == 0) { toast("مقدرتش أقرأ الملف"); return; }
-            boolean isPdf = raw.length > 4 && raw[0] == '%' && raw[1] == 'P' && raw[2] == 'D' && raw[3] == 'F';
-            byte[] pdf = isPdf ? raw : Pdf.fromImage(raw);
-            doPrint(pdf, fileName(uri));
+            byte[] pdf = buildPdf(java.util.Collections.singletonList(uri));
+            prepareAndPreview(pdf, fileName(uri));
         } catch (Throwable t) {
             toast("مقدرتش أجهّز الملف: " + t.getMessage());
         }
