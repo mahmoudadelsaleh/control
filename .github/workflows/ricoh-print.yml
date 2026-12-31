@@ -1,4 +1,4 @@
-name: Build Ricoh Print APK
+name: Build Printer MAS APK
 
 on:
   push:
@@ -35,15 +35,15 @@ jobs:
       - name: Collect and verify APK
         run: |
           mkdir -p out
-          cp project/app/build/outputs/apk/debug/app-debug.apk "out/RicohPrint-APK-${{ github.run_number }}.apk"
+          cp project/app/build/outputs/apk/debug/app-debug.apk "out/PrinterMAS-APK-${{ github.run_number }}.apk"
           ls -l out
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | tail -1)
           echo "aapt2=$AAPT"
-          if [ -n "$AAPT" ]; then "$AAPT" dump badging "out/RicohPrint-APK-${{ github.run_number }}.apk" | head -8; fi
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging "out/PrinterMAS-APK-${{ github.run_number }}.apk" | head -8; fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: RicohPrint-APK-${{ github.run_number }}
+          name: PrinterMAS-APK-${{ github.run_number }}
           path: out/*.apk
           retention-days: 90
 
@@ -51,7 +51,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ricoh-build-reports-${{ github.run_number }}
+          name: printermas-build-reports-${{ github.run_number }}
           path: |
             project/app/build/reports
             project/build

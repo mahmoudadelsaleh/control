@@ -208,9 +208,9 @@ public class MainActivity extends Activity {
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(0, 0, 0, dp(4));
-        TextView app = title("ريكو طباعة", 26, C_GOLD, true);
+        TextView app = title("Printer MAS", 26, C_GOLD, true);
         head.addView(app, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView tag = title(getString(R.string.app_name).replace("ريكو طباعة", "").trim(), 12, C_DIM, false);
+        TextView tag = title(getString(R.string.app_name).replace("Printer MAS", "").trim(), 12, C_DIM, false);
         head.addView(tag);
         root.addView(head);
 

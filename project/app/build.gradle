@@ -22,8 +22,8 @@ android {
         targetSdk 34
         versionCode buildNoInt
         versionName "1.0.0"
-        resValue "string", "app_name", "ريكو طباعة · " + buildNo
-        resValue "string", "print_service_name", "ريكو طباعة · " + buildNo
+        resValue "string", "app_name", "Printer MAS · " + buildNo
+        resValue "string", "print_service_name", "Printer MAS · " + buildNo
     }
 
     buildTypes {

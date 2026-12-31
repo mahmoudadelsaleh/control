@@ -99,7 +99,7 @@ public class Pdf {
     public static byte[] testPage(String printerLabel, String appLabel, boolean landscape) throws Exception {
         String when = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date());
         String text =
-                "صفحة اختبار — تطبيق ريكو طباعة\n" +
+                "صفحة اختبار — Printer MAS\n" +
                 "Ricoh print test page\n\n" +
                 "الطابعة: " + (printerLabel == null ? "—" : printerLabel) + "\n" +
                 "النسخة: " + (appLabel == null ? "—" : appLabel) + "\n" +
