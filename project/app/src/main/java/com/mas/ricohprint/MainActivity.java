@@ -1126,29 +1126,52 @@ public class MainActivity extends Activity {
     private void showAbout() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER_HORIZONTAL);
         box.setPadding(dp(16), dp(16), dp(16), dp(8));
         box.setBackgroundColor(C_CARD);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+
+        FrameLayout avatar = new FrameLayout(this);
+        avatar.setBackground(round(0x1FD4AF37, C_GOLD, 30));
+        int size = dp(56);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(size, size);
+        alp.leftMargin = dp(12);
 
         ImageView photo = new ImageView(this);
         photo.setImageResource(R.drawable.dev_photo);
         photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(dp(120), dp(120));
-        plp.bottomMargin = dp(12);
-        box.addView(photo, plp);
+        photo.setClipToOutline(true);
+        photo.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override public void getOutline(View v, android.graphics.Outline o) {
+                o.setOval(0, 0, v.getWidth(), v.getHeight());
+            }
+        });
+        avatar.addView(photo, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        row.addView(avatar, alp);
 
-        TextView name = title("محمود عادل", 20, C_GOLD, true);
-        name.setGravity(Gravity.CENTER);
-        box.addView(name);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setPadding(dp(12), 0, 0, 0);
+        TextView name = title("محمود عادل", 17, C_GOLD, true);
+        TextView role = title("مطوّر التطبيق", 12, C_SILVER, false);
+        role.setPadding(0, dp(2), 0, 0);
+        texts.addView(name);
+        texts.addView(role);
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView role = title("مطوّر التطبيق", 13, C_SILVER, false);
-        role.setGravity(Gravity.CENTER);
-        role.setPadding(0, dp(2), 0, dp(12));
-        box.addView(role);
+        box.addView(row);
+
+        View line = new View(this);
+        line.setBackgroundColor(0x33D4AF37);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+        llp.topMargin = dp(14);
+        llp.bottomMargin = dp(12);
+        box.addView(line, llp);
 
         TextView info = title(getString(R.string.app_name) + "\nطباعة على طابعات ريكو من الموبايل — IPP و LPR و 9100، بدون تعريف خاص.",
                 12, C_DIM, false);
-        info.setGravity(Gravity.CENTER);
         box.addView(info);
 
         AlertDialog d = new AlertDialog.Builder(this)

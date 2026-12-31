@@ -26,9 +26,19 @@ android {
         resValue "string", "print_service_name", "Printer MAS · " + buildNo
     }
 
+    signingConfigs {
+        debug {
+            storeFile file("../keystore/mas-debug.jks")
+            storePassword "masprint2026"
+            keyAlias "masprint"
+            keyPassword "masprint2026"
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
+            signingConfig signingConfigs.debug
         }
         release {
             minifyEnabled false
