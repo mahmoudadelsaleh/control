@@ -15,6 +15,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.SparseArray;
 import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -851,34 +852,48 @@ public class MainActivity extends Activity {
     // ---------- المعاينة ----------
 
     private void showPreview(final byte[] pdf, final String name, final int pages) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(10), dp(6), dp(10), dp(4));
-        box.setBackgroundColor(C_CARD);
-
-        TextView info = title(summary(), 11, C_DIM, false);
-        box.addView(info);
-
-        final ImageView iv = new ImageView(this);
-        iv.setAdjustViewBounds(true);
-        iv.setBackgroundColor(Color.WHITE);
-        box.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(340)));
-
+        final PageLayout layout = new PageLayout();
         final int[] idx = {0};
+        final SparseArray<Bitmap> cache = new SparseArray<>();
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(C_BG);
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+        // المعاينة فوق
+        final PreviewView pv = new PreviewView(this, layout);
+        root.addView(pv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
         final TextView pager = title("", 12, C_GOLD, true);
         pager.setGravity(Gravity.CENTER);
-        box.addView(pager);
+        pager.setPadding(0, dp(4), 0, dp(2));
+        root.addView(pager);
+
+        TextView tip = title("اسحب المحتوى بإصبعك، وكبّره بإصبعين.", 10, C_DIM, false);
+        tip.setGravity(Gravity.CENTER);
+        root.addView(tip);
+
+        LinearLayout controls = new LinearLayout(this);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.setPadding(dp(10), dp(6), dp(10), dp(10));
+        root.addView(controls);
 
         final Runnable renderPage = new Runnable() {
             @Override public void run() {
                 pager.setText("صفحة " + (idx[0] + 1) + " من " + Math.max(1, pages));
+                Bitmap b = cache.get(idx[0]);
+                if (b != null) { pv.setPage(b); return; }
                 final int page = idx[0];
                 new Thread(new Runnable() {
                     @Override public void run() {
-                        final Bitmap b = PageRender.render(MainActivity.this, pdf, page, 820);
+                        final Bitmap nb = PageRender.render(MainActivity.this, pdf, page, 1100);
                         runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                if (b != null) iv.setImageBitmap(b);
+                                if (nb != null) {
+                                    cache.put(page, nb);
+                                    if (idx[0] == page) pv.setPage(nb);
+                                }
                             }
                         });
                     }
@@ -886,39 +901,166 @@ public class MainActivity extends Activity {
             }
         };
 
-        LinearLayout nav = new LinearLayout(this);
-        nav.setOrientation(LinearLayout.HORIZONTAL);
-        Button prev = secondary("السابق");
-        prev.setOnClickListener(new View.OnClickListener() {
+        Button bFill = secondary("ملء الصفحة");
+        Button bFit = secondary("احتواء");
+        Button bIn = secondary("تكبير +");
+        Button bOut = secondary("تصغير −");
+        Button bRight = secondary("يمين");
+        Button bLeft = secondary("يسار");
+        Button bUp = secondary("فوق");
+        Button bDown = secondary("تحت");
+        Button bRot = secondary("تدوير 90°");
+        Button bPage = secondary("حدود الصفحة");
+        Button bDoc = secondary("حدود المستند");
+        Button bReset = secondary("رجّع");
+        Button bPrev = secondary("السابق");
+        Button bNext = secondary("التالي");
+
+        final Runnable refreshButtons = new Runnable() {
+            @Override public void run() {
+                bFill.setText(layout.fill ? "ملء ✓" : "ملء الصفحة");
+                bPage.setText(layout.pageBorder ? "حدود الصفحة ✓" : "حدود الصفحة");
+                bDoc.setText(layout.docBorder ? "حدود المستند ✓" : "حدود المستند");
+                pv.invalidate();
+            }
+        };
+
+        bFill.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.fill = true; refreshButtons.run(); }
+        });
+        bFit.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.fill = false; layout.zoom = 1f; refreshButtons.run(); }
+        });
+        bIn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.zoom = Math.min(4f, layout.zoom * 1.12f); refreshButtons.run(); }
+        });
+        bOut.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.zoom = Math.max(0.2f, layout.zoom / 1.12f); refreshButtons.run(); }
+        });
+        bRight.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.dx = Math.min(1f, layout.dx + 0.05f); refreshButtons.run(); }
+        });
+        bLeft.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.dx = Math.max(-1f, layout.dx - 0.05f); refreshButtons.run(); }
+        });
+        bUp.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.dy = Math.max(-1f, layout.dy - 0.05f); refreshButtons.run(); }
+        });
+        bDown.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.dy = Math.min(1f, layout.dy + 0.05f); refreshButtons.run(); }
+        });
+        bRot.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.rotation = (layout.rotation + 90) % 360; refreshButtons.run(); }
+        });
+        bPage.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.pageBorder = !layout.pageBorder; refreshButtons.run(); }
+        });
+        bDoc.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.docBorder = !layout.docBorder; refreshButtons.run(); }
+        });
+        bReset.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { layout.reset(); layout.pageBorder = false; layout.docBorder = false; refreshButtons.run(); }
+        });
+        bPrev.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (idx[0] > 0) { idx[0]--; renderPage.run(); } }
+        });
+        bNext.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (idx[0] < pages - 1) { idx[0]++; renderPage.run(); } }
+        });
+
+        controls.addView(row4(bFill, bFit, bIn, bOut));
+        controls.addView(row4(bRight, bLeft, bUp, bDown));
+        controls.addView(row4(bRot, bPage, bDoc, bReset));
+        controls.addView(row4(bPrev, bNext, null, null));
+
+        Button print = primary("اطبع");
+        Button cancel = secondary("إلغاء");
+        LinearLayout bottom = new LinearLayout(this);
+        bottom.setOrientation(LinearLayout.HORIZONTAL);
+        bottom.setPadding(0, dp(6), 0, 0);
+        bottom.addView(print, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f));
+        bottom.addView(hgap(8));
+        bottom.addView(cancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        controls.addView(bottom);
+
+        final AlertDialog d = new AlertDialog.Builder(this).setView(root).create();
+        d.getWindow().setBackgroundDrawable(round(C_BG, 0, 0));
+        print.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (idx[0] > 0) { idx[0]--; renderPage.run(); }
+                d.dismiss();
+                printWithLayout(pdf, name, layout);
             }
         });
-        Button next = secondary("التالي");
-        next.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (idx[0] < pages - 1) { idx[0]++; renderPage.run(); }
-            }
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { d.dismiss(); }
         });
-        nav.addView(prev, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        nav.addView(hgap(8));
-        nav.addView(next, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        box.addView(nav);
 
-        ScrollView wrap = new ScrollView(this);
-        wrap.addView(box);
+        pv.setOnChange(new PreviewView.OnChange() {
+            @Override public void changed() { }
+        });
 
-        AlertDialog d = new AlertDialog.Builder(this)
-                .setTitle("معاينة قبل الطباعة")
-                .setView(wrap)
-                .setPositiveButton("اطبع", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int w) { doPrint(pdf, name); }
-                })
-                .setNegativeButton("إلغاء", null)
-                .create();
-        styleDialog(d);
         d.show();
+        try {
+            d.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        } catch (Throwable ignored) { }
+        refreshButtons.run();
         renderPage.run();
+    }
+
+    private LinearLayout row4(Button a, Button b, Button c, Button d) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, dp(3), 0, dp(3));
+        Button[] all = {a, b, c, d};
+        for (int i = 0; i < all.length; i++) {
+            if (all[i] == null) continue;
+            if (row.getChildCount() > 0) row.addView(hgap(6));
+            row.addView(all[i], new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        return row;
+    }
+
+    private void printWithLayout(final byte[] pdf, final String name, final PageLayout layout) {
+        final Printer p = currentPrinter();
+        if (p == null) { toast("اختار طابعة الأول"); return; }
+        final PrintOptions o = options();
+        o.jobName = name == null ? "Android print" : name;
+        final boolean land = sel[SEL_ORIENT] == 1;
+
+        final ProgressDialog pd = new ProgressDialog(this);
+        pd.setMessage("بجهّز الصفحات وبيبعت…");
+        pd.setCancelable(false);
+        pd.show();
+
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final Diag diag = new Diag();
+                String err = null;
+                Sender.Result r = null;
+                try {
+                    byte[] finalPdf = LayoutPdf.build(MainActivity.this, pdf, layout, land);
+                    diag.add("تخطيط", "تكبير " + String.format("%.2f", layout.zoom)
+                            + " · إزاحة " + String.format("%.2f", layout.dx) + "/" + String.format("%.2f", layout.dy)
+                            + " · تدوير " + layout.rotation + " · " + (layout.fill ? "ملء" : "احتواء"));
+                    r = Sender.send(p, finalPdf, o, diag);
+                } catch (Throwable t) {
+                    err = t.getClass().getSimpleName() + ": " + t.getMessage();
+                }
+                final Sender.Result fr = r;
+                final String ferr = err;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try { pd.dismiss(); } catch (Throwable ignored) { }
+                        appendLog(diag.text());
+                        if (ferr != null) {
+                            showMessage("مقدرتش أجهّز الطباعة", ferr);
+                        } else if (fr != null) {
+                            showResult(fr, diag.text());
+                        }
+                    }
+                });
+            }
+        }).start();
     }
 
     // ---------- الطباعة ----------
