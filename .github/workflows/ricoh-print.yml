@@ -1,0 +1,59 @@
+name: Build Ricoh Print APK
+
+on:
+  push:
+    branches: [ instinct/ricohprint ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ricohprint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug APK
+        working-directory: project
+        run: gradle assembleDebug --no-daemon -PbuildNo=${{ github.run_number }} --stacktrace
+
+      - name: Collect and verify APK
+        run: |
+          mkdir -p out
+          cp project/app/build/outputs/apk/debug/app-debug.apk "out/RicohPrint-APK-${{ github.run_number }}.apk"
+          ls -l out
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | tail -1)
+          echo "aapt2=$AAPT"
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging "out/RicohPrint-APK-${{ github.run_number }}.apk" | head -8; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RicohPrint-APK-${{ github.run_number }}
+          path: out/*.apk
+          retention-days: 90
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ricoh-build-reports-${{ github.run_number }}
+          path: |
+            project/app/build/reports
+            project/build
+          if-no-files-found: ignore
+          retention-days: 14

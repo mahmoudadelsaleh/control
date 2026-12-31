@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+// رقم البناء جاي من GitHub Actions: -PbuildNo=NN
+def buildNo = (project.findProperty("buildNo") ?: "0").toString()
+def buildNoInt = 1
+try { buildNoInt = Math.max(1, Integer.parseInt(buildNo)) } catch (Exception ignored) { }
+
+android {
+    namespace 'com.mas.ricohprint'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mas.ricohprint"
+        applicationIdSuffix ".b" + buildNo
+        minSdk 23
+        targetSdk 34
+        versionCode buildNoInt
+        versionName "1.0.0"
+        resValue "string", "app_name", "ريكو طباعة · " + buildNo
+        resValue "string", "print_service_name", "ريكو طباعة · " + buildNo
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

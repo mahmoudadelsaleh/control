@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<print-service
+    android:vendor="MAS"
+    android:description="@string/print_service_desc" />
