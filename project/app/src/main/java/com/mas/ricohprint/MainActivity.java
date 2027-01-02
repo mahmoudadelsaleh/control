@@ -299,6 +299,14 @@ public class MainActivity extends Activity {
         row2.addView(hgap(6));
         row2.addView(bInfo, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
         prCard.addView(row2);
+
+        Button bCards = secondary("كروت هوية (١٠ في ورقة A4)");
+        bCards.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, IdCardsActivity.class));
+            }
+        });
+        prCard.addView(bCards, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(prCard);
 
         // 4) السجل

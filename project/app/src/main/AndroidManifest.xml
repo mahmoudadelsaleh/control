@@ -38,6 +38,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".IdCardsActivity"
+            android:exported="false"
+            android:label="كروت الهوية" />
+
         <service
             android:name=".RicohPrintService"
             android:exported="true"
