@@ -284,11 +284,21 @@ public class IdCardsActivity extends Activity {
             });
             row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+            Button rot = secondary("تدوير");
+            rot.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    images.set(index, Pdf.rotate(images.get(index), 90));
+                    refreshList();
+                }
+            });
+            LinearLayout.LayoutParams rtlp = new LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT);
+            row.addView(rot, rtlp);
+
             Button persp = secondary("المنظور");
             persp.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { editPerspective(index); }
             });
-            row.addView(persp, new LinearLayout.LayoutParams(dp(78), ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(persp, new LinearLayout.LayoutParams(dp(74), ViewGroup.LayoutParams.WRAP_CONTENT));
 
             Button del = secondary("حذف");
             del.setOnClickListener(new View.OnClickListener() {

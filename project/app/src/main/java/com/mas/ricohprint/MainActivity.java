@@ -73,6 +73,8 @@ public class MainActivity extends Activity {
     private Discovery discovery;
     private final StringBuilder logBuf = new StringBuilder();
     private String selectedId = "";
+    private final List<Bitmap> srcImages = new ArrayList<>();
+    private int imgRotation = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -617,6 +619,7 @@ public class MainActivity extends Activity {
 
     private byte[] buildBase(List<Uri> uris) throws Exception {
         boolean land = sel[SEL_ORIENT] == 1;
+        srcImages.clear();
         int clean = cleanMode();
         if (uris.size() > 1) {
             List<Bitmap> bmps = new ArrayList<>();
@@ -632,6 +635,7 @@ public class MainActivity extends Activity {
                 if (cleaned != b) b.recycle();
             }
             if (bmps.isEmpty()) throw new Exception("مفيش صور مقروءة");
+            srcImages.addAll(bmps);
             return Pdf.fromBitmaps(bmps, land);
         }
         Uri u = uris.get(0);
@@ -647,6 +651,7 @@ public class MainActivity extends Activity {
             if (b == null) throw new Exception("الصورة مش مقروءة");
             Bitmap cleaned = ImageClean.clean(b, clean);
             appendLog(clean == ImageClean.OFF ? "تنضيف الصور: متوقف" : "تنضيف الصور: اتعمل");
+            srcImages.add(cleaned);
             byte[] out = Pdf.fromImage(cleaned, land);
             if (cleaned != b) b.recycle();
             return out;
@@ -655,6 +660,8 @@ public class MainActivity extends Activity {
     }
 
     private void prepare(final List<Uri> uris, final String name) {
+        imgRotation = 0;
+        srcImages.clear();
         final ProgressDialog pd = new ProgressDialog(this);
         pd.setMessage("بجهّز الملف…");
         pd.setCancelable(false);
@@ -863,6 +870,7 @@ public class MainActivity extends Activity {
         final PageLayout layout = new PageLayout();
         final int[] idx = {0};
         final SparseArray<Bitmap> cache = new SparseArray<>();
+        final byte[][] cur = {pdf};
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -895,7 +903,7 @@ public class MainActivity extends Activity {
                 final int page = idx[0];
                 new Thread(new Runnable() {
                     @Override public void run() {
-                        final Bitmap nb = PageRender.render(MainActivity.this, pdf, page, 1100);
+                        final Bitmap nb = PageRender.render(MainActivity.this, cur[0], page, 1100);
                         runOnUiThread(new Runnable() {
                             @Override public void run() {
                                 if (nb != null) {
@@ -958,7 +966,44 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) { layout.dy = Math.min(1f, layout.dy + 0.05f); refreshButtons.run(); }
         });
         bRot.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { layout.rotation = (layout.rotation + 90) % 360; refreshButtons.run(); }
+            @Override public void onClick(View v) {
+                if (srcImages.isEmpty()) {
+                    layout.rotation = (layout.rotation + 90) % 360;
+                    refreshButtons.run();
+                    return;
+                }
+                imgRotation = (imgRotation + 90) % 360;
+                final ProgressDialog pd2 = new ProgressDialog(MainActivity.this);
+                pd2.setMessage("بدوّر الصورة…");
+                pd2.setCancelable(false);
+                pd2.show();
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        final List<Bitmap> rotated = new ArrayList<>();
+                        for (Bitmap b : srcImages) rotated.add(Pdf.rotate(b, imgRotation));
+                        try {
+                            final byte[] nb = Pdf.fromBitmaps(rotated, sel[SEL_ORIENT] == 1);
+                            final int pages2 = PageRender.pageCount(MainActivity.this, nb);
+                            runOnUiThread(new Runnable() {
+                                @Override public void run() {
+                                    try { pd2.dismiss(); } catch (Throwable ignored) { }
+                                    cur[0] = nb;
+                                    cache.clear();
+                                    idx[0] = Math.max(0, Math.min(idx[0], Math.max(0, pages2 - 1)));
+                                    renderPage.run();
+                                }
+                            });
+                        } catch (Throwable t) {
+                            runOnUiThread(new Runnable() {
+                                @Override public void run() {
+                                    try { pd2.dismiss(); } catch (Throwable ignored) { }
+                                    toast("مقدرتش أدوّر: " + t.getMessage());
+                                }
+                            });
+                        }
+                    }
+                }).start();
+            }
         });
         bPage.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { layout.pageBorder = !layout.pageBorder; refreshButtons.run(); }
@@ -996,7 +1041,7 @@ public class MainActivity extends Activity {
         print.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 d.dismiss();
-                printWithLayout(pdf, name, layout);
+                printWithLayout(cur[0], name, layout);
             }
         });
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -1114,6 +1159,8 @@ public class MainActivity extends Activity {
     }
 
     private void printTestPage() {
+        srcImages.clear();
+        imgRotation = 0;
         Printer p = currentPrinter();
         try {
             byte[] pdf = Pdf.testPage(p == null ? "—" : p.label(), getString(R.string.app_name), sel[SEL_ORIENT] == 1);
@@ -1258,6 +1305,8 @@ public class MainActivity extends Activity {
                 .setPositiveButton("كمّل", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int w) {
                         try {
+                            srcImages.clear();
+                            imgRotation = 0;
                             byte[] pdf = Pdf.fromText(et.getText().toString(), null, sel[SEL_ORIENT] == 1);
                             showPagePicker(pdf, "نص");
                         } catch (Throwable t) {

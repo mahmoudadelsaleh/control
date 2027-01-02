@@ -144,6 +144,20 @@ public class Pdf {
         }
     }
 
+    /** تدوير صورة بزاوية 90/180/270. */
+    public static Bitmap rotate(Bitmap b, int deg) {
+        if (b == null) return null;
+        int d = ((deg % 360) + 360) % 360;
+        if (d == 0) return b;
+        try {
+            android.graphics.Matrix m = new android.graphics.Matrix();
+            m.postRotate(d);
+            return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+        } catch (Throwable t) {
+            return b;
+        }
+    }
+
     static Bitmap decode(byte[] bytes, int maxDim) {
         BitmapFactory.Options probe = new BitmapFactory.Options();
         probe.inJustDecodeBounds = true;
